@@ -67,7 +67,8 @@ struct TreeNodeView: View {
                 // Add Child Nodes
                 ForEach(node.allowedChildTypes, id: \.self) { childType in
                     Button("Add \(childType.rawValue)") {
-                        document.addChild(to: node, ofType: childType)
+                        let newNode = document.addChild(to: node, ofType: childType)
+                        selectedNode = newNode // Set focus to the new node
                     }
                 }
 

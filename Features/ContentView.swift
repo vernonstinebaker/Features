@@ -6,17 +6,17 @@ struct ContentView: View {
 
     var body: some View {
         NavigationSplitView {
-            // Master View (TreeView)
             TreeView(node: document.rootNode, selectedNode: $selectedNode, document: document)
                 .navigationTitle("FDD Tree")
+                .onAppear {
+                    selectedNode = document.rootNode
+                }
         } detail: {
-            // Detail View (NodeDetailView)
             if let selectedNode = selectedNode {
-                NodeViewRouter(node: selectedNode)
+                NodeViewRouter(node: selectedNode, selectedNode: $selectedNode)
             } else {
                 Text("Select a node to view details")
             }
         }
     }
 }
-

@@ -124,12 +124,20 @@ class Feature: FDDNode {
         hasher.combine(baseAttributes)
     }
 
-    func updateProgress(withDefinitions definitions: [MilestoneDefinition]) {
-        if progress == nil {
-            progress = Progress()
+    func updateProgress() {
+        guard let aspect = findParentAspect(),
+              let definitions = aspect.info?.milestoneDefinitions else { return }
+
+        let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+            if milestone.status == .complete,
+               let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
+                return total + definition.effort
+            }
+            return total
         }
-        progress?.milestones = milestones ?? []
-        progress?.updateProgress(withDefinitions: definitions)
+
+        let totalEffort = definitions.reduce(0) { $0 + $1.effort }
+        progress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
     }
 
     override func findParentAspect() -> Aspect? {

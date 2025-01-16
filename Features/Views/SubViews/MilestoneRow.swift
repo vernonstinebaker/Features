@@ -3,6 +3,7 @@ import SwiftUI
 struct MilestoneRow: View {
     @Binding var milestone: Milestone
     let definition: MilestoneDefinition
+    let onStatusChange: () -> Void // Add this closure
 
     var body: some View {
         HStack {
@@ -37,7 +38,10 @@ struct MilestoneRow: View {
             // Complete Toggle
             Toggle("", isOn: Binding(
                 get: { milestone.status == .complete },
-                set: { milestone.status = $0 ? .complete : .notstarted }
+                set: {
+                    milestone.status = $0 ? .complete : .notstarted
+                    onStatusChange() // Call the closure instead of updating progress directly
+                }
             ))
             .labelsHidden()
             .frame(width: 80)

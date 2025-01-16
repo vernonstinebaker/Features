@@ -2,7 +2,7 @@ import SwiftUI
 
 struct FeatureView: View {
     @ObservedObject var feature: Feature
-
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -15,7 +15,7 @@ struct FeatureView: View {
                             set: { feature.name = $0 }
                         ))
                         .textFieldStyle(.roundedBorder)
-
+                        
                         // Owner Initials
                         TextField("Owner Initials", text: Binding(
                             get: { feature.initials ?? "" },
@@ -56,7 +56,7 @@ struct FeatureView: View {
                         .padding(.vertical, 8)
                     }
                 }
-
+                
                 // Milestones Section
                 GroupBox("Milestones") {
                     VStack(spacing: 0) {
@@ -73,14 +73,15 @@ struct FeatureView: View {
                         }
                         .padding(.vertical, 8)
                         .background(Color(.separatorColor).opacity(0.1))
-
+                        
                         // Milestone Rows
                         if let aspect = feature.findParentAspect(),
                            let definitions = aspect.info?.milestoneDefinitions {
                             ForEach(definitions, id: \.name) { definition in
                                 MilestoneRow(
                                     milestone: bindingForMilestone(named: definition.name),
-                                    definition: definition
+                                    definition: definition,
+                                    onStatusChange: { feature.updateProgress() } // Pass the closure
                                 )
                                 Divider()
                             }
@@ -92,41 +93,14 @@ struct FeatureView: View {
             .padding()
         }
     }
-
+    
     private func bindingForMilestone(named name: String) -> Binding<Milestone> {
-        let milestone = feature.milestones?.first { $0.definition?.name == name } ??
-        Milestone(planned: Date(), definition: MilestoneDefinition(name: name, effort: 0))
-
+        guard let index = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) else {
+            fatalError("Milestone not found")
+        }
         return Binding(
-            get: { milestone },
-            set: { newValue in
-                if feature.milestones == nil {
-                    feature.milestones = []
-                }
-
-                if let index = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) {
-                    feature.milestones?[index] = newValue
-                } else {
-                    feature.milestones?.append(newValue)
-                }
-
-                // Calculate progress based on completed milestone efforts
-                if let aspect = feature.findParentAspect(),
-                   let definitions = aspect.info?.milestoneDefinitions {
-                    let completedEffort = (feature.milestones ?? []).reduce(0) { total, milestone in
-                        if milestone.status == .complete,
-                           let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                            return total + definition.effort
-                        }
-                        return total
-                    }
-
-                    feature.progress = Progress(
-                        completed: completedEffort,
-                        milestones: feature.milestones ?? []
-                    )
-                }
-            }
+            get: { feature.milestones![index] },
+            set: { feature.milestones![index] = $0 }
         )
     }
 }

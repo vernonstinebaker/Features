@@ -1,7 +1,7 @@
 import Foundation
 
 extension FeaturesDocument {
-    func addChild(to parent: FDDNode, ofType childType: NodeType) {
+    func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
         let newNode: FDDNode
         switch childType {
         case .program:
@@ -48,5 +48,6 @@ extension FeaturesDocument {
             newNode = feature
         }
         parent.addChild(newNode)
+        return newNode
     }
 }

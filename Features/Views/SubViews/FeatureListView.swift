@@ -2,8 +2,9 @@ import SwiftUI
 
 struct FeatureListView: View {
     @ObservedObject var project: Project
+    @Binding var selectedNode: FDDNode?
     private let visibleRows = 6
-    
+
     var body: some View {
         VStack(spacing: 0) {
             headerView
@@ -11,8 +12,7 @@ struct FeatureListView: View {
             featureList
         }
     }
-    
-    // Header View
+
     private var headerView: some View {
         HStack {
             Text("Features")
@@ -29,8 +29,7 @@ struct FeatureListView: View {
         }
         .padding(.bottom, 8)
     }
-    
-    // Column Headers
+
     private var columnHeaders: some View {
         HStack {
             Text("Name")
@@ -48,14 +47,12 @@ struct FeatureListView: View {
         .padding(.vertical, 6)
         .background(Color(.separatorColor).opacity(0.1))
     }
-    
-    // Feature List
+
     private var featureList: some View {
         ScrollView {
             VStack(spacing: 0) {
                 ForEach(0..<max(visibleRows, project.features?.count ?? 0), id: \.self) { index in
                     if let features = project.features, index < features.count {
-                        // Safely create a non-optional Binding<Feature>
                         let featureBinding = Binding<Feature>(
                             get: { features[index] },
                             set: { project.features?[index] = $0 }
@@ -73,31 +70,24 @@ struct FeatureListView: View {
         .background(RoundedRectangle(cornerRadius: 8)
             .stroke(Color(.separatorColor), lineWidth: 1))
     }
-    
-    // Add Feature
+
     private func addFeature() {
         let newFeature = Feature(
             name: "New Feature",
             seq: (project.features?.count ?? 0) + 1,
             displayOrder: project.features?.count ?? 0
         )
-        
-        // Set the parent project for the new feature
         newFeature.parent = project
-        
-        // Inherit MilestoneDefinitions from parent Aspect
         if let parentAspect = newFeature.findParentAspect(),
            let milestoneDefinitions = parentAspect.info?.milestoneDefinitions {
             newFeature.milestones = milestoneDefinitions.map { definition in
                 Milestone(planned: Date(), definition: definition)
             }
         }
-        
-        // Inherit Work Packages from parent Project
         if let workPackages = project.workPackages {
             newFeature.workPackageId = workPackages.first?.id
         }
-        
         project.addFeature(newFeature)
+        selectedNode = newFeature
     }
 }
