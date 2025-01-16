@@ -22,36 +22,39 @@ struct FeatureView: View {
                             set: { feature.initials = $0 }
                         ))
                         .textFieldStyle(.roundedBorder)
-
-                        // Work Package Picker
-                        if let project = feature.findParentProject(),
-                           let workPackages = project.workPackages {
-                            Picker("Work Package", selection: Binding(
-                                get: { feature.workPackageId },
-                                set: { newValue in
-                                    if let oldId = feature.workPackageId,
-                                       let oldIndex = project.workPackages?.firstIndex(where: { $0.id == oldId }) {
-                                        let updatedWorkPackages = project.workPackages ?? []
-                                        updatedWorkPackages[oldIndex].featureSeqs.removeAll { $0 == feature.seq }
-                                        project.workPackages = updatedWorkPackages
-                                    }
-                                    if let newId = newValue,
-                                       let newIndex = project.workPackages?.firstIndex(where: { $0.id == newId }) {
-                                        let updatedWorkPackages = project.workPackages ?? []
-                                        updatedWorkPackages[newIndex].featureSeqs.append(feature.seq)
-                                        project.workPackages = updatedWorkPackages
-                                    }
-                                    feature.workPackageId = newValue
-                                }
-                            )) {
-                                Text("None").tag(nil as UUID?)
-                                ForEach(workPackages) { workPackage in
-                                    Text(workPackage.name).tag(workPackage.id as UUID?)
-                                }
-                            }
-                        }
                     }
                     .padding(.vertical, 8)
+                }
+                
+                // Work Package Section
+                if let project = feature.findParentProject(),
+                   let workPackages = project.workPackages {
+                    GroupBox("Work Package") {
+                        Picker("Work Package", selection: Binding(
+                            get: { feature.workPackageId },
+                            set: { newValue in
+                                if let oldId = feature.workPackageId,
+                                   let oldIndex = project.workPackages?.firstIndex(where: { $0.id == oldId }) {
+                                    let updatedWorkPackages = project.workPackages ?? []
+                                    updatedWorkPackages[oldIndex].featureSeqs.removeAll { $0 == feature.seq }
+                                    project.workPackages = updatedWorkPackages
+                                }
+                                if let newId = newValue,
+                                   let newIndex = project.workPackages?.firstIndex(where: { $0.id == newId }) {
+                                    let updatedWorkPackages = project.workPackages ?? []
+                                    updatedWorkPackages[newIndex].featureSeqs.append(feature.seq)
+                                    project.workPackages = updatedWorkPackages
+                                }
+                                feature.workPackageId = newValue
+                            }
+                        )) {
+                            Text("None").tag(nil as UUID?)
+                            ForEach(workPackages) { workPackage in
+                                Text(workPackage.name).tag(workPackage.id as UUID?)
+                            }
+                        }
+                        .padding(.vertical, 8)
+                    }
                 }
 
                 // Milestones Section
