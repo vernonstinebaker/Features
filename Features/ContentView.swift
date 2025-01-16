@@ -1,20 +1,22 @@
-//
-//  ContentView.swift
-//  Features
-//
-//  Created by Vernon Stinebaker on 1/16/25.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    @Binding var document: FeaturesDocument
+    @ObservedObject var document: FeaturesDocument
+    @State private var selectedNode: FDDNode?
 
     var body: some View {
-        TextEditor(text: $document.text)
+        NavigationSplitView {
+            // Master View (TreeView)
+            TreeView(node: document.rootNode, selectedNode: $selectedNode, document: document)
+                .navigationTitle("FDD Tree")
+        } detail: {
+            // Detail View (NodeDetailView)
+            if let selectedNode = selectedNode {
+                NodeViewRouter(node: selectedNode)
+            } else {
+                Text("Select a node to view details")
+            }
+        }
     }
 }
 
-#Preview {
-    ContentView(document: .constant(FeaturesDocument()))
-}

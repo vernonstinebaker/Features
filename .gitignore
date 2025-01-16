@@ -1,0 +1,42 @@
+# Xcode Generated Files
+#################################
+*.pbxuser
+!xcuserdata/
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build Artifacts
+#################################
+build/
+DerivedData/
+*.app/
+*.dSYM/
+*.framework/
+*.xcarchive/
+
+# Swift Package Manager
+#################################
+.swiftpm/
+Package.resolved
+*.xcconfig
+
+# OS Specific Files
+#################################
+.DS_Store
+._*
+
+# Other
+#################################
+.env
+.vscode/
+.idea/
+**/xcuserdata/
+**/DerivedData/
+*.lock
+*.log
+*.orig

@@ -1,39 +1,59 @@
-//
-//  FeaturesDocument.swift
-//  Features
-//
-//  Created by Vernon Stinebaker on 1/16/25.
-//
-
+import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-extension UTType {
-    static var exampleText: UTType {
-        UTType(importedAs: "com.example.plain-text")
-    }
-}
+class FeaturesDocument: ReferenceFileDocument {
+    @Published var rootNode: FDDNode
 
-struct FeaturesDocument: FileDocument {
-    var text: String
+    static var readableContentTypes: [UTType] { [.featuresDocument] }
+    static var writableContentTypes: [UTType] { [.featuresDocument] }
 
-    init(text: String = "Hello, world!") {
-        self.text = text
+    init(rootNode: FDDNode = Program(name: "Root Program")) {
+        self.rootNode = rootNode
     }
 
-    static var readableContentTypes: [UTType] { [.exampleText] }
+    typealias Snapshot = FDDNode
 
-    init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents,
-              let string = String(data: data, encoding: .utf8)
-        else {
+    func snapshot(contentType: UTType) throws -> Snapshot {
+        return rootNode
+    }
+
+    required init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
         }
-        text = string
+        
+        // Print the raw JSON data for debugging
+        if let jsonString = String(data: data, encoding: .utf8) {
+            print("Raw JSON Data: \(jsonString)")
+        }
+        
+        do {
+            // Decode the root node using the RootNode enum
+            let rootNode = try JSONDecoder().decode(RootNode.self, from: data)
+            switch rootNode {
+            case .program(let program):
+                self.rootNode = program
+            case .project(let project):
+                self.rootNode = project
+            }
+            print("Successfully decoded rootNode: \(rootNode)")
+        } catch {
+            print("Failed to decode JSON: \(error)")
+            throw error
+        }
     }
     
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        let data = text.data(using: .utf8)!
-        return .init(regularFileWithContents: data)
+    func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
+        let encoder = JSONEncoder()
+        let data = try encoder.encode(snapshot)
+        return FileWrapper(regularFileWithContents: data)
     }
 }
+
+extension UTType {
+    static var featuresDocument: UTType {
+        UTType(exportedAs: "plus.agility.features", conformingTo: .data)
+    }
+}
+

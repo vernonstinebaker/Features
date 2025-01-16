@@ -29,22 +29,9 @@
 		3D76EF082D38D272001EBCD3 /* FeaturesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FeaturesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		3D76EF102D38D272001EBCD3 /* Exceptions for "Features" folder in "Features" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 3D76EEE92D38D271001EBCD3 /* Features */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3D76EEEC2D38D271001EBCD3 /* Features */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				3D76EF102D38D272001EBCD3 /* Exceptions for "Features" folder in "Features" target */,
-			);
 			path = Features;
 			sourceTree = "<group>";
 		};
