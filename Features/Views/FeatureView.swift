@@ -95,12 +95,43 @@ struct FeatureView: View {
     }
     
     private func bindingForMilestone(named name: String) -> Binding<Milestone> {
-        guard let index = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) else {
-            fatalError("Milestone not found")
+        // Ensure milestones array exists
+        if feature.milestones == nil {
+            feature.milestones = []
         }
-        return Binding(
-            get: { feature.milestones![index] },
-            set: { feature.milestones![index] = $0 }
-        )
+
+        // Find the milestone by name
+        if let index = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) {
+            // Return a binding to the existing milestone
+            return Binding(
+                get: { feature.milestones![index] },
+                set: { feature.milestones![index] = $0 }
+            )
+        } else {
+            // Create a new milestone if it doesn't exist
+            guard let aspect = feature.findParentAspect(),
+                  let definition = aspect.info?.milestoneDefinitions?.first(where: { $0.name == name }) else {
+                // If no definition is found, return a dummy milestone (this should not happen in normal usage)
+                let dummyMilestone = Milestone(planned: Date(), definition: MilestoneDefinition(name: name, effort: 0))
+                feature.milestones?.append(dummyMilestone)
+                return Binding(get: { dummyMilestone }, set: { _ in })
+            }
+
+            // Create a new milestone based on the definition
+            let newMilestone = Milestone(planned: Date(), definition: definition)
+            feature.milestones?.append(newMilestone)
+            
+            // Get the index of the newly added milestone
+            guard let milestoneIndex = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) else {
+                // Fallback to the dummy milestone if something goes wrong
+                return Binding(get: { newMilestone }, set: { _ in })
+            }
+            
+            // Return a binding to the newly added milestone
+            return Binding(
+                get: { feature.milestones![milestoneIndex] },
+                set: { feature.milestones![milestoneIndex] = $0 }
+            )
+        }
     }
 }
