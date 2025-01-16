@@ -32,10 +32,6 @@ extension FeaturesDocument {
                 feature.milestones = definitions.map { definition in
                     Milestone(planned: Date(), definition: definition)
                 }
-                
-                // Initialize progress
-                let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-                feature.progress = Progress(completed: 0, total: totalEffort, milestones: feature.milestones)
             }
             
             // Initialize work package from parent Project

@@ -8,7 +8,7 @@ class Feature: FDDNode {
     @Published var workPackageId: UUID?
     @Published var milestones: [Milestone]?
     @Published var remarks: [Note]?
-    @Published var progress: Progress?
+    var progress: Progress?
     @Published var extensionElements: [String: String]?
     @Published var baseAttributes: BaseAttributes?
 
@@ -124,22 +124,26 @@ class Feature: FDDNode {
         hasher.combine(baseAttributes)
     }
 
-    func updateProgress() {
-        guard let aspect = findParentAspect(),
-              let definitions = aspect.info?.milestoneDefinitions else { return }
+    override func calculateProgress() -> Progress? {
+            guard let aspect = findParentAspect(),
+                  let definitions = aspect.info?.milestoneDefinitions else { return nil }
 
-        let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-            if milestone.status == .complete,
-               let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                return total + definition.effort
+            let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+                if milestone.status == .complete,
+                   let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
+                    return total + definition.effort
+                }
+                return total
             }
-            return total
-        }
 
-        let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-        progress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
+            let totalEffort = definitions.reduce(0) { $0 + $1.effort }
+            let newProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
+           
+            progress = newProgress
+            
+            return progress
     }
-
+    
     override func findParentAspect() -> Aspect? {
         var currentNode: FDDNode? = self
         while let parent = currentNode?.parent {

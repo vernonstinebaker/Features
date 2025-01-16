@@ -81,7 +81,7 @@ struct FeatureView: View {
                                 MilestoneRow(
                                     milestone: bindingForMilestone(named: definition.name),
                                     definition: definition,
-                                    onStatusChange: { feature.updateProgress() } // Pass the closure
+                                    parentFeature: feature
                                 )
                                 Divider()
                             }

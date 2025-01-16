@@ -98,4 +98,14 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
         return nil
     }
+    
+    func calculateProgress() -> Progress? {
+           let childFeatures = children.compactMap { $0 as? Feature }
+           guard !childFeatures.isEmpty else { return nil }
+
+           let totalEffort = childFeatures.reduce(0) { $0 + ($1.calculateProgress()?.total ?? 0) }
+           let completedEffort = childFeatures.reduce(0) { $0 + ($1.calculateProgress()?.completed ?? 0) }
+
+           return Progress(completed: completedEffort, total: totalEffort)
+    }
 }

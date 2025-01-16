@@ -37,7 +37,7 @@ struct TreeNodeView: View {
                         .font(.caption)
                         .frame(width: 100, alignment: .trailing)
 
-                    if let progress = progress(for: node), progress.total > 0 {
+                    if let progress = node.calculateProgress(), progress.total > 0 {
                         let percentage = Int((Double(progress.completed) / Double(progress.total)) * 100)
                         Text("\(percentage)%")
                             .foregroundStyle(.secondary)
@@ -92,22 +92,6 @@ struct TreeNodeView: View {
             }
         }
     }
-
-    private func progress(for node: FDDNode) -> Progress? {
-        switch node {
-        case let feature as Feature:
-            return feature.progress
-        case let aspect as Aspect:
-            return aspect.progress
-        case let subject as Subject:
-            return subject.progress
-        case let activity as Activity:
-            return activity.progress
-        default:
-            return nil
-        }
-    }
-
     private func deleteNode() {
         if let parent = node.parent {
             parent.removeChild(node)
