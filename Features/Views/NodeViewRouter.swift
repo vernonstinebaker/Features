@@ -5,8 +5,17 @@ struct NodeViewRouter: View {
     @Binding var selectedNode: FDDNode?
 
     var body: some View {
-        viewForNode(node)
-            .navigationTitle(node.name)
+        VStack(spacing: 0) {
+            // Title bar at the top
+            DetailTitleBar(node: node)
+
+            // Main content
+            viewForNode(node)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            // Breadcrumb at the bottom
+            BreadcrumbView(path: pathToNode(node), selectedNode: $selectedNode)
+        }
     }
 
     @ViewBuilder
@@ -27,5 +36,16 @@ struct NodeViewRouter: View {
         default:
             Text("Unsupported node type")
         }
+    }
+
+    // Helper function to calculate the path from the root to the current node
+    private func pathToNode(_ node: FDDNode) -> [FDDNode] {
+        var path: [FDDNode] = []
+        var currentNode: FDDNode? = node
+        while let current = currentNode {
+            path.insert(current, at: 0)
+            currentNode = current.parent
+        }
+        return path
     }
 }
