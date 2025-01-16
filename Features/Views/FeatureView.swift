@@ -24,7 +24,7 @@ struct FeatureView: View {
                         .textFieldStyle(.roundedBorder)
 
                         // Work Package Picker
-                        if let project = (feature as FDDNode).findParentProject(),
+                        if let project = feature.findParentProject(),
                            let workPackages = project.workPackages {
                             Picker("Work Package", selection: Binding(
                                 get: { feature.workPackageId },
@@ -72,7 +72,7 @@ struct FeatureView: View {
                         .background(Color(.separatorColor).opacity(0.1))
 
                         // Milestone Rows
-                        if let aspect = (feature as FDDNode).findParentAspect(),
+                        if let aspect = feature.findParentAspect(),
                            let definitions = aspect.info?.milestoneDefinitions {
                             ForEach(definitions, id: \.name) { definition in
                                 MilestoneRow(
@@ -108,7 +108,7 @@ struct FeatureView: View {
                 }
 
                 // Calculate progress based on completed milestone efforts
-                if let aspect = (feature as FDDNode).findParentAspect(),
+                if let aspect = feature.findParentAspect(),
                    let definitions = aspect.info?.milestoneDefinitions {
                     let completedEffort = (feature.milestones ?? []).reduce(0) { total, milestone in
                         if milestone.status == .complete,

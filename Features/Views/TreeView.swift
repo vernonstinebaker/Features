@@ -7,10 +7,15 @@ struct TreeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 4) {
-                TreeNodeView(node: node, selectedNode: $selectedNode, document: document)
+            VStack(alignment: .leading, spacing: 0) {
+                TreeNodeView(
+                    node: node,
+                    selectedNode: $selectedNode,
+                    document: document,
+                    level: 0
+                )
             }
-            .padding(.leading, 8) // Add some padding for the root node
+            .padding(.leading, 8)
         }
     }
 }

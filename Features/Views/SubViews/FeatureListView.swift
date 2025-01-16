@@ -81,6 +81,23 @@ struct FeatureListView: View {
             seq: (project.features?.count ?? 0) + 1,
             displayOrder: project.features?.count ?? 0
         )
+        
+        // Set the parent project for the new feature
+        newFeature.parent = project
+        
+        // Inherit MilestoneDefinitions from parent Aspect
+        if let parentAspect = newFeature.findParentAspect(),
+           let milestoneDefinitions = parentAspect.info?.milestoneDefinitions {
+            newFeature.milestones = milestoneDefinitions.map { definition in
+                Milestone(planned: Date(), definition: definition)
+            }
+        }
+        
+        // Inherit Work Packages from parent Project
+        if let workPackages = project.workPackages {
+            newFeature.workPackageId = workPackages.first?.id
+        }
+        
         project.addFeature(newFeature)
     }
 }
