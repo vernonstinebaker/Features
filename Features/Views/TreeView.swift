@@ -36,8 +36,6 @@ struct TreeView: View {
                     self.selectedNode = nil
                 }
             })
-            .padding(.horizontal, 8)
         }
     }
 }
-

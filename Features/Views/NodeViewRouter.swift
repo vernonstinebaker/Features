@@ -10,8 +10,16 @@ struct NodeViewRouter: View {
             DetailTitleBar(node: node)
 
             // Main content
-            viewForNode(node)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            TabView {
+                viewForNode(node)
+                    .tabItem {
+                        Label("Details", systemImage: "list.bullet.rectangle")
+                    }
+                ParkingLotView()
+                    .tabItem {
+                         Label("Parking Lot", systemImage: "car.top.lane.dashed.badge.steeringwheel")
+                    }
+            }
 
             // Breadcrumb at the bottom
             BreadcrumbView(path: pathToNode(node), selectedNode: $selectedNode)
