@@ -22,14 +22,8 @@ class FeaturesDocument: ReferenceFileDocument {
         guard let data = configuration.file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
         }
-        
-        // Print the raw JSON data for debugging
-        if let jsonString = String(data: data, encoding: .utf8) {
-            print("Raw JSON Data: \(jsonString)")
-        }
-        
+                
         do {
-            // Decode the root node using the RootNode enum
             let rootNode = try JSONDecoder().decode(RootNode.self, from: data)
             switch rootNode {
             case .program(let program):
@@ -56,4 +50,3 @@ extension UTType {
         UTType(exportedAs: "plus.agility.features", conformingTo: .data)
     }
 }
-
