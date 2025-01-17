@@ -1,10 +1,9 @@
 import SwiftUI
+import Combine
 
 struct NodeViewRouter: View {
     @ObservedObject var node: FDDNode
     @Binding var selectedNode: FDDNode?
-
-    @StateObject private var pathWrapper = PathWrapper(path: [])
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,15 +23,7 @@ struct NodeViewRouter: View {
             }
 
             // Breadcrumb at the bottom
-            BreadcrumbView(path: $pathWrapper.path, selectedNode: $selectedNode)
-        }
-        .onAppear {
-            pathWrapper.path = pathToNode(node)
-            print("NodeViewRouter appeared with path: \(pathWrapper.path.map { $0.name })")
-        }
-        .onChange(of: node) {
-            pathWrapper.path = pathToNode(node)
-            print("NodeViewRouter detected node change: \(node.name)")
+            BreadcrumbView(selectedNode: $selectedNode)
         }
     }
 
@@ -65,13 +56,5 @@ struct NodeViewRouter: View {
         default:
             Text("Unsupported node type")
         }
-    }
-}
-
-class PathWrapper: ObservableObject {
-    @Published var path: [FDDNode] = []
-
-    init(path: [FDDNode]) {
-        self.path = path
     }
 }

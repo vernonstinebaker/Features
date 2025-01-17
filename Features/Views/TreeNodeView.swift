@@ -71,13 +71,8 @@ struct TreeNodeView: View {
                     Label("Delete", systemImage: "trash")
                 }
             }
-            .alert("Delete Node", isPresented: $showDeleteConfirmation) {
-                Button("Delete", role: .destructive) {
-                    deleteNode()
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("Are you sure you want to delete this node and all its children? This action cannot be undone.")
+            .confirmDelete(isPresented: $showDeleteConfirmation) {
+                deleteNode()
             }
 
             if isExpanded {
@@ -92,11 +87,14 @@ struct TreeNodeView: View {
             }
         }
     }
+
     private func deleteNode() {
         if let parent = node.parent {
             parent.removeChild(node)
+            selectedNode = parent // Shift focus to the parent
         } else if document.rootNode?.id == node.id {
             document.rootNode = nil
+            selectedNode = nil // If the root node is deleted, clear the selection
         }
     }
 }

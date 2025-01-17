@@ -30,12 +30,24 @@ struct TreeView: View {
                 if let selectedNode = selectedNode {
                     if let parent = selectedNode.parent {
                         parent.removeChild(selectedNode)
+                        self.selectedNode = parent // Shift focus to the parent
                     } else if document.rootNode?.id == selectedNode.id {
                         document.rootNode = nil
+                        self.selectedNode = nil // If the root node is deleted, clear the selection
                     }
-                    self.selectedNode = nil
                 }
             })
         }
+    }
+}
+
+extension View {
+    func confirmDelete(isPresented: Binding<Bool>, onConfirm: @escaping () -> Void) -> some View {
+        self.confirmationDialog("Delete Node", isPresented: isPresented, actions: {
+            Button("Delete", role: .destructive, action: onConfirm)
+            Button("Cancel", role: .cancel) {}
+        }, message: {
+            Text("Are you sure you want to delete this node and all its children? This action cannot be undone.")
+        })
     }
 }

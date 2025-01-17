@@ -4,7 +4,8 @@ struct TreeViewToolbar: View {
     let selectedNode: FDDNode?
     let onAdd: () -> Void
     let onDelete: () -> Void
-    
+    @State private var showDeleteConfirmation: Bool = false
+
     var body: some View {
         HStack(spacing: 20) {
             Button(action: onAdd) {
@@ -14,14 +15,21 @@ struct TreeViewToolbar: View {
             }
             .buttonStyle(.plain)
             .disabled(selectedNode?.allowedChildTypes.isEmpty ?? true)
-            
-            Button(action: onDelete) {
+
+            Button(action: {
+                if selectedNode != nil {
+                    showDeleteConfirmation = true
+                }
+            }) {
                 Image(systemName: "minus.square")
                     .font(.system(size: 16))
                     .foregroundStyle(selectedNode == nil ? .gray : .red)
             }
             .buttonStyle(.plain)
             .disabled(selectedNode == nil)
+            .confirmDelete(isPresented: $showDeleteConfirmation) {
+                onDelete()
+            }
         }
         .frame(maxWidth: .infinity)
         .frame(height: 36)
