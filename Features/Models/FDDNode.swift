@@ -104,8 +104,8 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         let childProgress = children.compactMap { $0.calculateProgress() }
         guard !childProgress.isEmpty else { return nil }
 
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total ?? 0) }
-        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed ?? 0) }
+        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
+        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
 
         return Progress(completed: completedEffort, total: totalEffort)
     }
