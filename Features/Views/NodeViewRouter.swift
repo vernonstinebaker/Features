@@ -34,7 +34,7 @@ struct NodeViewRouter: View {
             path.insert(current, at: 0)
             currentNode = current.parent
         }
-        print("Path recalculated: \(path.map { $0.name })")
+//        print("Path recalculated: \(path.map { $0.name })")
         return path
     }
 

@@ -124,9 +124,9 @@ extension FDDNode {
         let decoder = JSONDecoder()
         
         // Print the raw JSON data for debugging
-        if let jsonString = String(data: data, encoding: .utf8) {
-            print("Raw JSON Data: \(jsonString)")
-        }
+//        if let jsonString = String(data: data, encoding: .utf8) {
+//            print("Raw JSON Data: \(jsonString)")
+//        }
         
         // Create a wrapper struct to decode only the `type` field
         struct TypeWrapper: Decodable {
@@ -135,7 +135,7 @@ extension FDDNode {
         
         // Decode the `type` field
         let typeWrapper = try decoder.decode(TypeWrapper.self, from: data)
-        print("Decoded type: \(typeWrapper.type)")
+//        print("Decoded type: \(typeWrapper.type)")
         
         guard let type = NodeType(rawValue: typeWrapper.type) else {
             throw DecodingError.dataCorrupted(
