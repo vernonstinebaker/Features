@@ -125,23 +125,24 @@ class Feature: FDDNode {
     }
 
     override func calculateProgress() -> Progress? {
-            guard let aspect = findParentAspect(),
-                  let definitions = aspect.info?.milestoneDefinitions else { return nil }
+        guard let aspect = findParentAspect(),
+              let definitions = aspect.info?.milestoneDefinitions else { return nil }
 
-            let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-                if milestone.status == .complete,
-                   let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                    return total + definition.effort
-                }
-                return total
+        let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+            if milestone.status == .complete,
+               let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
+                return total + definition.effort
             }
+            return total
+        }
 
-            let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-            let newProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
-           
-            progress = newProgress
-            
-            return progress
+        let totalEffort = definitions.reduce(0) { $0 + $1.effort }
+        let newProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
+
+        // Notify parent nodes to recalculate their progress
+        notifyParent()
+
+        return newProgress
     }
     
     override func findParentAspect() -> Aspect? {

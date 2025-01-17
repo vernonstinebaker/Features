@@ -98,14 +98,24 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
         return nil
     }
-    
+
     func calculateProgress() -> Progress? {
-           let childFeatures = children.compactMap { $0 as? Feature }
-           guard !childFeatures.isEmpty else { return nil }
+        // Default implementation for non-leaf nodes
+        let childProgress = children.compactMap { $0.calculateProgress() }
+        guard !childProgress.isEmpty else { return nil }
 
-           let totalEffort = childFeatures.reduce(0) { $0 + ($1.calculateProgress()?.total ?? 0) }
-           let completedEffort = childFeatures.reduce(0) { $0 + ($1.calculateProgress()?.completed ?? 0) }
+        let totalEffort = childProgress.reduce(0) { $0 + ($1.total ?? 0) }
+        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed ?? 0) }
 
-           return Progress(completed: completedEffort, total: totalEffort)
+        return Progress(completed: completedEffort, total: totalEffort)
+    }
+
+    // Notify parent nodes to recalculate progress
+    func notifyParent() {
+        // Defer the notification to avoid triggering a view update during rendering
+        DispatchQueue.main.async {
+            self.parent?.objectWillChange.send()
+            self.parent?.notifyParent()
+        }
     }
 }
