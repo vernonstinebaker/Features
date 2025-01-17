@@ -2,7 +2,6 @@ import SwiftUI
 
 struct WorkPackageRow: View {
     @Binding var workPackage: WorkPackage
-    let onDelete: () -> Void
     
     var body: some View {
         HStack {
@@ -19,49 +18,6 @@ struct WorkPackageRow: View {
             
             Text("\(workPackage.featureSeqs.count)")
                 .frame(width: 80)
-            
-            Button(action: onDelete) {
-                Image(systemName: "minus.circle.fill")
-                    .foregroundColor(.red)
-            }
-            .buttonStyle(.plain)
-            .frame(width: 30)
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .background(Color(.textBackgroundColor))
-        .overlay(
-            Rectangle()
-                .frame(height: 1)
-                .foregroundColor(Color(.separatorColor))
-                .opacity(0.3),
-            alignment: .bottom
-        )
     }
 }
-
-struct EmptyWorkPackageRow: View {
-    var body: some View {
-        HStack {
-            Text("")
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text("")
-                .frame(width: 80)
-            Text("")
-                .frame(width: 80)
-            Text("")
-                .frame(width: 30)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .background(Color(.textBackgroundColor))
-        .overlay(
-            Rectangle()
-                .frame(height: 1)
-                .foregroundColor(Color(.separatorColor))
-                .opacity(0.3),
-            alignment: .bottom
-        )
-    }
-}
-

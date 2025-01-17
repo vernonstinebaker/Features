@@ -64,11 +64,13 @@ struct WorkPackageView: View {
                             get: { workPackages[index] },
                             set: { project.workPackages?[index] = $0 }
                         )
-                        WorkPackageRow(workPackage: workPackageBinding, onDelete: {
+                        GenericRow(content: {
+                           WorkPackageRow(workPackage: workPackageBinding)
+                        }, onDelete: {
                             project.deleteWorkPackage(at: index)
                         })
                     } else {
-                        EmptyWorkPackageRow()
+                       EmptyRow()
                     }
                 }
             }

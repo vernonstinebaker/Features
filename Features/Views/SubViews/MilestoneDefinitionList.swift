@@ -13,7 +13,7 @@ struct MilestoneDefinitionList: View {
     }
     
     var body: some View {
-        GroupBox("Milestone Definitions") {
+        GroupBox {
             VStack(spacing: 0) {
                 // Header with "New Milestone" button
                 HStack {
@@ -74,12 +74,13 @@ struct MilestoneDefinitionList: View {
                                         }
                                     }
                                 )
-                                MilestoneDefinitionRow(
-                                    definition: definitionBinding,
-                                    onDelete: { deleteMilestoneDefinition(at: index) }
-                                )
+                                GenericRow(content: {
+                                    MilestoneDefinitionRow(definition: definitionBinding)
+                                }, onDelete: {
+                                    deleteMilestoneDefinition(at: index)
+                                })
                             } else {
-                                EmptyMilestoneDefinitionRow()
+                                EmptyRow()
                             }
                         }
                     }
@@ -110,6 +111,10 @@ struct MilestoneDefinitionList: View {
                 .padding(.top, 8)
             }
             .padding(.vertical, 8)
+        } label: {
+            Text("Milestone Definitions")
+                .font(.headline)
+                .foregroundStyle(.secondary)
         }
     }
     

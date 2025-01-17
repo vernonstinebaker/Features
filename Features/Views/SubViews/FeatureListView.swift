@@ -57,11 +57,13 @@ struct FeatureListView: View {
                             get: { features[index] },
                             set: { project.features?[index] = $0 }
                         )
-                        FeatureRow(feature: featureBinding, onDelete: {
+                        GenericRow(content: {
+                            FeatureRow(feature: featureBinding)
+                        }, onDelete: {
                             project.deleteFeature(at: index)
                         })
                     } else {
-                        EmptyFeatureRow()
+                       EmptyRow()
                     }
                 }
             }

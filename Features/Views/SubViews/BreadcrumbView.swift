@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct BreadcrumbView: View {
-    let path: [FDDNode]
+    @Binding var path: [FDDNode] // Use Binding to make it reactive
     @Binding var selectedNode: FDDNode?
 
     var body: some View {
@@ -31,9 +31,8 @@ struct BreadcrumbView: View {
                 .padding(.horizontal)
             }
             .frame(height: 36)
-           
             .background(Color(.gray).opacity(0.1))
-           .overlay(
+            .overlay(
                 Rectangle()
                     .frame(height: 1)
                     .foregroundColor(Color.gray.opacity(0.3)),
