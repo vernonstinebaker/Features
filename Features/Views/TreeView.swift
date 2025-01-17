@@ -30,8 +30,8 @@ struct TreeView: View {
                 if let selectedNode = selectedNode {
                     if let parent = selectedNode.parent {
                         parent.removeChild(selectedNode)
-                    } else if document.rootNode.id == selectedNode.id {
-                        document.rootNode = Program(name: "Root Program")
+                    } else if document.rootNode?.id == selectedNode.id {
+                        document.rootNode = nil
                     }
                     self.selectedNode = nil
                 }

@@ -81,7 +81,7 @@ struct TreeNodeView: View {
             }
 
             if isExpanded {
-                ForEach(node.children) { child in
+               ForEach(node.children) { child in
                     TreeNodeView(
                         node: child,
                         selectedNode: $selectedNode,
@@ -95,8 +95,8 @@ struct TreeNodeView: View {
     private func deleteNode() {
         if let parent = node.parent {
             parent.removeChild(node)
-        } else if document.rootNode.id == node.id {
-            document.rootNode = Program(name: "Root Program")
+        } else if document.rootNode?.id == node.id {
+            document.rootNode = nil
         }
     }
 }
