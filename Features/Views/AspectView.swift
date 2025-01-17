@@ -7,16 +7,20 @@ struct AspectView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 // General Information Section
-                GroupBox("General Information") {
+                GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         TextField("Name", text: $aspect.name)
                             .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("General Information")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
 
                 // Aspect Information Section
-                GroupBox("Aspect Information") {
+                GroupBox {
                     let info = aspect.info ?? AspectInfo()
                     VStack(alignment: .leading, spacing: 12) {
                         TextField("Subject", text: .init(
@@ -60,6 +64,10 @@ struct AspectView: View {
                         .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("Aspect Information")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
 
                 // Milestone Definitions Section

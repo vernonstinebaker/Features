@@ -7,7 +7,7 @@ struct SubjectView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 // General Information Section
-                GroupBox("General Information") {
+                GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         TextField("Name", text: $subject.name)
                             .textFieldStyle(.roundedBorder)
@@ -21,8 +21,12 @@ struct SubjectView: View {
                         .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("General Information")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
-
+                
                 Spacer()
             }
             .padding()

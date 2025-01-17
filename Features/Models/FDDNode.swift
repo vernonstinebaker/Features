@@ -100,11 +100,11 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     }
 
     func calculateProgress() -> Progress? {
-        // Default implementation for non-leaf nodes
         let childProgress = children.compactMap { $0.calculateProgress() }
+        
         guard !childProgress.isEmpty else { return nil }
 
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
+        let totalEffort = childProgress.reduce(0) { $0 + ($1.total ) }
         let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
 
         return Progress(completed: completedEffort, total: totalEffort)

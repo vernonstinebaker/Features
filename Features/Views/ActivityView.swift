@@ -6,7 +6,7 @@ struct ActivityView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                GroupBox("General Information") {
+                GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         // Name Field
                         TextField("Name", text: $activity.name)
@@ -19,6 +19,10 @@ struct ActivityView: View {
                         .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("General Information")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
 
                 Spacer()

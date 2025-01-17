@@ -7,7 +7,7 @@ struct FeatureView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 // General Information Section
-                GroupBox("General Information") {
+                GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         // Feature Name
                         TextField("Name", text: Binding(
@@ -24,12 +24,16 @@ struct FeatureView: View {
                         .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("General Information")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
                 
                 // Work Package Section
                 if let project = feature.findParentProject(),
                    let workPackages = project.workPackages {
-                    GroupBox("Work Package") {
+                    GroupBox {
                         Picker("Work Package", selection: Binding(
                             get: { feature.workPackageId },
                             set: { newValue in
@@ -54,11 +58,15 @@ struct FeatureView: View {
                             }
                         }
                         .padding(.vertical, 8)
+                    } label: {
+                        Text("Work Package")
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
                     }
                 }
                 
                 // Milestones Section
-                GroupBox("Milestones") {
+                GroupBox {
                     VStack(spacing: 0) {
                         // Milestone Header
                         HStack {
@@ -78,7 +86,7 @@ struct FeatureView: View {
                         if let aspect = feature.findParentAspect(),
                            let definitions = aspect.info?.milestoneDefinitions {
                             ForEach(definitions, id: \.name) { definition in
-                                MilestoneRow(
+                                GenericMilestoneRow(
                                     milestone: bindingForMilestone(named: definition.name),
                                     definition: definition,
                                     parentFeature: feature
@@ -88,6 +96,10 @@ struct FeatureView: View {
                         }
                     }
                     .padding(.vertical, 8)
+                } label: {
+                    Text("Milestones")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
                 }
             }
             .padding()
@@ -108,23 +120,20 @@ struct FeatureView: View {
                 set: { feature.milestones![index] = $0 }
             )
         } else {
-            // Create a new milestone if it doesn't exist
+           // Create a new milestone if it doesn't exist
             guard let aspect = feature.findParentAspect(),
                   let definition = aspect.info?.milestoneDefinitions?.first(where: { $0.name == name }) else {
                 // If no definition is found, return a dummy milestone (this should not happen in normal usage)
-                let dummyMilestone = Milestone(planned: Date(), definition: MilestoneDefinition(name: name, effort: 0))
-                feature.milestones?.append(dummyMilestone)
-                return Binding(get: { dummyMilestone }, set: { _ in })
+                fatalError("Milestone definition not found \(name)")
             }
-
+            
             // Create a new milestone based on the definition
             let newMilestone = Milestone(planned: Date(), definition: definition)
             feature.milestones?.append(newMilestone)
-            
+
             // Get the index of the newly added milestone
             guard let milestoneIndex = feature.milestones?.firstIndex(where: { $0.definition?.name == name }) else {
-                // Fallback to the dummy milestone if something goes wrong
-                return Binding(get: { newMilestone }, set: { _ in })
+                fatalError("Failed to find milestone after adding it.")
             }
             
             // Return a binding to the newly added milestone
