@@ -43,9 +43,7 @@ class FeaturesDocument: ReferenceFileDocument {
         do {
             let rootNode = try FDDNode.decodePolymorphic(from: data)
             self.rootNode = rootNode
-//            print("Successfully decoded rootNode: \(rootNode)")
         } catch {
-//            print("Failed to decode JSON: \(error)")
             self.rootNode = nil
             throw error
         }
