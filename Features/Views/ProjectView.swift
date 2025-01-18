@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ProjectView: View {
     @ObservedObject var project: Project
-    @Binding var selectedNode: FDDNode?
 
     var body: some View {
         ScrollView {
@@ -20,7 +19,6 @@ struct ProjectView: View {
                 }
 
                 WorkPackageView(project: project)
-                FeatureListView(project: project, selectedNode: $selectedNode)
 
                 Spacer()
             }

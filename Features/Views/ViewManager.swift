@@ -68,7 +68,7 @@ struct ViewManager: View {
         case let program as Program:
             ProgramView(program: program)
         case let project as Project:
-            ProjectView(project: project, selectedNode: $selectedNode)
+            ProjectView(project: project)
         case let aspect as Aspect:
             AspectView(aspect: aspect)
         case let subject as Subject:
