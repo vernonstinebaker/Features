@@ -9,19 +9,19 @@ struct MilestoneRow: View {
         HStack {
             Text(definition.name)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            
+
             DatePicker("", selection: Binding(
                 get: { milestone.planned ?? Date() },
                 set: { milestone.planned = $0 }
             ), displayedComponents: .date)
             .frame(width: 120)
-            
+
             DatePicker("", selection: Binding(
                 get: { milestone.actual ?? milestone.planned ?? Date() },
                 set: { milestone.actual = $0 }
             ), displayedComponents: .date)
             .frame(width: 120)
-            
+
             Toggle(isOn: Binding(
                 get: { milestone.status == .complete },
                 set: { isComplete in

@@ -18,7 +18,6 @@ struct FeatureView: View {
         }
     }
 
-    // MARK: - General Information Section
     private var generalInformationSection: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 12) {
@@ -44,7 +43,6 @@ struct FeatureView: View {
         }
     }
 
-    // MARK: - Work Package Section
     private var workPackageSection: some View {
         Group {
             if let project = feature.findParentProject(),
@@ -71,12 +69,55 @@ struct FeatureView: View {
         }
     }
 
-    // MARK: - Milestones Section
     private var milestonesSection: some View {
         GroupBox {
             VStack(spacing: 0) {
-                milestoneHeader
-                milestoneRows
+                // Header with "Milestones" title
+                HStack {
+                    Text("Milestones")
+                        .font(.headline)
+                    Spacer()
+                }
+                .padding(.bottom, 8)
+
+                // Column Headers
+                HStack {
+                    Text("Name")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text("Planned")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 120)
+                    Text("Actual")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 120)
+                    Text("Complete")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 80)
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 6)
+                .background(Color(.separatorColor).opacity(0.1))
+
+                // Milestone Rows
+                ScrollView {
+                    VStack(spacing: 0) {
+                        if let aspect = feature.findParentAspect(),
+                           let definitions = aspect.info?.milestoneDefinitions {
+                            ForEach(definitions.indices, id: \.self) { index in
+                                milestoneRow(for: index, definitions: definitions)
+                                Divider()
+                            }
+                        }
+                    }
+                }
+                .frame(maxHeight: .infinity) // Take up available space
+                .background(RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color(.separatorColor), lineWidth: 1))
             }
             .padding(.vertical, 8)
         } label: {
@@ -86,36 +127,6 @@ struct FeatureView: View {
         }
     }
 
-    // MARK: - Milestone Header
-    private var milestoneHeader: some View {
-        HStack {
-            Text("Milestone")
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text("Planned")
-                .frame(width: 120)
-            Text("Actual")
-                .frame(width: 120)
-            Text("Complete")
-                .frame(width: 80)
-        }
-        .padding(.vertical, 8)
-        .background(Color(.separatorColor).opacity(0.1))
-    }
-
-    // MARK: - Milestone Rows
-    private var milestoneRows: some View {
-        Group {
-            if let aspect = feature.findParentAspect(),
-               let definitions = aspect.info?.milestoneDefinitions {
-                ForEach(definitions.indices, id: \.self) { index in
-                    milestoneRow(for: index, definitions: definitions)
-                    Divider()
-                }
-            }
-        }
-    }
-
-    // MARK: - Milestone Row Helper
     private func milestoneRow(for index: Int, definitions: [MilestoneDefinition]) -> some View {
         let milestoneBinding = Binding<Milestone>(
             get: {
@@ -134,7 +145,7 @@ struct FeatureView: View {
         )
 
         return MilestoneRow(
-            feature: feature, // Pass the feature here
+            feature: feature,
             milestone: milestoneBinding,
             definition: definitions[index]
         )
