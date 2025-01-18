@@ -5,14 +5,21 @@ struct FeatureRow: View {
     
     var body: some View {
         HStack {
-            // TextField for editing the feature name
+            Image(systemName: "line.3.horizontal")
+                .foregroundColor(.gray)
+                .frame(width: 20)
+                .padding(.trailing, 4)
+            
             TextField("Name", text: $feature.name)
                 .textFieldStyle(.plain)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
-            // Display the feature status
-            Text(feature.status.rawValue)
-                .frame(width: 100)
+            TextField("", text: Binding(
+                get: { feature.initials ?? "" },
+                set: { feature.initials = $0.isEmpty ? nil : $0 }
+            ))
+            .textFieldStyle(.plain)
+            .frame(width: 80)
         }
     }
 }

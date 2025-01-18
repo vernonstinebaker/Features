@@ -38,7 +38,7 @@ struct ContentView: View {
             }
         } detail: {
             if let selectedNode = selectedNode {
-                NodeViewRouter(node: selectedNode, selectedNode: $selectedNode)
+                ViewManager(node: selectedNode, selectedNode: $selectedNode)
             } else {
                 Text("Select a node to view details")
             }
