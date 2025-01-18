@@ -18,7 +18,7 @@ struct ProjectView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                WorkPackageView(project: project)
+                WorkPackageList(project: project)
 
                 Spacer()
             }

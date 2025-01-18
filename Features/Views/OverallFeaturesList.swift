@@ -94,7 +94,8 @@ struct OverallFeaturesList: View {
         let newFeature = Feature(
             name: "New Feature",
             seq: (project.features?.count ?? 0) + 1,
-            displayOrder: project.features?.count ?? 0
+            displayOrder: project.features?.count ?? 0,
+            initials: "" // Ensure initials is set to an empty string
         )
         project.addFeature(newFeature)
     }

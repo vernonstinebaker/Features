@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct WorkPackageView: View {
+struct WorkPackageList: View {
     @ObservedObject var project: Project
     private let visibleRows = 6
     
@@ -55,26 +55,27 @@ struct WorkPackageView: View {
     
     // Work Package List
     private var workPackageList: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                ForEach(0..<max(visibleRows, project.workPackages?.count ?? 0), id: \.self) { index in
-                    if let workPackages = project.workPackages, index < workPackages.count {
-                        // Safely create a non-optional Binding<WorkPackage>
-                        let workPackageBinding = Binding<WorkPackage>(
-                            get: { workPackages[index] },
-                            set: { project.workPackages?[index] = $0 }
-                        )
-                        GenericRow(content: {
-                           WorkPackageRow(workPackage: workPackageBinding)
-                        }, onDelete: {
-                            project.deleteWorkPackage(at: index)
-                        })
-                    } else {
-                       EmptyRow()
-                    }
+        List {
+            if let workPackages = project.workPackages {
+                ForEach(workPackages.indices, id: \.self) { index in
+                    let workPackageBinding = Binding<WorkPackage>(
+                        get: { workPackages[index] },
+                        set: { project.workPackages?[index] = $0 }
+                    )
+                    WorkPackageRow(workPackage: workPackageBinding)
+                        .swipeActions {
+                            Button(role: .destructive) {
+                                project.deleteWorkPackage(at: index)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                 }
+            } else {
+                EmptyView()
             }
         }
+        .listStyle(.plain)
         .frame(height: CGFloat(visibleRows) * 32)
         .background(RoundedRectangle(cornerRadius: 8)
             .stroke(Color(.separatorColor), lineWidth: 1))

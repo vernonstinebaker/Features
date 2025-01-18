@@ -50,41 +50,41 @@ struct MilestoneDefinitionList: View {
                 .background(Color(.separatorColor).opacity(0.1))
                 
                 // Milestone Definitions List
-                ScrollView {
-                    VStack(spacing: 0) {
-                        ForEach(0..<max(visibleRows, aspect.info?.milestoneDefinitions?.count ?? 0), id: \.self) { index in
-                            if let definitions = aspect.info?.milestoneDefinitions,
-                               index < definitions.count {
-                                // Safely create a non-optional Binding<MilestoneDefinition>
-                                let definitionBinding = Binding<MilestoneDefinition>(
-                                    get: { definitions[index] },
-                                    set: { newValue in
-                                        let updatedAspect = aspect
-                                        if updatedAspect.info == nil {
-                                            updatedAspect.info = AspectInfo()
-                                        }
-                                        if updatedAspect.info?.milestoneDefinitions == nil {
-                                            updatedAspect.info?.milestoneDefinitions = []
-                                        }
-                                        
-                                        let currentEffort = totalEffort - (updatedAspect.info?.milestoneDefinitions?[index].effort ?? 0)
-                                        if currentEffort + newValue.effort <= 100 {
-                                            updatedAspect.info?.milestoneDefinitions?[index] = newValue
-                                            aspect.info = updatedAspect.info
-                                        }
+                List {
+                    if let definitions = aspect.info?.milestoneDefinitions {
+                        ForEach(definitions.indices, id: \.self) { index in
+                            let definitionBinding = Binding<MilestoneDefinition>(
+                                get: { definitions[index] },
+                                set: { newValue in
+                                    let updatedAspect = aspect
+                                    if updatedAspect.info == nil {
+                                        updatedAspect.info = AspectInfo()
                                     }
-                                )
-                                GenericRow(content: {
-                                    MilestoneDefinitionRow(definition: definitionBinding)
-                                }, onDelete: {
-                                    deleteMilestoneDefinition(at: index)
-                                })
-                            } else {
-                                EmptyRow()
-                            }
+                                    if updatedAspect.info?.milestoneDefinitions == nil {
+                                        updatedAspect.info?.milestoneDefinitions = []
+                                    }
+                                    
+                                    let currentEffort = totalEffort - (updatedAspect.info?.milestoneDefinitions?[index].effort ?? 0)
+                                    if currentEffort + newValue.effort <= 100 {
+                                        updatedAspect.info?.milestoneDefinitions?[index] = newValue
+                                        aspect.info = updatedAspect.info
+                                    }
+                                }
+                            )
+                            MilestoneDefinitionRow(definition: definitionBinding)
+                                .swipeActions {
+                                    Button(role: .destructive) {
+                                        deleteMilestoneDefinition(at: index)
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
                         }
+                    } else {
+                        EmptyView()
                     }
                 }
+                .listStyle(.plain)
                 .frame(height: CGFloat(visibleRows) * 32)
                 .background(RoundedRectangle(cornerRadius: 8)
                     .stroke(Color(.separatorColor), lineWidth: 1))
