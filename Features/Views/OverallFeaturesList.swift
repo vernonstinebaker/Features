@@ -3,7 +3,8 @@ import SwiftUI
 struct OverallFeaturesList: View {
     @ObservedObject var project: Project
     @Binding var selectedNode: FDDNode?
-    private let visibleRows = 6
+    @State private var draggedFeature: Feature? = nil // Track the dragged feature
+    @State private var dropTargetIndex: Int? = nil // Track the current drop target index
 
     var body: some View {
         VStack(spacing: 0) {
@@ -11,8 +12,8 @@ struct OverallFeaturesList: View {
             columnHeaders
             featureList
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading) // Fill available space
-        .padding(.horizontal) // Add horizontal padding for better spacing
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.horizontal)
     }
 
     private var headerView: some View {
@@ -53,6 +54,11 @@ struct OverallFeaturesList: View {
     private var featureList: some View {
         ScrollView {
             VStack(spacing: 0) {
+                // Add a top drop target for inserting at the beginning of the list
+                if dropTargetIndex == 0 {
+                    dropTargetView
+                }
+
                 if let features = project.features {
                     ForEach(features.indices, id: \.self) { index in
                         let feature = features[index]
@@ -68,29 +74,54 @@ struct OverallFeaturesList: View {
                             project.deleteFeature(at: index)
                         })
                         .onDrag {
+                            // Store the dragged feature
+                            draggedFeature = feature
                             return NSItemProvider(object: String(index) as NSString)
                         }
                         .onDrop(of: [.text], delegate: DropViewDelegate(
                             project: project,
-                            currentIndex: index
+                            currentIndex: index,
+                            draggedFeature: $draggedFeature,
+                            dropTargetIndex: $dropTargetIndex
                         ))
-                    }
-                    .onMove { source, destination in
-                        project.features?.move(fromOffsets: source, toOffset: destination)
-                        // Update display order
-                        for (index, feature) in (project.features ?? []).enumerated() {
-                            feature.displayOrder = index
+                        .background(
+                            Group {
+                                if dropTargetIndex == index {
+                                    Color.accentColor.opacity(0.1) // Highlight the drop target
+                                } else if draggedFeature == feature {
+                                    Color.accentColor.opacity(0.05) // Highlight the dragged feature
+                                } else {
+                                    Color.clear
+                                }
+                            }
+                        )
+
+                        // Add a drop target below each row
+                        if dropTargetIndex == index + 1 {
+                            dropTargetView
                         }
                     }
                 } else {
                     EmptyRow()
                 }
+
+                // Add a bottom drop target for inserting at the end of the list
+                if dropTargetIndex == (project.features?.count ?? 0) {
+                    dropTargetView
+                }
             }
-            .frame(maxWidth: .infinity) // Ensure the VStack fills the width
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxHeight: .infinity) // Ensure the ScrollView fills the height
+        .frame(maxHeight: .infinity)
         .background(RoundedRectangle(cornerRadius: 8)
             .stroke(Color(.separatorColor), lineWidth: 1))
+    }
+
+    private var dropTargetView: some View {
+        Rectangle()
+            .fill(Color.accentColor.opacity(0.2))
+            .frame(height: 4)
+            .padding(.horizontal, 8)
     }
 
     private func addFeature() {
@@ -106,20 +137,39 @@ struct OverallFeaturesList: View {
 struct DropViewDelegate: DropDelegate {
     let project: Project
     let currentIndex: Int
+    @Binding var draggedFeature: Feature?
+    @Binding var dropTargetIndex: Int?
+
+    func dropEntered(info: DropInfo) {
+        // Update the drop target index when dragging over a row
+        dropTargetIndex = currentIndex
+    }
+
+    func dropExited(info: DropInfo) {
+        // Clear the drop target index when dragging exits the row
+        dropTargetIndex = nil
+    }
 
     func performDrop(info: DropInfo) -> Bool {
-        guard let item = info.itemProviders(for: [.text]).first else { return false }
-        item.loadObject(ofClass: NSString.self) { (data, _) in
-            if let data = data as? String, let sourceIndex = Int(data) {
-                DispatchQueue.main.async {
-                    project.features?.move(fromOffsets: IndexSet(integer: sourceIndex), toOffset: currentIndex > sourceIndex ? currentIndex + 1 : currentIndex)
-                    // Update display order
-                    for (index, feature) in (project.features ?? []).enumerated() {
-                        feature.displayOrder = index
-                    }
-                }
+        guard let draggedFeature = draggedFeature else { return false }
+        guard let features = project.features else { return false }
+        guard let sourceIndex = features.firstIndex(where: { $0.id == draggedFeature.id }) else { return false }
+
+        // Move the feature
+        withAnimation {
+            project.features?.move(
+                fromOffsets: IndexSet(integer: sourceIndex),
+                toOffset: currentIndex > sourceIndex ? currentIndex : currentIndex + 1
+            )
+            // Update display order
+            for (index, feature) in (project.features ?? []).enumerated() {
+                feature.displayOrder = index
             }
         }
+
+        // Clear the dragged feature and drop target index
+        self.draggedFeature = nil
+        self.dropTargetIndex = nil
         return true
     }
 }
