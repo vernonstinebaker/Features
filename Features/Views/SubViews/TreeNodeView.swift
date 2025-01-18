@@ -86,6 +86,9 @@ struct TreeNodeView: View {
                 }
             }
         }
+        .onReceive(node.objectWillChange) { _ in
+            print("Received notice to update view for node \(node.name)")
+        }
     }
 
     private func deleteNode() {

@@ -1,6 +1,7 @@
 import Foundation
 
 struct Milestone: Codable, Equatable, Hashable {
+    var id: UUID
     var planned: Date?
     var actual: Date?
     var status: StatusEnum?
@@ -9,14 +10,21 @@ struct Milestone: Codable, Equatable, Hashable {
     var baseAttributes: BaseAttributes?
 
     init(
+        id: UUID = UUID(),
         planned: Date? = nil,
         definition: MilestoneDefinition,
-        status: StatusEnum = .notstarted
+        status: StatusEnum = .notstarted,
+        actual: Date? = nil,
+        extensionElements: [String: String]? = nil,
+        baseAttributes: BaseAttributes? = nil
     ) {
-        self.definition = definition
+        self.id = id
         self.planned = planned
+        self.definition = definition
         self.status = status
-        self.actual = nil
+        self.actual = actual
+        self.extensionElements = extensionElements
+        self.baseAttributes = baseAttributes
     }
 
     var isOverdue: Bool {

@@ -1,4 +1,5 @@
-import SwiftUI
+import Foundation
+import Combine
 
 class Feature: FDDNode {
     @Published var status: FeatureStatus
@@ -124,9 +125,39 @@ class Feature: FDDNode {
         hasher.combine(baseAttributes)
     }
 
-    override func calculateProgress() -> Progress? {
+    func updateMilestones() {
         guard let aspect = findParentAspect(),
-              let definitions = aspect.info?.milestoneDefinitions else { return nil }
+              let definitions = aspect.info?.milestoneDefinitions else {
+            DispatchQueue.main.async {
+                self.milestones = nil
+            }
+            return
+        }
+
+        var updatedMilestones = milestones ?? []
+        for definition in definitions {
+            if !updatedMilestones.contains(where: { $0.definition?.name == definition.name }) {
+                updatedMilestones.append(Milestone(definition: definition))
+            }
+        }
+
+        // Defer the state change to avoid publishing during view updates
+        DispatchQueue.main.async {
+            self.milestones = updatedMilestones
+            self.shouldRecalculateProgress = true
+        }
+    }
+
+    override func calculateProgress() -> Progress? {
+        guard shouldRecalculateProgress else {
+            return cachedProgress
+        }
+
+        guard let aspect = findParentAspect(),
+              let definitions = aspect.info?.milestoneDefinitions else {
+            cachedProgress = nil
+            return nil
+        }
 
         let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
             if milestone.status == .complete,
@@ -137,33 +168,23 @@ class Feature: FDDNode {
         }
 
         let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-        let newProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
+        cachedProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
+        shouldRecalculateProgress = false
 
-        // Notify parent nodes to recalculate their progress
-        notifyParent()
-
-        return newProgress
-    }
-    
-    override func findParentAspect() -> Aspect? {
-        var currentNode: FDDNode? = self
-        while let parent = currentNode?.parent {
-            if let aspect = parent as? Aspect {
-                return aspect
-            }
-            currentNode = parent
-        }
-        return nil
+        return cachedProgress
     }
 
-    override func findParentProject() -> Project? {
-        var currentNode: FDDNode? = self
-        while let parent = currentNode?.parent {
-            if let project = parent as? Project {
-                return project
-            }
-            currentNode = parent
+    func markMilestoneComplete(at index: Int, isComplete: Bool) {
+        DispatchQueue.main.async {
+            guard var milestones = self.milestones, index < milestones.count else { return }
+            milestones[index].status = isComplete ? .complete : .notstarted
+            self.milestones = milestones
+            self.shouldRecalculateProgress = true
+            self.propagateProgressUpdate()
         }
-        return nil
+    }
+
+    private func propagateProgressUpdate() {
+        invalidateProgress()
     }
 }

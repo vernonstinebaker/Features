@@ -8,7 +8,9 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     @Published var children: [FDDNode] = []
     let type: NodeType
     weak var parent: FDDNode?
-
+    var cachedProgress: Progress?
+    var shouldRecalculateProgress = true
+    
     init(id: UUID = UUID(), name: String, type: NodeType, children: [FDDNode] = []) {
         self.id = id
         self.name = name
@@ -68,12 +70,14 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     func addChild(_ child: FDDNode) {
         child.parent = self
         children.append(child)
+        print("Added child \(child.name) to parent \(self.name). Parent set correctly.")
     }
-
+    
     func removeChild(_ child: FDDNode) {
         if let index = children.firstIndex(where: { $0.id == child.id }) {
             children.remove(at: index)
             child.parent = nil
+            print("Removed child \(child.name) from parent \(self.name). Parent cleared.")
         }
     }
 
@@ -100,25 +104,49 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     }
 
     func calculateProgress() -> Progress? {
+        guard shouldRecalculateProgress else {
+            print("Using cached progress for node \(self.name).")
+            return cachedProgress
+        }
+
+        print("Recalculating progress for node \(self.name).")
         let childProgress = children.compactMap { $0.calculateProgress() }
         
-        guard !childProgress.isEmpty else { return nil }
+        guard !childProgress.isEmpty else {
+            cachedProgress = nil
+            print("No child progress for node \(self.name). Returning nil.")
+            return nil
+        }
 
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total ) }
+        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
         let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
 
-        return Progress(completed: completedEffort, total: totalEffort)
+        cachedProgress = Progress(completed: completedEffort, total: totalEffort)
+        shouldRecalculateProgress = false
+
+        print("Calculated progress for node \(self.name): \(completedEffort)/\(totalEffort).")
+        return cachedProgress
     }
 
-    // Notify parent nodes to recalculate progress
+    func invalidateProgress() {
+        shouldRecalculateProgress = true
+        print("Invalidating progress for node \(self.name).")
+        objectWillChange.send() // Notify observers of this node
+        notifyParent()
+    }
+
     func notifyParent() {
-        // Defer the notification to avoid triggering a view update during rendering
-        DispatchQueue.main.async {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            print("Notifying parent of node \(self.name).")
+            self.parent?.invalidateProgress() // Invalidate parent's progress
             self.parent?.objectWillChange.send()
+            print("Sent objectWillChange to parent \(self.parent?.name ?? "nil").")
             self.parent?.notifyParent()
         }
     }
 }
+
 extension FDDNode {
     static func decodePolymorphic(from data: Data) throws -> FDDNode {
         let decoder = JSONDecoder()
