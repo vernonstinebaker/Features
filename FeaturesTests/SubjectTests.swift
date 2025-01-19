@@ -5,45 +5,65 @@ final class SubjectTests: XCTestCase {
 
     var subject: Subject!
     var activity: Activity!
+     var feature: Feature!
+    var milestoneDefinition: MilestoneDefinition!
+    var aspect: Aspect!
+     var program: Program!
+    var project: Project!
 
     override func setUp() {
         super.setUp()
         subject = Subject(name: "Test Subject")
-        activity = Activity(name: "Test Activity")
+         activity = Activity(name: "Test Activity")
+        feature = Feature(name: "Test Feature")
+        milestoneDefinition = MilestoneDefinition(name: "Milestone", effort: 10)
+        
+         aspect = Aspect(name: "Test Aspect")
+         aspect.info = AspectInfo()
+         aspect.info?.milestoneDefinitions = [milestoneDefinition]
+    
+          project = Project(name: "Project")
+           program = Program(name: "Program")
+        
+           feature.milestones = [Milestone(definition: milestoneDefinition, status: .complete)]
+          activity.addChild(feature)
+        
+          subject.addChild(activity)
+         aspect.addChild(subject)
+         project.addChild(aspect)
+           program.addChild(project)
     }
 
     override func tearDown() {
         subject = nil
         activity = nil
+        feature = nil
+        milestoneDefinition = nil
+         aspect = nil
+        project = nil
+        program = nil
         super.tearDown()
     }
 
     // MARK: - Activity Management Tests
 
     func testAddActivity() {
-        subject.addChild(activity)
         XCTAssertEqual(subject.activities?.count, 1)
         XCTAssertEqual(subject.activities?.first?.name, "Test Activity")
     }
 
     func testRemoveActivity() {
-        subject.addChild(activity)
         subject.removeChild(activity)
-        XCTAssertTrue(subject.activities?.isEmpty ?? true)
+         XCTAssertTrue(subject.activities?.isEmpty ?? true)
     }
 
     // MARK: - Progress Calculation Tests
 
     func testCalculateProgress() {
-        let feature = Feature(name: "Test Feature")
-        let milestone = Milestone(definition: MilestoneDefinition(name: "Milestone", effort: 10))
-        feature.milestones = [milestone]
-        activity.addChild(feature)
-        subject.addChild(activity)
-
+        feature.invalidateProgress()
         let progress = subject.calculateProgress()
         XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 0)
+        XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
     }
 }

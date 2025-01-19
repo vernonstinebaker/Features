@@ -5,45 +5,65 @@ final class ProgramTests: XCTestCase {
 
     var program: Program!
     var project: Project!
+    var aspect: Aspect!
+    var subject: Subject!
+    var activity: Activity!
+     var feature: Feature!
+    var milestoneDefinition: MilestoneDefinition!
+
 
     override func setUp() {
         super.setUp()
         program = Program(name: "Test Program")
+         program.projects = []
         project = Project(name: "Test Project")
+           aspect = Aspect(name: "Test Aspect")
+            subject = Subject(name: "Test Subject")
+            activity = Activity(name: "Test Activity")
+           feature = Feature(name: "Test Feature")
+            milestoneDefinition = MilestoneDefinition(name: "Milestone", effort: 10)
+        
+          aspect.info = AspectInfo()
+         aspect.info?.milestoneDefinitions = [milestoneDefinition]
+        
+           feature.milestones = [Milestone(definition: milestoneDefinition, status: .complete)]
+          activity.addChild(feature)
+           subject.addChild(activity)
+         aspect.addChild(subject)
+       project.addChild(aspect)
+          program.addChild(project)
     }
 
     override func tearDown() {
         program = nil
         project = nil
+         aspect = nil
+         subject = nil
+        activity = nil
+        feature = nil
+        milestoneDefinition = nil
         super.tearDown()
     }
 
     // MARK: - Project Management Tests
 
     func testAddProject() {
-        program.addChild(project)
-        XCTAssertEqual(program.projects.count, 1)
-        XCTAssertEqual(program.projects.first?.name, "Test Project")
+        XCTAssertEqual(program.children.count, 1)
+         XCTAssertEqual(program.children.first?.name, "Test Project")
     }
 
     func testRemoveProject() {
-        program.addChild(project)
         program.removeChild(project)
-        XCTAssertTrue(program.projects.isEmpty)
+        XCTAssertTrue(program.children.isEmpty)
     }
 
     // MARK: - Progress Calculation Tests
 
-    func testCalculateProgress() {
-        let feature = Feature(name: "Test Feature")
-        let milestone = Milestone(definition: MilestoneDefinition(name: "Milestone", effort: 10))
-        feature.milestones = [milestone]
-        project.addChild(feature)
-        program.addChild(project)
-
-        let progress = program.calculateProgress()
+     func testCalculateProgress() {
+        feature.invalidateProgress()
+         let progress = program.calculateProgress()
         XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 0)
+        XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
-    }
+     }
 }

@@ -35,13 +35,30 @@ final class ActivityTests: XCTestCase {
     // MARK: - Progress Calculation Tests
 
     func testCalculateProgress() {
-        let milestone = Milestone(definition: MilestoneDefinition(name: "Milestone", effort: 10))
-        feature.milestones = [milestone]
+        let milestone = Milestone(definition: MilestoneDefinition(name: "Milestone", effort: 10), status: .complete)
+          feature.milestones = [milestone]
+         
+        let aspect = Aspect(name: "Test Aspect")
+         aspect.info = AspectInfo()
+         aspect.info?.milestoneDefinitions = [MilestoneDefinition(name: "Milestone", effort: 10)]
+    
+         let subject = Subject(name: "Subject")
+         let project = Project(name: "Project")
+         let program = Program(name: "Program")
+        
+         subject.addChild(activity)
+        aspect.addChild(subject)
+        project.addChild(aspect)
+        program.addChild(project)
+        
         activity.addChild(feature)
+       
+        feature.invalidateProgress()
+
 
         let progress = activity.calculateProgress()
         XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 0)
+        XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
     }
 }
