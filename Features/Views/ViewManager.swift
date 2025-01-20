@@ -24,14 +24,17 @@ struct ViewManager: View {
                     }
                     .tag(0)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-
-                ParkingLotView()
-                    .tabItem {
-                        Label("Parking Lot", systemImage: "car.top.lane.dashed.badge.steeringwheel")
-                    }
-                    .tag(2)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 
+                if selectedNode != nil {
+                  ParkingLotView()
+                        .tabItem {
+                            Label("Parking Lot", systemImage: "car.top.lane.dashed.badge.steeringwheel")
+                        }
+                        .tag(2)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                 }
+
+
                 if let project = findProject(from: document.rootNode) {
                     OverallFeaturesList(project: project, selectedNode: $selectedNode)
                         .tabItem {

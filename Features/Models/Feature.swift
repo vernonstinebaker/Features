@@ -187,4 +187,46 @@ class Feature: FDDNode {
     private func propagateProgressUpdate() {
         invalidateProgress()
     }
+    
+    var dueDate: Date {
+        get {
+            if let milestones = milestones, !milestones.isEmpty,
+               let lastMilestone = milestones.last {
+                return lastMilestone.planned ?? findActivityTargetDate()
+            } else {
+                return findActivityTargetDate()
+            }
+        }
+        set {
+            if milestones == nil || milestones!.isEmpty {
+                if let activity = parent as? Activity {
+                    activity.target = DateFormatter.iso8601.string(from: newValue)
+                }
+            } else {
+                // Modify the last milestone directly
+                if var milestones = milestones, !milestones.isEmpty {
+                    milestones[milestones.count - 1].planned = newValue
+                    self.milestones = milestones
+                }
+            }
+        }
+    }
+
+    var isPastDue: Bool {
+        return dueDate < Date()
+    }
+
+    private func findActivityTargetDate() -> Date {
+        if let activity = parent as? Activity,
+           let target = activity.target,
+           let date = DateFormatter.iso8601.date(from: target) {
+            return date
+        } else {
+            return Date()
+        }
+    }
+    
+    var parentActivity: Activity? {
+        return parent as? Activity
+    }
 }

@@ -39,9 +39,14 @@ struct ContentView: View {
         } detail: {
             if let selectedNode = selectedNode {
                 ViewManager(node: selectedNode, selectedNode: $selectedNode)
+                    .environmentObject(document)
             } else {
                 Text("Select a node to view details")
             }
+        }
+        .environmentObject(document)
+        .onChange(of: selectedNode) {
+            document.selectedNode = selectedNode 
         }
     }
 }

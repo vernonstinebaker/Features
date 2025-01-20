@@ -145,6 +145,50 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
             self.parent?.notifyParent()
         }
     }
+    
+    func queryFeatures() -> [Feature] {
+        var allFeatures: [Feature] = []
+        
+        switch self.type {
+        case .program:
+            // Program will return a composite of all features in it's child projects
+            for child in children {
+                allFeatures.append(contentsOf: child.queryFeatures())
+            }
+            return allFeatures
+        case .project:
+            // Get all features from all child aspects, subjects, and activities.
+            for child in children {
+                allFeatures.append(contentsOf: child.queryFeatures())
+            }
+            return allFeatures
+        case .aspect:
+            for child in children {
+               allFeatures.append(contentsOf: child.queryFeatures())
+           }
+           return allFeatures
+        case .subject:
+            // Get all features from child activities
+            for child in children {
+                allFeatures.append(contentsOf: child.queryFeatures())
+            }
+            return allFeatures
+        case .activity:
+            // Return the features array if it's not nil
+            if let activity = self as? Activity, let features = activity.features {
+                return features
+            } else {
+                return []
+            }
+            
+        case .feature:
+           // return just this feature
+           if let feature = self as? Feature {
+               return [feature]
+           }
+           return []
+       }
+   }
 }
 
 extension FDDNode {
