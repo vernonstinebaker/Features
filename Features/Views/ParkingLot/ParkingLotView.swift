@@ -12,15 +12,29 @@ struct ParkingLotView: View {
                 .padding()
             
             if let selectedNode = document.selectedNode {
-                if selectedNode.queryFeatures().isEmpty {
-                    Text("No features to display.")
-                        .font(.title3)
-                        .padding()
-                        .foregroundColor(.gray)
-                } else {
-                    FeatureGridView()
+                switch selectedNode.type {
+                case .program, .project, .aspect, .subject, .feature:
+                    if selectedNode.queryFeatures().isEmpty {
+                        Text("No features to display.")
+                            .font(.title3)
+                            .padding()
+                            .foregroundColor(.gray)
+                    } else {
+                        FeatureGridView(activity: Activity(name: "Default Activity"))
+                    }
+                case .activity:
+                    if let activity = selectedNode as? Activity {
+                        if activity.queryFeatures().isEmpty {
+                            Text("No features to display.")
+                                .font(.title3)
+                                .padding()
+                                .foregroundColor(.gray)
+                        } else {
+                            FeatureGridView(activity: activity)
+                        }
+                    }
                 }
-            } else {
+           } else {
                 Text("No node selected.")
                     .font(.title3)
                     .padding()
