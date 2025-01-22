@@ -21,13 +21,13 @@ class Activity: FDDNode {
     }
 
     required init(id: UUID = UUID(), name: String) {
-        self.status = .notStarted
-        self.features = nil
-        self.progress = nil
-        self.extensionElements = nil
-        self.baseAttributes = nil
-        self.target = nil
-        self.initials = nil
+        status = .notStarted
+        features = nil
+        progress = nil
+        extensionElements = nil
+        baseAttributes = nil
+        target = nil
+        initials = nil
         super.init(id: id, name: name, type: .activity)
     }
 

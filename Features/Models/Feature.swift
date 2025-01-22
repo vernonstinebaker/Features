@@ -159,7 +159,7 @@ class Feature: FDDNode {
     }
 
     func markMilestoneComplete(at index: Int, isComplete: Bool) {
-           guard var milestones = self.milestones, index < milestones.count else { return }
+           guard var milestones = milestones, index < milestones.count else { return }
             milestones[index].status = isComplete ? .complete : .notstarted
             self.milestones = milestones
              self.invalidateProgress()

@@ -1,4 +1,3 @@
-import Foundation
 import SwiftUI
 
 class Project: FDDNode {
@@ -15,9 +14,9 @@ class Project: FDDNode {
     }
 
     required init(id: UUID = UUID(), name: String) {
-        self.aspects = []
-        self.workPackages = nil // Initialize as nil since it's optional
-        self.features = nil // Initialize as nil since it's optional
+        aspects = []
+        workPackages = nil // Initialize as nil since it's optional
+        features = nil // Initialize as nil since it's optional
         super.init(id: id, name: name, type: .project)
     }
 

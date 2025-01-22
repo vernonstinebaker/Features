@@ -16,11 +16,11 @@ class Aspect: FDDNode {
     }
 
     required init(id: UUID = UUID(), name: String) {
-        self.info = nil
-        self.subjects = []
-        self.progress = nil
-        self.extensionElements = nil
-        self.baseAttributes = nil
+        info = nil
+        subjects = []
+        progress = nil
+        extensionElements = nil
+        baseAttributes = nil
         super.init(id: id, name: name, type: .aspect)
     }
 

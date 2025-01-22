@@ -11,7 +11,7 @@ class Program: FDDNode {
     }
 
     required init(id: UUID = UUID(), name: String) {
-        self.projects = []
+        projects = []
         super.init(id: id, name: name, type: .program)
     }
 
