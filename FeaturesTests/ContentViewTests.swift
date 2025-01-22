@@ -5,16 +5,20 @@ import SwiftUI
 final class ContentViewTests: XCTestCase {
 
     var document: FeaturesDocument!
+    var appState: AppState!
     var contentView: ContentView!
 
     override func setUp() {
         super.setUp()
         document = FeaturesDocument()
+        appState = document.appState
         contentView = ContentView(document: document)
+         appState.setDocument(document)
     }
 
     override func tearDown() {
         document = nil
+        appState = nil
         contentView = nil
         super.tearDown()
     }
@@ -22,12 +26,12 @@ final class ContentViewTests: XCTestCase {
     // MARK: - Root Node Creation Tests
 
     func testCreateProgramRootNode() {
-        contentView.document.createRootNode(rootNodeType: .program)
-        XCTAssertEqual(contentView.document.rootNode?.type, .program)
+        appState.createRootNode(rootNodeType: .program)
+        XCTAssertEqual(appState.rootNode?.type, .program)
     }
 
     func testCreateProjectRootNode() {
-        contentView.document.createRootNode(rootNodeType: .project)
-        XCTAssertEqual(contentView.document.rootNode?.type, .project)
+        appState.createRootNode(rootNodeType: .project)
+        XCTAssertEqual(appState.rootNode?.type, .project)
     }
 }

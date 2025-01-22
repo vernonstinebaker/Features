@@ -37,16 +37,11 @@ struct TreeNodeView: View {
                         .font(.caption)
                         .frame(width: 100, alignment: .trailing)
 
-                    if let progress = node.calculateProgress(), progress.total > 0 {
-                        let percentage = Int((Double(progress.completed) / Double(progress.total)) * 100)
-                        Text("\(percentage)%")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 50, alignment: .trailing)
-                    } else {
-                        Text("0%")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 50, alignment: .trailing)
-                    }
+                    let progress = node.calculateProgress()
+                    let percentage = progress != nil && progress!.total > 0 ?  Int((Double(progress!.completed) / Double(progress!.total)) * 100) : 0
+                    Text("\(percentage)%")
+                        .foregroundStyle(.secondary)
+                        .frame(width: 50, alignment: .trailing)
                 }
             }
             .frame(height: 24)
@@ -60,7 +55,7 @@ struct TreeNodeView: View {
             .contextMenu {
                 ForEach(node.allowedChildTypes, id: \.self) { childType in
                     Button("Add \(childType.rawValue)") {
-                        appState.addChild(to: node, ofType: childType, document: document)
+                        appState.addChild(to: node, ofType: childType)
                     }
                 }
 
@@ -71,7 +66,7 @@ struct TreeNodeView: View {
                 }
             }
             .confirmDelete(isPresented: $showDeleteConfirmation) {
-                appState.deleteNode(node: node, document: document)
+                appState.deleteNode(node: node)
             }
 
             if isExpanded {

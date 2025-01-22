@@ -9,14 +9,14 @@ struct ContentView: View {
                 List {
                     Section("Create Root Node") {
                         Button(action: {
-                            document.appState.createRootNode(rootNodeType: .program, document: document)
+                            document.appState.createRootNode(rootNodeType: .program)
                         }) {
                             Label("Program", systemImage: "folder.badge.plus")
                         }
                         .accessibilityIdentifier("programButton")
                         
                         Button(action: {
-                            document.appState.createRootNode(rootNodeType: .project, document: document)
+                            document.appState.createRootNode(rootNodeType: .project)
                         }) {
                             Label("Project", systemImage: "folder.badge.plus")
                         }
@@ -36,7 +36,7 @@ struct ContentView: View {
                     }
             }
         } detail: {
-            if let selectedNode = document.appState.selectedNode {
+            if document.appState.selectedNode != nil {
                 ViewManager()
                     .environmentObject(document)
             } else {
@@ -45,7 +45,7 @@ struct ContentView: View {
         }
         .environmentObject(document.appState)
         .onAppear {
-            document.appState.load(document: document)
+            document.appState.load()
         }
     }
 }

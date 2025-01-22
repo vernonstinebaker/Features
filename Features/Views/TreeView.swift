@@ -22,11 +22,11 @@ struct TreeView: View {
             TreeViewToolbar(selectedNode: appState.selectedNode, onAdd: {
                 if let selectedNode = appState.selectedNode, !selectedNode.allowedChildTypes.isEmpty {
                     let childType = selectedNode.allowedChildTypes[0]
-                    appState.addChild(to: selectedNode, ofType: childType, document: document)
+                    appState.addChild(to: selectedNode, ofType: childType)
                 }
             }, onDelete: {
                 if let selectedNode = appState.selectedNode {
-                    appState.deleteNode(node: selectedNode, document: document)
+                    appState.deleteNode(node: selectedNode)
                 }
             })
         }
