@@ -8,8 +8,6 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     @Published var children: [FDDNode] = []
     let type: NodeType
     weak var parent: FDDNode?
-    var cachedProgress: Progress?
-    var shouldRecalculateProgress = true
     
     init(id: UUID = UUID(), name: String, type: NodeType, children: [FDDNode] = []) {
         self.id = id
@@ -104,34 +102,23 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     }
 
     func calculateProgress() -> Progress? {
-        guard shouldRecalculateProgress else {
-            print("Using cached progress for node \(self.name).")
-            return cachedProgress
-        }
-
-        print("Recalculating progress for node \(self.name).")
         let childProgress = children.compactMap { $0.calculateProgress() }
-        
+
         guard !childProgress.isEmpty else {
-            cachedProgress = nil
-            print("No child progress for node \(self.name). Returning nil.")
+            print("No child progress for node \(name). Returning nil.")
             return nil
         }
 
         let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
         let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
 
-        cachedProgress = Progress(completed: completedEffort, total: totalEffort)
-        shouldRecalculateProgress = false
-
-        print("Calculated progress for node \(self.name): \(completedEffort)/\(totalEffort).")
-        return cachedProgress
+        print("Calculated progress for node \(name): \(completedEffort)/\(totalEffort).")
+        return Progress(completed: completedEffort, total: totalEffort)
     }
 
     func invalidateProgress() {
-        shouldRecalculateProgress = true
-        print("Invalidating progress for node \(self.name).")
-        objectWillChange.send() // Notify observers of this node
+        print("Invalidating progress for node \(name).")
+        objectWillChange.send()
         notifyParent()
     }
 
@@ -146,59 +133,20 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-    func queryFeatures() -> [Feature] {
-        var allFeatures: [Feature] = []
-        
-        switch self.type {
-        case .program:
-            // Program will return a composite of all features in it's child projects
-            for child in children {
-                allFeatures.append(contentsOf: child.queryFeatures())
-            }
-            return allFeatures
-        case .project:
-            // Get all features from all child aspects, subjects, and activities.
-            for child in children {
-                allFeatures.append(contentsOf: child.queryFeatures())
-            }
-            return allFeatures
-        case .aspect:
-            for child in children {
-               allFeatures.append(contentsOf: child.queryFeatures())
-           }
-           return allFeatures
-        case .subject:
-            // Get all features from child activities
-            for child in children {
-                allFeatures.append(contentsOf: child.queryFeatures())
-            }
-            return allFeatures
-        case .activity:
-            // Return the features array if it's not nil
-            if let activity = self as? Activity, let features = activity.features {
-                return features
+     func queryFeatures() -> [Feature] {
+        children.flatMap { child in
+            if let feature = child as? Feature {
+                return [feature]
             } else {
-                return []
+                return child.queryFeatures()
             }
-            
-        case .feature:
-           // return just this feature
-           if let feature = self as? Feature {
-               return [feature]
-           }
-           return []
-       }
-   }
+        }
+    }
 }
 
 extension FDDNode {
     static func decodePolymorphic(from data: Data) throws -> FDDNode {
         let decoder = JSONDecoder()
-        
-        // Print the raw JSON data for debugging
-//        if let jsonString = String(data: data, encoding: .utf8) {
-//            print("Raw JSON Data: \(jsonString)")
-//        }
         
         // Create a wrapper struct to decode only the `type` field
         struct TypeWrapper: Decodable {
@@ -207,7 +155,6 @@ extension FDDNode {
         
         // Decode the `type` field
         let typeWrapper = try decoder.decode(TypeWrapper.self, from: data)
-//        print("Decoded type: \(typeWrapper.type)")
         
         guard let type = NodeType(rawValue: typeWrapper.type) else {
             throw DecodingError.dataCorrupted(

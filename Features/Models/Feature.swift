@@ -27,16 +27,16 @@ class Feature: FDDNode {
     }
 
     required init(id: UUID = UUID(), name: String) {
-        self.status = .notStarted
-        self.seq = 0
-        self.displayOrder = nil
-        self.initials = nil
-        self.workPackageId = nil
-        self.milestones = nil
-        self.remarks = nil
-        self.progress = nil
-        self.extensionElements = nil
-        self.baseAttributes = nil
+        status = .notStarted
+        seq = 0
+        displayOrder = nil
+        initials = nil
+        workPackageId = nil
+        milestones = nil
+        remarks = nil
+        progress = nil
+        extensionElements = nil
+        baseAttributes = nil
         super.init(id: id, name: name, type: .feature)
     }
 
@@ -144,34 +144,27 @@ class Feature: FDDNode {
         // Defer the state change to avoid publishing during view updates
         DispatchQueue.main.async {
             self.milestones = updatedMilestones
-            self.shouldRecalculateProgress = true
         }
     }
 
     override func calculateProgress() -> Progress? {
-        guard shouldRecalculateProgress else {
-            return cachedProgress
-        }
+          guard let aspect = findParentAspect(),
+                let definitions = aspect.info?.milestoneDefinitions else {
+              return nil
+          }
 
-        guard let aspect = findParentAspect(),
-              let definitions = aspect.info?.milestoneDefinitions else {
-            cachedProgress = nil
-            return nil
-        }
+          let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+              if milestone.status == .complete,
+                 let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
+                  return total + definition.effort
+              }
+              return total
+          }
 
-        let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-            if milestone.status == .complete,
-               let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                return total + definition.effort
-            }
-            return total
-        }
-
-        let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-        cachedProgress = Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
-        shouldRecalculateProgress = false
-
-        return cachedProgress
+          let totalEffort = definitions.reduce(0) { $0 + $1.effort }
+        
+        print("Calculated progress for feature \(name): \(completedEffort)/\(totalEffort).")
+        return Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
     }
 
     func markMilestoneComplete(at index: Int, isComplete: Bool) {
@@ -179,8 +172,7 @@ class Feature: FDDNode {
             guard var milestones = self.milestones, index < milestones.count else { return }
             milestones[index].status = isComplete ? .complete : .notstarted
             self.milestones = milestones
-            self.shouldRecalculateProgress = true
-            self.propagateProgressUpdate()
+             self.invalidateProgress()
         }
     }
 
