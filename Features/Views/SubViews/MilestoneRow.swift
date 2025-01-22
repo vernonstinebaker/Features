@@ -22,17 +22,7 @@ struct MilestoneRow: View {
             ), displayedComponents: .date)
             .frame(width: 120)
 
-            Toggle(isOn: Binding(
-                get: { milestone.status == .complete },
-                set: { isComplete in
-                    if let index = feature.milestones?.firstIndex(where: { $0.id == milestone.id }) {
-                        feature.markMilestoneComplete(at: index, isComplete: isComplete)
-                    }
-                }
-            )) {
-                // Empty label to align the toggle properly
-            }
-            .frame(width: 80)
+            MilestoneToggle(feature: feature, milestone: $milestone)
         }
         .padding(.vertical, 8)
     }
