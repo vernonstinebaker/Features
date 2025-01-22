@@ -7,26 +7,42 @@ struct ParkingLotView: View {
     
     var body: some View {
         VStack {
-            Text("Parking Lot Chart")
-                .font(.largeTitle)
-                .padding()
-            
             if let selectedNode = document.selectedNode {
+                // Use DetailTitleBar to show node's type and name
+                DetailTitleBar(node: selectedNode)
+                
                 switch selectedNode.type {
-                case .program, .project, .aspect, .subject, .activity:
+                case .program, .project, .aspect, .subject:
                     if selectedNode.queryFeatures().isEmpty {
                         Text("No features to display.")
                             .font(.title3)
                             .padding()
                             .foregroundColor(.gray)
                     } else {
-                        FeatureGridView(activity: selectedNode as? Activity)
+                        FeatureGridView(activity: Activity(name: "Default Activity"))
+                    }
+                case .activity:
+                    if let activity = selectedNode as? Activity {
+                        if activity.queryFeatures().isEmpty {
+                            Text("No features to display.")
+                                .font(.title3)
+                                .padding()
+                                .foregroundColor(.gray)
+                        } else {
+                            FeatureGridView(activity: activity)
+                        }
                     }
                 case .feature:
-                     if let feature = selectedNode as? Feature {
-                         FeatureBoxView(feature: feature)
+                    // Render FeatureBoxView directly
+                    if let feature = selectedNode as? Feature {
+                        ScrollView {
+                            HStack {
+                                FeatureBoxView(feature: feature)
+                                Spacer()
+                           }
+                        }
                     }
-                 }
+               }
            } else {
                 Text("No node selected.")
                     .font(.title3)
