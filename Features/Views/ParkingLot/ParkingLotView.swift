@@ -10,7 +10,7 @@ struct ParkingLotView: View {
         VStack {
             if let selectedNode = appState.selectedNode {
                 // Use DetailTitleBar to show node's type and name
-                DetailTitleBar()
+                DetailTitleBar(node: selectedNode)
                 
                 switch selectedNode.type {
                 case .program, .project, .aspect, .subject:

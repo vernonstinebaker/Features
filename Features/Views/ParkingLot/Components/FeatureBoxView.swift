@@ -3,7 +3,12 @@ import SwiftUI
 struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
     @State private var isEditingProgress: Bool = false
-    @State private var isEditingDueDate: Bool = false
+  
+    private static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MM/yy"
+        return formatter
+    }()
     
     var body: some View {
         VStack(spacing: 0) {
@@ -24,10 +29,8 @@ struct FeatureBoxView: View {
                 }
             
             // Due Date
-            FeatureDueDateView(dueDate: $feature.dueDate, isPresented: $isEditingDueDate)
-                .onChange(of: feature.dueDate) {
-                    feature.updateMilestones()
-                }
+            dueDateView
+
             Spacer()
         }
         .background(backgroundColor)
@@ -44,5 +47,13 @@ struct FeatureBoxView: View {
         } else {
             return Color(red: 0.68, green: 0.85, blue: 0.90)
         }
+    }
+    
+    private var dueDateView: some View {
+        Text(Self.dateFormatter.string(from: feature.dueDate))
+            .font(.caption)
+            .bold()
+            .foregroundColor(.black)
+            .frame(height: 30)
     }
 }

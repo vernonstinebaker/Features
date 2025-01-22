@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct DetailTitleBar: View {
-    @EnvironmentObject var appState: AppState
+    @ObservedObject var node: FDDNode
 
     var body: some View {
-      if let node = appState.selectedNode {
+      
             HStack {
                 // Node type icon or label
                 Text(node.type.rawValue)
@@ -16,7 +16,7 @@ struct DetailTitleBar: View {
                     .cornerRadius(4)
 
                 // Node name
-                Text(node.name) // This will now update when node.name changes
+                Text(node.name)
                     .font(.title2)
                     .fontWeight(.medium)
                     .lineLimit(1)
@@ -32,8 +32,6 @@ struct DetailTitleBar: View {
                     .foregroundColor(Color(.separatorColor)), // macOS-compatible separator color
                 alignment: .bottom
             )
-        } else {
-            Text("No Node Selected")
-        }
+      
     }
 }

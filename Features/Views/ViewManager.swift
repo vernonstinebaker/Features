@@ -9,9 +9,13 @@ struct ViewManager: View {
         VStack(spacing: 0) {
             // Title bar at the top
             if appState.selectedTab == 0 {
-                DetailTitleBar()
+                if let selectedNode = appState.selectedNode {
+                     DetailTitleBar(node: selectedNode)
+                 }
             } else if appState.selectedTab == 1 {
-                DetailTitleBar()
+                 if let selectedNode = appState.selectedNode {
+                     DetailTitleBar(node: selectedNode)
+                 }
             }
             
             // Main content

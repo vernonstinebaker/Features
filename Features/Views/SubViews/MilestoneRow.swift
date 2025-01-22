@@ -14,13 +14,18 @@ struct MilestoneRow: View {
                 get: { milestone.planned ?? Date() },
                 set: { milestone.planned = $0 }
             ), displayedComponents: .date)
+            .datePickerStyle(.compact)
             .frame(width: 120)
+            .labelsHidden()
 
-            DatePicker("", selection: Binding(
+             DatePicker("", selection: Binding(
                 get: { milestone.actual ?? milestone.planned ?? Date() },
                 set: { milestone.actual = $0 }
             ), displayedComponents: .date)
+            .datePickerStyle(.compact)
             .frame(width: 120)
+            .labelsHidden()
+
 
             MilestoneToggle(feature: feature, milestone: $milestone)
         }
