@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TreeNodeView: View {
     @ObservedObject var node: FDDNode
-    @Binding var selectedNode: FDDNode?
+    @EnvironmentObject var appState: AppState
     @ObservedObject var document: FeaturesDocument
     let level: Int
     @State private var isExpanded: Bool = true
@@ -52,16 +52,15 @@ struct TreeNodeView: View {
             .frame(height: 24)
             .contentShape(Rectangle())
             .onTapGesture {
-                selectedNode = node
+                appState.selectNode(node: node)
             }
             .padding(.leading, CGFloat(level * 20))
             .padding(.trailing, 8)
-            .background(selectedNode?.id == node.id ? Color.accentColor.opacity(0.1) : Color.clear)
+            .background(appState.selectedNode?.id == node.id ? Color.accentColor.opacity(0.1) : Color.clear)
             .contextMenu {
                 ForEach(node.allowedChildTypes, id: \.self) { childType in
                     Button("Add \(childType.rawValue)") {
-                        let newNode = document.addChild(to: node, ofType: childType)
-                        selectedNode = newNode
+                        appState.addChild(to: node, ofType: childType, document: document)
                     }
                 }
 
@@ -72,14 +71,13 @@ struct TreeNodeView: View {
                 }
             }
             .confirmDelete(isPresented: $showDeleteConfirmation) {
-                deleteNode()
+                appState.deleteNode(node: node, document: document)
             }
 
             if isExpanded {
                ForEach(node.children) { child in
                     TreeNodeView(
                         node: child,
-                        selectedNode: $selectedNode,
                         document: document,
                         level: level + 1
                     )
@@ -88,16 +86,6 @@ struct TreeNodeView: View {
         }
         .onReceive(node.objectWillChange) { _ in
             print("Received notice to update view for node \(node.name)")
-        }
-    }
-
-    private func deleteNode() {
-        if let parent = node.parent {
-            parent.removeChild(node)
-            selectedNode = parent // Shift focus to the parent
-        } else if document.rootNode?.id == node.id {
-            document.rootNode = nil
-            selectedNode = nil // If the root node is deleted, clear the selection
         }
     }
 }

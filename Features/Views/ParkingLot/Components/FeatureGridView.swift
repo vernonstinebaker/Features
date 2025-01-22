@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 struct FeatureGridView: View {
     @EnvironmentObject private var document: FeaturesDocument
+    @EnvironmentObject private var appState: AppState
     @ObservedObject var activity: Activity
     @State private var draggedFeature: Feature?
     @State private var isDragging = false
@@ -14,7 +15,7 @@ struct FeatureGridView: View {
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
-                if let selectedNode = document.selectedNode, selectedNode.type == .subject, let subject = selectedNode as? Subject {
+                if let selectedNode = appState.selectedNode, selectedNode.type == .subject, let subject = selectedNode as? Subject {
                     // Subject level view: Render a single group box
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
@@ -39,7 +40,7 @@ struct FeatureGridView: View {
                     .padding()
                 } else {
                     // Activity or lower level view
-                    if let selectedNode = document.selectedNode {
+                    if let selectedNode = appState.selectedNode {
                         renderActivityGroups(from: selectedNode, availableWidth: geometry.size.width - 40)
                      }
                 }

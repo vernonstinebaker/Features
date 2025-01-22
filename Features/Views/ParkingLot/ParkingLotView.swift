@@ -2,14 +2,15 @@ import SwiftUI
 
 struct ParkingLotView: View {
     @EnvironmentObject var document: FeaturesDocument
+    @EnvironmentObject var appState: AppState
     @State private var showError = false
     @State private var errorMessage = ""
     
     var body: some View {
         VStack {
-            if let selectedNode = document.selectedNode {
+            if let selectedNode = appState.selectedNode {
                 // Use DetailTitleBar to show node's type and name
-                DetailTitleBar(node: selectedNode)
+                DetailTitleBar()
                 
                 switch selectedNode.type {
                 case .program, .project, .aspect, .subject:

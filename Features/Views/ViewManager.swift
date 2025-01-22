@@ -2,31 +2,31 @@ import SwiftUI
 import Combine
 
 struct ViewManager: View {
-    @ObservedObject var node: FDDNode
-    @Binding var selectedNode: FDDNode?
+    @EnvironmentObject var appState: AppState
     @EnvironmentObject var document: FeaturesDocument
-    @State private var selectedTab: Int = 0
 
     var body: some View {
         VStack(spacing: 0) {
             // Title bar at the top
-            if selectedTab == 0 {
-                DetailTitleBar(node: node)
-            } else if selectedTab == 1 {
-                DetailTitleBar(node: FDDNode(name: "Overall Feature List", type: .feature))
+            if appState.selectedTab == 0 {
+                DetailTitleBar()
+            } else if appState.selectedTab == 1 {
+                DetailTitleBar()
             }
             
             // Main content
-            TabView(selection: $selectedTab) {
-                viewForNode(node)
-                    .tabItem {
-                        Label("Details", systemImage: "list.bullet.rectangle")
-                    }
-                    .tag(0)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            TabView(selection: $appState.selectedTab) {
+                if let selectedNode = appState.selectedNode {
+                    viewForNode(selectedNode)
+                        .tabItem {
+                            Label("Details", systemImage: "list.bullet.rectangle")
+                        }
+                        .tag(0)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
                 
-                if selectedNode != nil {
-                  ParkingLotView()
+                if appState.selectedNode != nil {
+                    ParkingLotView()
                         .tabItem {
                             Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
                         }
@@ -34,9 +34,8 @@ struct ViewManager: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                  }
 
-
-                if let project = findProject(from: document.rootNode) {
-                    OverallFeaturesList(project: project, selectedNode: $selectedNode)
+                if let project = findProject(from: document.appState.rootNode) {
+                    OverallFeaturesList(project: project)
                         .tabItem {
                             Label("Overall Feature List", systemImage: "list.bullet")
                         }
@@ -47,7 +46,7 @@ struct ViewManager: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure TabView fills the available space
 
             // Breadcrumb at the bottom
-            BreadcrumbView(selectedNode: $selectedNode)
+            BreadcrumbView()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure the entire ViewManager fills the available space
     }

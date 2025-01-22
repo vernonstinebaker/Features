@@ -1,8 +1,7 @@
 import SwiftUI
 
 struct BreadcrumbView: View {
-    @Binding var selectedNode: FDDNode?
-    @EnvironmentObject var document: FeaturesDocument
+    @EnvironmentObject var appState: AppState
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,7 +15,7 @@ struct BreadcrumbView: View {
                         }
 
                         // Use an ObservedObject wrapper to observe changes to the node
-                        BreadcrumbNodeView(node: node, selectedNode: $selectedNode)
+                        BreadcrumbNodeView(node: node)
                     }
                 }
                 .padding(.horizontal)
@@ -33,7 +32,7 @@ struct BreadcrumbView: View {
     }
 
     private var path: [FDDNode] {
-        guard let selectedNode = selectedNode else {
+        guard let selectedNode = appState.selectedNode else {
             return []
         }
 
@@ -44,25 +43,5 @@ struct BreadcrumbView: View {
             currentNode = current.parent
         }
         return path
-    }
-}
-
-// A subview to observe changes to the node's name
-struct BreadcrumbNodeView: View {
-    @ObservedObject var node: FDDNode
-    @Binding var selectedNode: FDDNode?
-
-    var body: some View {
-        Button(action: {
-            selectedNode = node
-        }) {
-            Text(node.name)
-                .lineLimit(1)
-                .padding(.vertical, 4)
-                .padding(.horizontal, 8)
-                .background(selectedNode?.id == node.id ? Color.blue.opacity(0.2) : Color.clear)
-                .cornerRadius(4)
-        }
-        .buttonStyle(.plain)
     }
 }

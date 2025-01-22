@@ -3,15 +3,14 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 class FeaturesDocument: ReferenceFileDocument {
-    @Published var rootNode: FDDNode?
-    @Published var selectedNode: FDDNode?
+    
+    @Published var appState: AppState
 
     static var readableContentTypes: [UTType] { [.featuresDocument] }
     static var writableContentTypes: [UTType] { [.featuresDocument] }
 
     init() {
-        self.rootNode = nil
-        self.selectedNode = nil
+        self.appState = AppState()
     }
     
     func createRootNode(rootNodeType: NodeType) {
@@ -24,14 +23,14 @@ class FeaturesDocument: ReferenceFileDocument {
         default:
             fatalError("Invalid root node type")
         }
-        self.rootNode = rootNode
-        self.selectedNode = rootNode // set selected node when created.
+        appState.rootNode = rootNode
+        appState.selectedNode = rootNode // set selected node when created.
     }
 
     typealias Snapshot = FDDNode
 
     func snapshot(contentType: UTType) throws -> Snapshot {
-        guard let rootNode = rootNode else {
+        guard let rootNode = appState.rootNode else {
             throw CocoaError(.fileWriteUnknown)
         }
         return rootNode
@@ -39,18 +38,17 @@ class FeaturesDocument: ReferenceFileDocument {
 
     required init(configuration: ReadConfiguration) throws {
         guard let data = configuration.file.regularFileContents else {
-            self.rootNode = nil
-            self.selectedNode = nil
+            self.appState = AppState()
             return
         }
                 
         do {
             let rootNode = try FDDNode.decodePolymorphic(from: data)
-            self.rootNode = rootNode
-            self.selectedNode = rootNode // set selected node when loaded
+            self.appState = AppState()
+            appState.rootNode = rootNode
+            appState.selectedNode = rootNode // set selected node when loaded
         } catch {
-            self.rootNode = nil
-            self.selectedNode = nil
+            self.appState = AppState()
             throw error
         }
     }

@@ -2,16 +2,15 @@ import SwiftUI
 
 struct TreeView: View {
     @ObservedObject var node: FDDNode
-    @Binding var selectedNode: FDDNode?
+    @EnvironmentObject var appState: AppState
     @ObservedObject var document: FeaturesDocument
-
+    
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     TreeNodeView(
                         node: node,
-                        selectedNode: $selectedNode,
                         document: document,
                         level: 0
                     )
@@ -20,21 +19,14 @@ struct TreeView: View {
             }
 
             // Add the toolbar at the bottom
-            TreeViewToolbar(selectedNode: selectedNode, onAdd: {
-                if let selectedNode = selectedNode, !selectedNode.allowedChildTypes.isEmpty {
+            TreeViewToolbar(selectedNode: appState.selectedNode, onAdd: {
+                if let selectedNode = appState.selectedNode, !selectedNode.allowedChildTypes.isEmpty {
                     let childType = selectedNode.allowedChildTypes[0]
-                    let newNode = document.addChild(to: selectedNode, ofType: childType)
-                    self.selectedNode = newNode
+                    appState.addChild(to: selectedNode, ofType: childType, document: document)
                 }
             }, onDelete: {
-                if let selectedNode = selectedNode {
-                    if let parent = selectedNode.parent {
-                        parent.removeChild(selectedNode)
-                        self.selectedNode = parent // Shift focus to the parent
-                    } else if document.rootNode?.id == selectedNode.id {
-                        document.rootNode = nil
-                        self.selectedNode = nil // If the root node is deleted, clear the selection
-                    }
+                if let selectedNode = appState.selectedNode {
+                    appState.deleteNode(node: selectedNode, document: document)
                 }
             })
         }

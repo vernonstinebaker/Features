@@ -2,22 +2,21 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var document: FeaturesDocument
-    @State private var selectedNode: FDDNode?
 
     var body: some View {
         NavigationSplitView {
-            if document.rootNode == nil {
+            if document.appState.rootNode == nil {
                 List {
                     Section("Create Root Node") {
                         Button(action: {
-                            document.createRootNode(rootNodeType: .program)
+                            document.appState.createRootNode(rootNodeType: .program, document: document)
                         }) {
                             Label("Program", systemImage: "folder.badge.plus")
                         }
                         .accessibilityIdentifier("programButton")
                         
                         Button(action: {
-                            document.createRootNode(rootNodeType: .project)
+                            document.appState.createRootNode(rootNodeType: .project, document: document)
                         }) {
                             Label("Project", systemImage: "folder.badge.plus")
                         }
@@ -30,23 +29,23 @@ struct ContentView: View {
 
             } else {
             
-                TreeView(node: document.rootNode!, selectedNode: $selectedNode, document: document)
+                TreeView(node: document.appState.rootNode!, document: document)
                     .navigationTitle("FDD Tree")
                     .onAppear {
-                        selectedNode = document.rootNode
+                        document.appState.selectNode(node: document.appState.rootNode)
                     }
             }
         } detail: {
-            if let selectedNode = selectedNode {
-                ViewManager(node: selectedNode, selectedNode: $selectedNode)
+            if let selectedNode = document.appState.selectedNode {
+                ViewManager()
                     .environmentObject(document)
             } else {
                 Text("Select a node to view details")
             }
         }
-        .environmentObject(document)
-        .onChange(of: selectedNode) {
-            document.selectedNode = selectedNode 
+        .environmentObject(document.appState)
+        .onAppear {
+            document.appState.load(document: document)
         }
     }
 }

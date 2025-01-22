@@ -2,7 +2,7 @@ import SwiftUI
 
 struct OverallFeaturesList: View {
     @ObservedObject var project: Project
-    @Binding var selectedNode: FDDNode?
+    @EnvironmentObject var appState: AppState
 
     var body: some View {
         VStack(spacing: 0) {
