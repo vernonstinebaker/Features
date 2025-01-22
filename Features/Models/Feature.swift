@@ -128,23 +128,14 @@ class Feature: FDDNode {
     func updateMilestones() {
         guard let aspect = findParentAspect(),
               let definitions = aspect.info?.milestoneDefinitions else {
-            DispatchQueue.main.async {
-                self.milestones = nil
-            }
-            return
+           milestones = nil
+           return
         }
 
-        var updatedMilestones = milestones ?? []
-        for definition in definitions {
-            if !updatedMilestones.contains(where: { $0.definition?.name == definition.name }) {
-                updatedMilestones.append(Milestone(definition: definition))
-            }
+        let updatedMilestones = definitions.compactMap { definition in
+            milestones?.first(where: { $0.definition?.name == definition.name }) ?? Milestone(definition: definition)
         }
-
-        // Defer the state change to avoid publishing during view updates
-        DispatchQueue.main.async {
-            self.milestones = updatedMilestones
-        }
+        milestones = updatedMilestones
     }
 
     override func calculateProgress() -> Progress? {
@@ -168,12 +159,10 @@ class Feature: FDDNode {
     }
 
     func markMilestoneComplete(at index: Int, isComplete: Bool) {
-        DispatchQueue.main.async {
-            guard var milestones = self.milestones, index < milestones.count else { return }
+           guard var milestones = self.milestones, index < milestones.count else { return }
             milestones[index].status = isComplete ? .complete : .notstarted
             self.milestones = milestones
              self.invalidateProgress()
-        }
     }
 
     private func propagateProgressUpdate() {
