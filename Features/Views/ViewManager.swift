@@ -28,7 +28,7 @@ struct ViewManager: View {
                 if selectedNode != nil {
                   ParkingLotView()
                         .tabItem {
-                            Label("Parking Lot", systemImage: "car.top.lane.dashed.badge.steeringwheel")
+                            Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
                         }
                         .tag(2)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
