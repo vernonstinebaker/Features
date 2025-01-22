@@ -9,8 +9,7 @@ struct ProgramView: View {
                 // General Information Section
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        TextField("Name", text: $program.name)
-                            .textFieldStyle(.roundedBorder)
+                        FormField(title: "Name", text: $program.name)
                     }
                     .padding(.vertical, 8)
                 } label: {

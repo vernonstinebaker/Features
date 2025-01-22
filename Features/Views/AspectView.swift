@@ -9,8 +9,7 @@ struct AspectView: View {
                 // General Information Section
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        TextField("Name", text: $aspect.name)
-                            .textFieldStyle(.roundedBorder)
+                        FormField(title: "Name", text: $aspect.name)
                     }
                     .padding(.vertical, 8)
                 } label: {
@@ -23,7 +22,7 @@ struct AspectView: View {
                 GroupBox {
                     let info = aspect.info ?? AspectInfo()
                     VStack(alignment: .leading, spacing: 12) {
-                        TextField("Subject", text: .init(
+                        FormField(title: "Subject", text: .init(
                             get: { info.subjectName },
                             set: { newValue in
                                 let updatedInfo = aspect.info ?? AspectInfo()
@@ -31,9 +30,8 @@ struct AspectView: View {
                                 aspect.info = updatedInfo
                             }
                         ))
-                        .textFieldStyle(.roundedBorder)
 
-                        TextField("Activity", text: .init(
+                        FormField(title: "Activity", text: .init(
                             get: { info.activityName },
                             set: { newValue in
                                 let updatedInfo = aspect.info ?? AspectInfo()
@@ -41,9 +39,8 @@ struct AspectView: View {
                                 aspect.info = updatedInfo
                             }
                         ))
-                        .textFieldStyle(.roundedBorder)
 
-                        TextField("Feature", text: .init(
+                        FormField(title: "Feature", text: .init(
                             get: { info.featureName },
                             set: { newValue in
                                 let updatedInfo = aspect.info ?? AspectInfo()
@@ -51,9 +48,8 @@ struct AspectView: View {
                                 aspect.info = updatedInfo
                             }
                         ))
-                        .textFieldStyle(.roundedBorder)
 
-                        TextField("Milestone", text: .init(
+                        FormField(title: "Milestone", text: .init(
                             get: { info.milestoneName },
                             set: { newValue in
                                 let updatedInfo = aspect.info ?? AspectInfo()
@@ -61,7 +57,6 @@ struct AspectView: View {
                                 aspect.info = updatedInfo
                             }
                         ))
-                        .textFieldStyle(.roundedBorder)
                     }
                     .padding(.vertical, 8)
                 } label: {

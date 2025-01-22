@@ -21,19 +21,16 @@ struct FeatureView: View {
     private var generalInformationSection: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 12) {
-                // Feature Name
-                TextField("Name", text: Binding(
-                    get: { feature.name },
-                    set: { feature.name = $0 }
-                ))
-                .textFieldStyle(.roundedBorder)
+                FormField(title: "Name", text: $feature.name)
                 
-                // Owner Initials
-                TextField("Owner Initials", text: Binding(
-                    get: { feature.initials ?? "" },
-                    set: { feature.initials = $0 }
-                ))
-                .textFieldStyle(.roundedBorder)
+                FormField(
+                    title: "Owner Initials",
+                    text: Binding(
+                        get: { feature.initials ?? "" },
+                        set: { feature.initials = $0.isEmpty ? nil : $0 }
+                    ),
+                    isOptional: true
+                )
             }
             .padding(.vertical, 8)
         } label: {

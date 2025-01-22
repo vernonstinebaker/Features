@@ -9,16 +9,18 @@ struct SubjectView: View {
                 // General Information Section
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        TextField("Name", text: $subject.name)
-                            .textFieldStyle(.roundedBorder)
+                        FormField(title: "Name", text: $subject.name)
                         
-                        TextField("Prefix", text: Binding(
-                            get: { subject.prefix ?? "" },
-                            set: { newValue in
-                                subject.prefix = newValue.isEmpty ? nil : newValue
-                            }
-                        ))
-                        .textFieldStyle(.roundedBorder)
+                        FormField(
+                            title: "Prefix",
+                            text: Binding(
+                                get: { subject.prefix ?? "" },
+                                set: { newValue in
+                                    subject.prefix = newValue.isEmpty ? nil : newValue
+                                }
+                            ),
+                            isOptional: true
+                        )
                     }
                     .padding(.vertical, 8)
                 } label: {

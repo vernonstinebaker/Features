@@ -9,14 +9,16 @@ struct ActivityView: View {
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         // Name Field
-                        TextField("Name", text: $activity.name)
-                            .textFieldStyle(.roundedBorder)
+                        FormField(title: "Name", text: $activity.name)
                         
-                        TextField("Initials", text: Binding(
-                            get: { activity.initials ?? "" },
-                            set: { activity.initials = $0.isEmpty ? nil : $0 }
-                        ))
-                        .textFieldStyle(.roundedBorder)
+                        FormField(
+                            title: "Initials",
+                            text: Binding(
+                                get: { activity.initials ?? "" },
+                                set: { activity.initials = $0.isEmpty ? nil : $0 }
+                            ),
+                            isOptional: true
+                        )
                     }
                     .padding(.vertical, 8)
                 } label: {
