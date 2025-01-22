@@ -12,142 +12,67 @@ struct FeatureGridView: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal) {
-            VStack(spacing: 20) {
-                if let selectedNode = document.selectedNode {
-                    if let activity = selectedNode as? Activity {
-                        if let features = activity.features {
-                            FeatureSection(
-                                features: features,
-                                subject: activity.parent as? Subject,
-                                draggedFeature: $draggedFeature,
-                                isDragging: $isDragging
-                            )
-                        }
-                    } else {
-                        let features = selectedNode.queryFeatures()
-                        let groupedFeatures = Dictionary(grouping: features) { feature in
-                            (feature.parent?.parent as? Subject)?.name ?? "Ungrouped"
-                        }
+        GeometryReader { geometry in
+            ScrollView {
+                FlowLayout(spacing: 20) {
+                    if let selectedNode = document.selectedNode {
+                        let allFeatures = selectedNode.queryFeatures()
+
+                        // Get activity ordering from tree structure
+                        let activityOrder = getActivityOrder(from: selectedNode)
                         
-                        ForEach(Array(groupedFeatures.keys.sorted()), id: \.self) { key in
-                            if let features = groupedFeatures[key] {
-                                FeatureSection(
-                                    features: features,
-                                    subject: features.first?.parent?.parent as? Subject,
-                                    draggedFeature: $draggedFeature,
-                                    isDragging: $isDragging
+                        let groupedFeatures = Dictionary(grouping: allFeatures) { feature in
+                            (feature.parent as? Activity)?.name ?? "Ungrouped"
+                        }
+
+                        ForEach(activityOrder, id: \.self) { activityName in
+                           if let features = groupedFeatures[activityName],
+                              let activity = features.first?.parent as? Activity {
+                                GridGroupView(
+                                    title: activityName,
+                                    items: Binding(
+                                        get: { allFeatures.filter { ($0.parent as? Activity)?.id == activity.id } },
+                                        set: { newFeatures in
+                                            if let firstFeature = newFeatures.first,
+                                               let activity = firstFeature.parent as? Activity {
+                                                activity.features = newFeatures
+                                            }
+                                        }
+                                    ),
+                                    groupId: 0,
+                                    availableWidth: geometry.size.width - 40
                                 )
                             }
                         }
                     }
                 }
+                .padding()
             }
-            .padding()
         }
     }
-}
-
-struct FeatureSection: View {
-    let features: [Feature]
-    let subject: Subject?
-    @Binding var draggedFeature: Feature?
-    @Binding var isDragging: Bool
     
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if let subject = subject {
-                HStack {
-                    Text(subject.name)
-                        .font(.title2)
-                    if let prefix = subject.prefix {
-                        Text("(\(prefix))")
-                            .font(.title2)
-                    }
-                }
-                .padding(.leading, 10)
+    private func getActivityOrder(from node: FDDNode) -> [String] {
+        var activityNames: [String] = []
+        
+        func traverse(_ currentNode: FDDNode) {
+            if let activity = currentNode as? Activity {
+                activityNames.append(activity.name)
             }
             
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 15) {
-                    ForEach(features) { feature in
-                        FeatureBoxView(feature: feature)
-                            .onDrag {
-                                self.draggedFeature = feature
-                                self.isDragging = true
-                                return NSItemProvider(object: feature.id.uuidString as NSString)
-                            }
-                            .onDrop(of: [.text], delegate: FeatureDropDelegate(
-                                feature: feature,
-                                draggedFeature: $draggedFeature,
-                                isDragging: $isDragging
-                            ))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 5)
-                                    .stroke(isDragging ? Color.blue : Color.clear, lineWidth: 2)
-                            )
-                    }
-                }
-                .padding(.horizontal)
-            }
-        }
-        .padding(.vertical)
-        .background(RoundedRectangle(cornerRadius: 8)
-            .stroke(Color.gray.opacity(0.3), lineWidth: 1))
-    }
-}
-
-struct FeatureDropDelegate: DropDelegate {
-    let feature: Feature
-    @Binding var draggedFeature: Feature?
-    @Binding var isDragging: Bool
-    
-    func performDrop(info: DropInfo) -> Bool {
-        guard let draggedFeature = self.draggedFeature,
-              let activity = feature.parentActivity,
-              var features = activity.features else {
-            self.isDragging = false
-            return false
-        }
-        
-        withAnimation {
-            if let fromIndex = features.firstIndex(where: { $0.id == draggedFeature.id }),
-               let toIndex = features.firstIndex(where: { $0.id == feature.id }) {
-                features.move(fromOffsets: IndexSet(integer: fromIndex),
-                            toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
-                activity.features = features
-                activity.objectWillChange.send()
+            for child in currentNode.children {
+                traverse(child)
             }
         }
         
-        self.draggedFeature = nil
-        self.isDragging = false
-        return true
-    }
-    
-    func dropEntered(info: DropInfo) {
-        guard let draggedFeature = self.draggedFeature,
-              draggedFeature.id != feature.id else { return }
-        
-        withAnimation {
-            if let activity = feature.parentActivity,
-               var features = activity.features,
-               let fromIndex = features.firstIndex(where: { $0.id == draggedFeature.id }),
-               let toIndex = features.firstIndex(where: { $0.id == feature.id }) {
-                features.move(fromOffsets: IndexSet(integer: fromIndex),
-                            toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
-                activity.features = features
-                activity.objectWillChange.send()
-            }
+        if node is Activity {
+            activityNames = [node.name]
+        } else {
+           for child in node.children {
+               traverse(child)
+           }
         }
-    }
-    
-    func dropUpdated(info: DropInfo) -> DropProposal? {
-        return DropProposal(operation: .move)
-    }
-    
-    func validateDrop(info: DropInfo) -> Bool {
-        guard let draggedFeature = self.draggedFeature else { return false }
-        return draggedFeature.parentActivity?.id == feature.parentActivity?.id
+        
+       
+       return activityNames
     }
 }
