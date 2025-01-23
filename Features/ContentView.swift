@@ -2,21 +2,22 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var document: FeaturesDocument
+    @EnvironmentObject var appState: AppState
 
     var body: some View {
         NavigationSplitView {
-            if document.appState.rootNode == nil {
+           if appState.rootNode == nil {
                 List {
                     Section("Create Root Node") {
                         Button(action: {
-                            document.appState.createRootNode(rootNodeType: .program)
+                            appState.createRootNode(rootNodeType: .program)
                         }) {
                             Label("Program", systemImage: "folder.badge.plus")
                         }
                         .accessibilityIdentifier("programButton")
                         
                         Button(action: {
-                            document.appState.createRootNode(rootNodeType: .project)
+                           appState.createRootNode(rootNodeType: .project)
                         }) {
                             Label("Project", systemImage: "folder.badge.plus")
                         }
@@ -29,23 +30,22 @@ struct ContentView: View {
 
             } else {
             
-                TreeView(node: document.appState.rootNode!, document: document)
+                TreeView(node: appState.rootNode!, document: document)
                     .navigationTitle("FDD Tree")
                     .onAppear {
-                        document.appState.selectNode(node: document.appState.rootNode)
+                        appState.selectNode(node: appState.rootNode)
                     }
             }
         } detail: {
-            if document.appState.selectedNode != nil {
+            if appState.selectedNode != nil {
                 ViewManager()
                     .environmentObject(document)
             } else {
                 Text("Select a node to view details")
             }
         }
-        .environmentObject(document.appState)
         .onAppear {
-            document.appState.load()
+          appState.load()
         }
     }
 }

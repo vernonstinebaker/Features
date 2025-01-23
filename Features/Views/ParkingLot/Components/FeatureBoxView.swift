@@ -3,8 +3,7 @@ import SwiftUI
 struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
     @State private var isEditingProgress: Bool = false
-    @State private var editedName: String = ""
-  
+    
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "MM/yy"
@@ -13,7 +12,12 @@ struct FeatureBoxView: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            TextEditor(text: $feature.name)
+            TextEditor(text: Binding(
+                get: { feature.name },
+                set: { newValue in
+                    feature.name = newValue
+                }
+            ))
                 .font(.headline)
                 .foregroundColor(.black)
                 .padding(10)
@@ -22,11 +26,7 @@ struct FeatureBoxView: View {
                 .multilineTextAlignment(.center)
                 .scrollContentBackground(.hidden)
                 .frame(maxHeight: 155)
-                .onReceive(feature.$name) { newValue in
-                    self.editedName = newValue
-                }
-                .onChange(of: editedName) {
-                    feature.name = editedName
+                .onReceive(feature.$name) { _ in
                     feature.objectWillChange.send()
                 }
             

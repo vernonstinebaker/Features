@@ -153,13 +153,17 @@ struct FeatureView: View {
         if let oldId = feature.workPackageId,
            let oldIndex = project.workPackages?.firstIndex(where: { $0.id == oldId }) {
             let updatedWorkPackages = project.workPackages ?? []
-            updatedWorkPackages[oldIndex].featureSeqs.removeAll { $0 == feature.seq }
+            
+            // Remove the feature ID from the old work package
+            updatedWorkPackages[oldIndex].featureSeqs.removeAll { $0 == feature.id }
             project.workPackages = updatedWorkPackages
         }
         if let newId = newValue,
            let newIndex = project.workPackages?.firstIndex(where: { $0.id == newId }) {
             let updatedWorkPackages = project.workPackages ?? []
-            updatedWorkPackages[newIndex].featureSeqs.append(feature.seq)
+            
+            // Append the feature ID to the new work package
+            updatedWorkPackages[newIndex].featureSeqs.append(feature.id)
             project.workPackages = updatedWorkPackages
         }
         feature.workPackageId = newValue

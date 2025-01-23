@@ -4,7 +4,7 @@ import SwiftUI
 class WorkPackage: Codable, Identifiable, ObservableObject, Equatable, Hashable {
     @Published var name: String
     @Published var initials: String?
-    var featureSeqs: [Int]
+    var featureSeqs: [UUID]
     var progress: Progress?
     let id: UUID
 
@@ -15,7 +15,7 @@ class WorkPackage: Codable, Identifiable, ObservableObject, Equatable, Hashable 
     init(
         name: String,
         initials: String? = nil,
-        featureSeqs: [Int],
+        featureSeqs: [UUID],
         id: UUID = UUID(),
         progress: Progress? = nil
     ) {
@@ -31,7 +31,7 @@ class WorkPackage: Codable, Identifiable, ObservableObject, Equatable, Hashable 
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         initials = try container.decodeIfPresent(String.self, forKey: .initials)
-        featureSeqs = try container.decode([Int].self, forKey: .featureSeqs)
+        featureSeqs = try container.decode([UUID].self, forKey: .featureSeqs)
         progress = try container.decodeIfPresent(Progress.self, forKey: .progress)
         id = try container.decode(UUID.self, forKey: .id)
     }

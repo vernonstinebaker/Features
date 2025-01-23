@@ -3,7 +3,6 @@ import Combine
 
 class Feature: FDDNode {
     @Published var status: FeatureStatus
-    @Published var seq: Int
     @Published var displayOrder: Int?
     @Published var initials: String?
     @Published var workPackageId: UUID?
@@ -15,7 +14,6 @@ class Feature: FDDNode {
 
     enum CodingKeys: String, CodingKey {
         case status
-        case seq
         case displayOrder
         case initials
         case workPackageId
@@ -28,7 +26,6 @@ class Feature: FDDNode {
 
     required init(id: UUID = UUID(), name: String) {
         status = .notStarted
-        seq = 0
         displayOrder = nil
         initials = nil
         workPackageId = nil
@@ -44,7 +41,6 @@ class Feature: FDDNode {
         id: UUID = UUID(),
         name: String,
         status: FeatureStatus = .notStarted,
-        seq: Int = 0,
         displayOrder: Int? = nil,
         initials: String? = nil,
         workPackageId: UUID? = nil,
@@ -55,7 +51,6 @@ class Feature: FDDNode {
         baseAttributes: BaseAttributes? = nil
     ) {
         self.status = status
-        self.seq = seq
         self.displayOrder = displayOrder
         self.initials = initials
         self.workPackageId = workPackageId
@@ -70,7 +65,6 @@ class Feature: FDDNode {
     required init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         status = try container.decode(FeatureStatus.self, forKey: .status)
-        seq = try container.decode(Int.self, forKey: .seq)
         displayOrder = try container.decodeIfPresent(Int.self, forKey: .displayOrder)
         initials = try container.decodeIfPresent(String.self, forKey: .initials)
         workPackageId = try container.decodeIfPresent(UUID.self, forKey: .workPackageId)
@@ -86,7 +80,6 @@ class Feature: FDDNode {
         try super.encode(to: encoder)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(status, forKey: .status)
-        try container.encode(seq, forKey: .seq)
         try container.encodeIfPresent(displayOrder, forKey: .displayOrder)
         try container.encodeIfPresent(initials, forKey: .initials)
         try container.encodeIfPresent(workPackageId, forKey: .workPackageId)
@@ -100,7 +93,6 @@ class Feature: FDDNode {
     static func == (lhs: Feature, rhs: Feature) -> Bool {
         return lhs.id == rhs.id &&
                lhs.status == rhs.status &&
-               lhs.seq == rhs.seq &&
                lhs.displayOrder == rhs.displayOrder &&
                lhs.initials == rhs.initials &&
                lhs.workPackageId == rhs.workPackageId &&
@@ -114,7 +106,6 @@ class Feature: FDDNode {
     override func hash(into hasher: inout Hasher) {
         super.hash(into: &hasher)
         hasher.combine(status)
-        hasher.combine(seq)
         hasher.combine(displayOrder)
         hasher.combine(initials)
         hasher.combine(workPackageId)

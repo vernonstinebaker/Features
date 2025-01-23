@@ -22,9 +22,7 @@ extension FeaturesDocument {
             let feature = Feature(name: "New Feature")
             
             // Initialize feature sequence number
-            if let activity = parent as? Activity {
-                feature.seq = (activity.features?.count ?? 0) + 1
-            }
+            // Removed Feature.seq initialization
             
             // Initialize milestones from parent Aspect's definitions
             if let aspect = feature.findParentAspect(),
@@ -38,7 +36,7 @@ extension FeaturesDocument {
             if let project = feature.findParentProject(),
                let firstWorkPackage = project.workPackages?.first {
                 feature.workPackageId = firstWorkPackage.id
-                firstWorkPackage.featureSeqs.append(feature.seq)
+                // Removed Feature.seq initialization
             }
             
             newNode = feature
