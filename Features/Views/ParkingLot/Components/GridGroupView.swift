@@ -35,6 +35,9 @@ struct GridGroupView: View {
     private func calculateIntrinsicWidth(for items: [Feature]) -> CGFloat {
         let itemWidth = ViewConstants.width
         let spacing: CGFloat = 12
+        if items.isEmpty {
+            return 0
+        }
         if items.count == 1 {
             return itemWidth
         }
