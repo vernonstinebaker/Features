@@ -4,18 +4,17 @@ import UniformTypeIdentifiers
 struct FeatureDropDelegate: DropDelegate {
     let feature: Feature
     @Binding var draggedFeature: Feature?
-    @Binding var isDragging: Bool
+    @Binding var items: [Feature]?
     
     func performDrop(info: DropInfo) -> Bool {
         draggedFeature = nil
-        isDragging = false
         return true
     }
     
     func dropEntered(info: DropInfo) {
         guard let draggedFeature = draggedFeature,
               let activity = feature.parentActivity,
-              var features = activity.features,
+              var features = items,
               let fromIndex = features.firstIndex(where: { $0.id == draggedFeature.id }),
               let toIndex = features.firstIndex(where: { $0.id == feature.id }),
               fromIndex != toIndex else { return }
@@ -24,7 +23,7 @@ struct FeatureDropDelegate: DropDelegate {
             features.move(fromOffsets: IndexSet(integer: fromIndex),
                        toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
             activity.features = features
-            activity.objectWillChange.send()
+            items = features
         }
     }
     

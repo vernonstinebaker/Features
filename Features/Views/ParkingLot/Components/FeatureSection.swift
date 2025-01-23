@@ -24,21 +24,7 @@ struct FeatureSection: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 15) {
                     ForEach(features) { feature in
-                        FeatureBoxView(feature: feature)
-                            .onDrag {
-                                self.draggedFeature = feature
-                                self.isDragging = true
-                                return NSItemProvider(object: feature.id.uuidString as NSString)
-                            }
-                            .onDrop(of: [.text], delegate: FeatureDropDelegate(
-                                feature: feature,
-                                draggedFeature: $draggedFeature,
-                                isDragging: $isDragging
-                            ))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 5)
-                                    .stroke(isDragging ? Color.blue : Color.clear, lineWidth: 2)
-                            )
+                        featureBoxView(for: feature)
                     }
                 }
                 .padding(.horizontal)
@@ -48,4 +34,25 @@ struct FeatureSection: View {
         .background(RoundedRectangle(cornerRadius: 8)
             .stroke(Color.gray.opacity(0.3), lineWidth: 1))
     }
+    
+    private func featureBoxView(for feature: Feature) -> some View {
+          FeatureBoxView(feature: feature)
+              .onDrag {
+                  self.draggedFeature = feature
+                  self.isDragging = true
+                  return NSItemProvider(object: feature.id.uuidString as NSString)
+              }
+              .onDrop(of: [.text], delegate: FeatureDropDelegate(
+                feature: feature,
+                draggedFeature: $draggedFeature,
+                items: Binding(
+                    get: { features },
+                    set: { _ in } // do nothing, the features are set by the FeatureGridView when re-ordering is applied.
+                )
+              ))
+              .overlay(
+                  RoundedRectangle(cornerRadius: 5)
+                      .stroke(isDragging ? Color.blue : Color.clear, lineWidth: 2)
+              )
+      }
 }

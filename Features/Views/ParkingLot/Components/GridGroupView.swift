@@ -6,7 +6,7 @@ struct GridGroupView: View {
     @Binding var items: [Feature]
     let groupId: Int
     let availableWidth: CGFloat
-    @State private var draggedItem: Feature?
+    @Binding var draggedItem: Feature?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -52,7 +52,14 @@ struct GridGroupView: View {
             .onDrop(of: [UTType.text], delegate: FeatureDropDelegate(
                 feature: item,
                 draggedFeature: $draggedItem,
-                isDragging: .constant(false)
+                items: Binding(
+                    get: { items },
+                    set: { newItems in
+                       if let newItems = newItems {
+                          items = newItems
+                       }
+                    }
+                )
             ))
     }
 }
