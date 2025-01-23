@@ -116,6 +116,7 @@ class Feature: FDDNode {
         hasher.combine(baseAttributes)
     }
 
+    @MainActor
     func updateMilestones() {
         guard let aspect = findParentAspect(),
               let definitions = aspect.info?.milestoneDefinitions else {
