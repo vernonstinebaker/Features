@@ -116,7 +116,6 @@ class Feature: FDDNode {
         hasher.combine(baseAttributes)
     }
 
-    @MainActor
     func updateMilestones() {
         guard let aspect = findParentAspect(),
               let definitions = aspect.info?.milestoneDefinitions else {
@@ -127,7 +126,9 @@ class Feature: FDDNode {
         let updatedMilestones = definitions.compactMap { definition in
             milestones?.first(where: { $0.definition?.name == definition.name }) ?? Milestone(definition: definition)
         }
-        milestones = updatedMilestones
+        DispatchQueue.main.async {
+            self.milestones = updatedMilestones
+        }
     }
 
     override func calculateProgress() -> Progress? {

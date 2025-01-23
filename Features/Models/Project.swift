@@ -1,22 +1,19 @@
-import SwiftUI
+import Foundation
+import Combine
 
 class Project: FDDNode {
-    var aspects: [Aspect]
-    var workPackages: [WorkPackage]?
-    var features: [Feature]?
+    @Published var aspects: [Aspect]
+    @Published var workPackages: [WorkPackage]?
+    @Published var features: [Feature]?
 
     enum CodingKeys: String, CodingKey {
-        case id
-        case name
-        case aspects
-        case workPackages
-        case features
+        case id, name, aspects, workPackages, features
     }
 
     required init(id: UUID = UUID(), name: String) {
-        aspects = []
-        workPackages = nil // Initialize as nil since it's optional
-        features = nil // Initialize as nil since it's optional
+        self.aspects = []
+        self.workPackages = nil
+        self.features = nil
         super.init(id: id, name: name, type: .project)
     }
 
@@ -27,16 +24,11 @@ class Project: FDDNode {
         super.init(id: id, name: name, type: .project)
     }
     
-    override var children: [FDDNode] {
-        get { aspects }
-        set { aspects = newValue as? [Aspect] ?? [] }
-    }
-
     required init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         aspects = try container.decode([Aspect].self, forKey: .aspects)
-        workPackages = try container.decodeIfPresent([WorkPackage].self, forKey: .workPackages) // Use decodeIfPresent
-        features = try container.decodeIfPresent([Feature].self, forKey: .features) // Use decodeIfPresent
+        workPackages = try container.decodeIfPresent([WorkPackage].self, forKey: .workPackages)
+        features = try container.decodeIfPresent([Feature].self, forKey: .features)
         try super.init(from: decoder)
     }
 
@@ -44,11 +36,15 @@ class Project: FDDNode {
         try super.encode(to: encoder)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(aspects, forKey: .aspects)
-        try container.encodeIfPresent(workPackages, forKey: .workPackages) // Use encodeIfPresent
-        try container.encodeIfPresent(features, forKey: .features) // Use encodeIfPresent
+        try container.encodeIfPresent(workPackages, forKey: .workPackages)
+        try container.encodeIfPresent(features, forKey: .features)
     }
 
-    // Conform to Equatable
+    override var children: [FDDNode] {
+        get { aspects }
+        set { aspects = newValue as? [Aspect] ?? [] }
+    }
+
     static func == (lhs: Project, rhs: Project) -> Bool {
         return lhs.id == rhs.id &&
         lhs.aspects == rhs.aspects &&
@@ -56,7 +52,6 @@ class Project: FDDNode {
         lhs.features == rhs.features
     }
 
-    // Conform to Hashable
     override func hash(into hasher: inout Hasher) {
         super.hash(into: &hasher)
         hasher.combine(aspects)
@@ -64,7 +59,6 @@ class Project: FDDNode {
         hasher.combine(features)
     }
 
-    // Helper methods to notify observers
     func addWorkPackage(_ workPackage: WorkPackage) {
         objectWillChange.send()
         if workPackages == nil {
@@ -83,11 +77,26 @@ class Project: FDDNode {
         if features == nil {
             features = []
         }
+        feature.displayOrder = features?.count ?? 0
         features?.append(feature)
     }
 
     func deleteFeature(at index: Int) {
         objectWillChange.send()
         features?.remove(at: index)
+    }
+
+    // New functionality
+    func renumberDisplayOrders() {
+        objectWillChange.send()
+        features?.enumerated().forEach { $1.displayOrder = $0 }
+    }
+
+    func queryActivities() -> [Activity] {
+        aspects.flatMap { aspect in
+            (aspect.subjects).flatMap { subject in
+                (subject.activities ?? []).compactMap { $0 }
+            }
+        }
     }
 }
