@@ -1,10 +1,7 @@
 import SwiftUI
 
 struct FeatureProgressView: View {
-    @Binding var progress: Progress?
-    @Binding var isEditing: Bool // External Binding
-    @FocusState private var internalIsEditing: Bool // Internal FocusState
-    @State private var showTextField = false
+    let progress: Progress?
 
     private var percentageText: String {
         if let progress = progress {
@@ -28,61 +25,16 @@ struct FeatureProgressView: View {
                         height: ViewConstants.progressBarHeight
                     )
 
-                if showTextField {
-                    TextField("", text: .constant(percentageText))
-                        .frame(
-                            width: geometry.size.width,
-                            height: ViewConstants.progressBarHeight,
-                            alignment: .center
-                        )
-                        .multilineTextAlignment(.center)
-                        .font(.caption)
-                        .bold()
-                        .foregroundColor(.black)
-                        .background(Color.white.opacity(0.8))
-                        .focused($internalIsEditing) // Use internal FocusState
-                        #if os(iOS)
-                        .keyboardType(.numberPad)
-                        #endif
-                        .onSubmit {
-                            showTextField = false
-                            isEditing = false // Update external Binding
-                        }
-                } else {
-                    Text(percentageText)
-                        .frame(
-                            width: geometry.size.width,
-                            height: ViewConstants.progressBarHeight,
-                            alignment: .center
-                        )
-                        .font(.caption)
-                        .bold()
-                        .foregroundColor(.black)
-                        #if os(macOS)
-                        .onTapGesture(count: 2) {
-                            showTextField = true
-                            isEditing = true // Update external Binding
-                            internalIsEditing = true // Sync with internal FocusState
-                        }
-                        #else
-                        .onTapGesture {
-                            showTextField = true
-                            isEditing = true // Update external Binding
-                            internalIsEditing = true // Sync with internal FocusState
-                        }
-                        #endif
-                }
+                Text(percentageText)
+                    .frame(
+                        width: geometry.size.width,
+                        height: ViewConstants.progressBarHeight,
+                        alignment: .center
+                    )
+                    .font(.caption)
+                    .bold()
+                    .foregroundColor(.black)
             }
-            .gesture(
-                DragGesture()
-                    .onChanged { value in
-                        guard !showTextField else { return }
-                        if let progress = progress {
-                            let newProgress = min(max(0, value.location.x / geometry.size.width), 1)
-                            self.progress?.completed = Int(newProgress * Double(progress.total))
-                        }
-                    }
-            )
             .frame(height: ViewConstants.progressBarHeight)
             .overlay(
                 RoundedRectangle(cornerRadius: ViewConstants.cornerRadius)
@@ -91,11 +43,5 @@ struct FeatureProgressView: View {
             .cornerRadius(ViewConstants.cornerRadius)
         }
         .frame(height: ViewConstants.progressBarHeight)
-        .onChange(of: isEditing) {
-            internalIsEditing = isEditing
-        }
-        .onChange(of: internalIsEditing) { 
-            isEditing = internalIsEditing
-        }
     }
 }

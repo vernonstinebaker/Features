@@ -2,14 +2,17 @@ import SwiftUI
 
 struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
-    @State private var isEditingProgress: Bool = false
     
+    private var currentProgress: Progress? {
+        feature.calculateProgress() // Dynamic calculation like TreeView
+    }
+
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "MM/yy"
         return formatter
     }()
-    
+
     var body: some View {
         VStack(spacing: 0) {
             TextEditor(text: Binding(
@@ -30,7 +33,7 @@ struct FeatureBoxView: View {
                     feature.objectWillChange.send()
                 }
             
-            FeatureProgressView(progress: $feature.progress, isEditing: $isEditingProgress)
+            FeatureProgressView(progress: currentProgress)
                 .onChange(of: feature.progress) {
                     feature.invalidateProgress()
                 }
@@ -51,12 +54,19 @@ struct FeatureBoxView: View {
     }
     
     private var backgroundColor: Color {
-        if feature.isPastDue && feature.progress?.completed ?? 0 < 100 {
-            return Color(red: 0.98, green: 0.70, blue: 0.70)
-        } else if feature.progress?.completed == 100 {
-            return Color(red: 0.70, green: 0.90, blue: 0.70)
+        guard let progress = currentProgress else {
+            return Color(red: 0.68, green: 0.85, blue: 0.90) // Default blue
+        }
+        
+        // Priority order matters here
+        if progress.total > 0 && progress.completed == progress.total {
+            return Color(red: 0.70, green: 0.90, blue: 0.70) // Green - 100% complete
+        } else if feature.isPastDue {
+            return Color(red: 0.98, green: 0.70, blue: 0.70) // Red - overdue
+        } else if progress.completed == 0 {
+            return Color.white // White - 0% complete and not overdue
         } else {
-            return Color(red: 0.68, green: 0.85, blue: 0.90)
+            return Color(red: 0.68, green: 0.85, blue: 0.90) // Blue - in progress
         }
     }
 }
