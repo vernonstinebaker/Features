@@ -51,38 +51,33 @@ struct OverallFeaturesList: View {
 
     private var featureList: some View {
         List {
-            if let features = project.features {
-                ForEach(features.indices, id: \.self) { index in
-                    let feature = features[index]
-                    let featureBinding = Binding<Feature>(
-                        get: { feature },
-                        set: { newFeature in
-                            project.features?[index] = newFeature
+            ForEach(project.features ?? [], id: \.id) { feature in
+                FeatureRow(feature: Binding(
+                    get: { feature },
+                    set: { newValue in
+                        if let index = project.features?.firstIndex(where: { $0.id == newValue.id }) {
+                            project.features?[index] = newValue
                         }
-                    )
-                    FeatureRow(feature: featureBinding)
-                        .swipeActions {
-                            Button(role: .destructive) {
-                                project.deleteFeature(at: index)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
+                    }
+                ))
+                .swipeActions {
+                    Button(role: .destructive) {
+                        if let index = project.features?.firstIndex(where: { $0.id == feature.id }) {
+                            project.deleteFeature(at: index)
                         }
-                }
-                .onMove { sourceIndices, destinationIndex in
-                    // Move the feature
-                    withAnimation {
-                        project.features?.move(fromOffsets: sourceIndices, toOffset: destinationIndex)
-                        // Update display order
-                        for (index, feature) in (project.features ?? []).enumerated() {
-                            feature.displayOrder = index
-                        }
-                        // Trigger a state change to force SwiftUI to re-render the list
-                        project.objectWillChange.send()
+                    } label: {
+                        Label("Delete", systemImage: "trash")
                     }
                 }
-            } else {
-                EmptyView()
+            }
+            .onMove { sourceIndices, destinationIndex in
+                withAnimation {
+                    project.features?.move(fromOffsets: sourceIndices, toOffset: destinationIndex)
+                    for (index, feature) in (project.features ?? []).enumerated() {
+                        feature.displayOrder = index
+                    }
+                    project.objectWillChange.send()
+                }
             }
         }
         .listStyle(.plain)
@@ -95,7 +90,7 @@ struct OverallFeaturesList: View {
             name: "New Feature",
             seq: (project.features?.count ?? 0) + 1,
             displayOrder: project.features?.count ?? 0,
-            initials: "" // Ensure initials is set to an empty string
+            initials: ""
         )
         project.addFeature(newFeature)
     }

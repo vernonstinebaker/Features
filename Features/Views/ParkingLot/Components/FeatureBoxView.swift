@@ -3,6 +3,7 @@ import SwiftUI
 struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
     @State private var isEditingProgress: Bool = false
+    @State private var editedName: String = ""
   
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -12,7 +13,6 @@ struct FeatureBoxView: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            // Feature Name
             TextEditor(text: $feature.name)
                 .font(.headline)
                 .foregroundColor(.black)
@@ -22,21 +22,32 @@ struct FeatureBoxView: View {
                 .multilineTextAlignment(.center)
                 .scrollContentBackground(.hidden)
                 .frame(maxHeight: 155)
+                .onReceive(feature.$name) { newValue in
+                    self.editedName = newValue
+                }
+                .onChange(of: editedName) {
+                    feature.name = editedName
+                    feature.objectWillChange.send()
+                }
             
             FeatureProgressView(progress: $feature.progress, isEditing: $isEditingProgress)
                 .onChange(of: feature.progress) {
                     feature.invalidateProgress()
                 }
             
-            // Due Date
-            dueDateView
-
+            Text(Self.dateFormatter.string(from: feature.dueDate))
+                .font(.caption)
+                .bold()
+                .foregroundColor(.black)
+                .frame(height: 30)
+            
             Spacer()
         }
         .background(backgroundColor)
         .border(Color.black, width: ViewConstants.borderWidth)
         .cornerRadius(ViewConstants.cornerRadius)
         .frame(width: ViewConstants.width, height: ViewConstants.height)
+        .contentShape(Rectangle())
     }
     
     private var backgroundColor: Color {
@@ -47,13 +58,5 @@ struct FeatureBoxView: View {
         } else {
             return Color(red: 0.68, green: 0.85, blue: 0.90)
         }
-    }
-    
-    private var dueDateView: some View {
-        Text(Self.dateFormatter.string(from: feature.dueDate))
-            .font(.caption)
-            .bold()
-            .foregroundColor(.black)
-            .frame(height: 30)
     }
 }

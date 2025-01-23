@@ -16,21 +16,20 @@ struct FeatureGridView: View {
         GeometryReader { geometry in
             ScrollView {
                 if let selectedNode = appState.selectedNode, selectedNode.type == .subject, let subject = selectedNode as? Subject {
-                    // Subject level view: Render a single group box
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Spacer() // Pushes title to center
+                            Spacer()
                             Text(subject.name)
                                 .font(.title2)
                             if let prefix = subject.prefix {
-                                Text(" (\(prefix))")
+                                Text("(\(prefix))")
                                     .font(.title2)
                             }
-                             Spacer() // Pushes title to center
+                            Spacer()
                         }
                         .padding(.horizontal)
 
-                       renderActivities(from: subject, availableWidth: geometry.size.width - 40)
+                        renderActivities(from: subject, availableWidth: geometry.size.width - 40)
                     }
                     .padding(12)
                     .background(
@@ -39,94 +38,73 @@ struct FeatureGridView: View {
                     )
                     .padding()
                 } else {
-                    // Activity or lower level view
                     if let selectedNode = appState.selectedNode {
                         renderActivityGroups(from: selectedNode, availableWidth: geometry.size.width - 40)
-                     }
+                    }
                 }
             }
         }
     }
     
     private func renderActivities(from subject: Subject, availableWidth: CGFloat) -> some View {
-        
-        return FlowLayout(spacing: 20) {
-           ForEach(subject.children, id: \.self) { child in
-               if let activity = child as? Activity {
-                   GridGroupView(
-                       title: activity.name,
-                       items: Binding(
-                           get: { activity.features ?? [] },
-                           set: { newFeatures in
-                               activity.features = newFeatures
-                           }
-                       ),
-                       groupId: 0,
-                       availableWidth: availableWidth
-                   )
-               }
-           }
+        FlowLayout(spacing: 20) {
+            ForEach(subject.children, id: \.id) { child in
+                if let activity = child as? Activity {
+                    GridGroupView(
+                        title: activity.name,
+                        items: Binding(
+                            get: { activity.features ?? [] },
+                            set: { newFeatures in
+                                activity.features = newFeatures
+                            }
+                        ),
+                        groupId: 0,
+                        availableWidth: availableWidth
+                    )
+                }
+            }
         }
     }
 
-
     private func renderActivityGroups(from node: FDDNode, availableWidth: CGFloat) -> some View {
-         
-           return  FlowLayout(spacing: 20) {
-                let allFeatures = node.queryFeatures()
-
-                 // Get activity ordering from tree structure
-                let activityOrder = getActivityOrder(from: node)
-
-                let groupedFeatures = Dictionary(grouping: allFeatures) { feature in
-                   (feature.parent as? Activity)?.name ?? "Ungrouped"
-               }
-
-                ForEach(activityOrder, id: \.self) { activityName in
-                    if let features = groupedFeatures[activityName],
-                       let activity = features.first?.parent as? Activity {
-                         GridGroupView(
-                             title: activityName,
-                             items: Binding(
-                                 get: { allFeatures.filter { ($0.parent as? Activity)?.id == activity.id } },
-                                set: { newFeatures in
-                                     if let firstFeature = newFeatures.first,
-                                        let activity = firstFeature.parent as? Activity {
-                                         activity.features = newFeatures
-                                    }
-                                }
-                             ),
-                             groupId: 0,
-                             availableWidth: availableWidth
-                         )
-                    }
+        FlowLayout(spacing: 20) {
+            let allFeatures = node.queryFeatures()
+            let activityOrder = getActivityOrder(from: node)
+            let groupedFeatures = Dictionary(grouping: allFeatures) { ($0.parent as? Activity)?.id }
+            
+            ForEach(activityOrder, id: \.id) { activity in
+                if let features = groupedFeatures[activity.id] {
+                    GridGroupView(
+                        title: activity.name,
+                        items: Binding(
+                            get: { features },
+                            set: { newFeatures in
+                                activity.features = newFeatures
+                            }
+                        ),
+                        groupId: 0,
+                        availableWidth: availableWidth
+                    )
                 }
-           }
+            }
+        }
     }
     
-
-    private func getActivityOrder(from node: FDDNode) -> [String] {
-        var activityNames: [String] = []
-        
+    private func getActivityOrder(from node: FDDNode) -> [Activity] {
+        var activities: [Activity] = []
         func traverse(_ currentNode: FDDNode) {
             if let activity = currentNode as? Activity {
-                activityNames.append(activity.name)
+                activities.append(activity)
             }
-            
             for child in currentNode.children {
                 traverse(child)
             }
         }
-        
-        if node is Activity {
-            activityNames = [node.name]
+        if let activityNode = node as? Activity {
+            activities = [activityNode]
         } else {
-           for child in node.children {
-               traverse(child)
-           }
+            traverse(node)
         }
-        
-       
-       return activityNames
+        return activities
     }
 }
