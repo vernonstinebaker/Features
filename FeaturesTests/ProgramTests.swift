@@ -66,4 +66,11 @@ final class ProgramTests: XCTestCase {
         XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
      }
+    
+    // MARK: - Property Tests
+    
+    func testProjects() {
+        XCTAssertEqual(program.children.count, 1)
+         XCTAssertEqual(program.children.first?.name, "Test Project")
+    }
 }

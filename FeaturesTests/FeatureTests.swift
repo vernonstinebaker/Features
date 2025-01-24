@@ -162,4 +162,58 @@ final class FeatureTests: XCTestCase {
            XCTAssertEqual(progress?.completed, 60)
            XCTAssertEqual(progress?.total, 100)
        }
+    
+    // MARK: - Property Tests
+    
+    func testStatus() {
+        feature.status = .complete
+        XCTAssertEqual(feature.status, .complete)
+    }
+    
+    func testDisplayOrder() {
+        feature.displayOrder = 1
+        XCTAssertEqual(feature.displayOrder, 1)
+    }
+    
+    func testInitials() {
+        feature.initials = "VS"
+        XCTAssertEqual(feature.initials, "VS")
+    }
+    
+    func testWorkPackageId() {
+          let id = UUID()
+        feature.workPackageId = id
+          XCTAssertEqual(feature.workPackageId, id)
+    }
+    
+    func testRemarks() {
+        let note = Note(text: "Test Note")
+        feature.remarks = [note]
+        XCTAssertEqual(feature.remarks?.first, note)
+    }
+    
+    func testExtensionElements() {
+         feature.extensionElements = ["test":"value"]
+          XCTAssertEqual(feature.extensionElements?["test"], "value")
+    }
+    
+    func testBaseAttributes() {
+        let baseAttributes = BaseAttributes(name: "Test Attributes")
+        feature.baseAttributes = baseAttributes
+          XCTAssertEqual(feature.baseAttributes, baseAttributes)
+    }
+    
+    func testDueDate_MilestoneExists() {
+        let plannedDate = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
+        let milestone = Milestone(planned: plannedDate, definition: milestoneDefinition)
+        feature.milestones = [milestone]
+          XCTAssertEqual(DateFormatter.iso8601.string(from: feature.dueDate), DateFormatter.iso8601.string(from: plannedDate))
+    }
+    
+    func testDueDate_MilestoneDoesNotExist() {
+          let targetDate =  Calendar.current.date(byAdding: .day, value: 7, to: Date())!
+         let formattedDate = DateFormatter.iso8601.string(from: targetDate)
+        activity.target = formattedDate
+        XCTAssertEqual(DateFormatter.iso8601.string(from: feature.dueDate), formattedDate)
+    }
 }

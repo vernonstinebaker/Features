@@ -48,7 +48,7 @@ final class SubjectTests: XCTestCase {
     // MARK: - Activity Management Tests
 
     func testAddActivity() {
-        XCTAssertEqual(subject.activities?.count, 1)
+          XCTAssertEqual(subject.activities?.count, 1)
         XCTAssertEqual(subject.activities?.first?.name, "Test Activity")
     }
 
@@ -66,4 +66,16 @@ final class SubjectTests: XCTestCase {
         XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
     }
+    
+    // MARK: - Property Tests
+    
+    func testPrefix() {
+          subject.prefix = "TS"
+          XCTAssertEqual(subject.prefix, "TS")
+      }
+      
+     func testActivities() {
+          XCTAssertEqual(subject.children.count, 1)
+        XCTAssertEqual(subject.children.first?.name, "Test Activity")
+      }
 }

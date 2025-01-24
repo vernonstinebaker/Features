@@ -33,4 +33,18 @@ final class AspectTests: XCTestCase {
         aspect.info?.addDefaultMilestones()
         XCTAssertEqual(aspect.info?.milestoneDefinitions?.count, 6)
     }
+    
+    // MARK: - Property Tests
+    
+     func testSubjects() {
+         aspect.addChild(subject)
+         XCTAssertEqual(aspect.children.count, 1)
+         XCTAssertEqual(aspect.children.first?.name, "Test Subject")
+     }
+    
+    func testInfo() {
+        let info = AspectInfo()
+        aspect.info = info
+        XCTAssertEqual(aspect.info, info)
+    }
 }

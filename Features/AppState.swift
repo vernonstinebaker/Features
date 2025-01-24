@@ -87,7 +87,7 @@ class AppState: ObservableObject {
           }
     }
     
-    private func findNode(with id: UUID, in node: FDDNode) -> FDDNode? {
+     internal func findNode(with id: UUID, in node: FDDNode) -> FDDNode? {
         if node.id == id {
             return node
         }

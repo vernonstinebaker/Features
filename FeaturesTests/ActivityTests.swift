@@ -61,4 +61,22 @@ final class ActivityTests: XCTestCase {
         XCTAssertEqual(progress?.completed, 10)
         XCTAssertEqual(progress?.total, 10)
     }
+    
+    // MARK: - Property Tests
+    
+    func testStatus() {
+        activity.status = .complete
+        XCTAssertEqual(activity.status, .complete)
+    }
+    
+    func testTarget() {
+          let targetDate =  Calendar.current.date(byAdding: .day, value: 7, to: Date())!
+          activity.target = DateFormatter.iso8601.string(from: targetDate)
+          XCTAssertEqual(DateFormatter.iso8601.string(from: activity.target.flatMap { DateFormatter.iso8601.date(from: $0) } ?? Date()), DateFormatter.iso8601.string(from: targetDate))
+    }
+    
+    func testInitials() {
+        activity.initials = "VS"
+        XCTAssertEqual(activity.initials, "VS")
+    }
 }
