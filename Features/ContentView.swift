@@ -39,7 +39,7 @@ struct ContentView: View {
         } detail: {
             if appState.selectedNode != nil {
                 ViewManager()
-                    .environmentObject(document)
+                    .environmentObject(appState) // Pass appState here
             } else {
                 Text("Select a node to view details")
             }

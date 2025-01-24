@@ -29,23 +29,20 @@ struct ViewManager: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 }
                 
-                if appState.selectedNode != nil {
-                    ParkingLotView()
-                        .tabItem {
-                            Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
-                        }
-                        .tag(2)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                 }
+                ParkingLotView()
+                   .tabItem {
+                       Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
+                   }
+                   .tag(2)
+                   .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
-                if let project = findProject(from: document.appState.rootNode) {
-                    OverallFeaturesList(project: project)
-                        .tabItem {
-                            Label("Overall Feature List", systemImage: "list.bullet")
-                        }
-                        .tag(1)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                }
+                
+                OverallFeaturesList()
+                    .tabItem {
+                        Label("Overall Feature List", systemImage: "list.bullet")
+                    }
+                    .tag(1)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure TabView fills the available space
 
@@ -53,19 +50,6 @@ struct ViewManager: View {
             BreadcrumbView()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure the entire ViewManager fills the available space
-    }
-    
-    private func findProject(from node: FDDNode?) -> Project? {
-        if let project = node as? Project {
-            return project
-        }
-
-        for child in node?.children ?? [] {
-            if let project = findProject(from: child) {
-                return project
-            }
-        }
-        return nil
     }
 
     @ViewBuilder

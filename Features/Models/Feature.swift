@@ -26,14 +26,14 @@ class Feature: FDDNode {
 
     required init(id: UUID = UUID(), name: String) {
         status = .notStarted
-        displayOrder = nil
-        initials = nil
-        workPackageId = nil
-        milestones = nil
-        remarks = nil
-        progress = nil
-        extensionElements = nil
-        baseAttributes = nil
+         displayOrder = nil
+         initials = nil
+         workPackageId = nil
+         milestones = nil
+         remarks = nil
+         progress = nil
+         extensionElements = nil
+         baseAttributes = nil
         super.init(id: id, name: name, type: .feature)
     }
 
@@ -93,7 +93,7 @@ class Feature: FDDNode {
     static func == (lhs: Feature, rhs: Feature) -> Bool {
         return lhs.id == rhs.id &&
                lhs.status == rhs.status &&
-               lhs.displayOrder == rhs.displayOrder &&
+                lhs.displayOrder == rhs.displayOrder &&
                lhs.initials == rhs.initials &&
                lhs.workPackageId == rhs.workPackageId &&
                lhs.milestones == rhs.milestones &&

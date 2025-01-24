@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct OverallFeaturesList: View {
-    @ObservedObject var project: Project
     @EnvironmentObject var appState: AppState
+    @EnvironmentObject var document: FeaturesDocument
     
     var body: some View {
         VStack(spacing: 0) {
@@ -18,9 +18,8 @@ struct OverallFeaturesList: View {
             Text("Overall Features").font(.headline)
             Spacer()
             Button {
-                let newFeature = Feature(name: "New Feature")
-                newFeature.displayOrder = project.features?.count ?? 0
-                project.addFeature(newFeature)
+                 let newFeature = document.createFeature()
+                 newFeature.displayOrder = appState.unassignedFeatures.count
             } label: {
                 HStack {
                     Image(systemName: "plus.circle.fill")
@@ -39,29 +38,43 @@ struct OverallFeaturesList: View {
     }
     
     private var featureList: some View {
-        List {
-            ForEach(project.features ?? []) { feature in
-                FeatureRow(feature: Binding(get: { feature }, set: { _ in }))
-                    .contextMenu {
-                        ForEach(project.queryActivities(), id: \.id) { activity in
-                            Button {
-                                feature.parent?.removeChild(feature)
-                                feature.displayOrder = activity.children.count
-                                activity.addChild(feature)
-                                if let index = project.features?.firstIndex(of: feature) {
-                                    project.features?.remove(at: index)
-                                    project.renumberDisplayOrders()
-                                }
-                            } label: {
-                                Text(activity.pathDescription)
-                            }
+        let activities = appState.rootNode?.queryNodes(ofType: .activity) as? [Activity] ?? []
+        
+        return List {
+            ForEach(appState.unassignedFeatures.sorted(by: { ($0.displayOrder ?? 0) < ($1.displayOrder ?? 0) })) { feature in
+                FeatureRow(feature: Binding(
+                    get: { feature },
+                    set: { updatedFeature in
+                        if let index = appState.unassignedFeatures.firstIndex(where: { $0.id == updatedFeature.id }) {
+                            appState.unassignedFeatures[index] = updatedFeature
+                        }
+                    }))
+                .contextMenu {
+                    ForEach(activities, id: \.id) { activity in
+                        Button {
+                            document.deleteFeature(feature: feature)
+                            feature.parent?.removeChild(feature)
+                            feature.displayOrder = (activity.features?.count ?? 0)
+                            activity.addChild(feature)
+                            activity.renumberFeatures()
+                        } label: {
+                            Text(activity.pathDescription)
                         }
                     }
+                }
             }
             .onMove { indices, offset in
-                project.features?.move(fromOffsets: indices, toOffset: offset)
-                project.renumberDisplayOrders()
+                moveFeatures(from: indices, to: offset)
             }
         }
+    }
+    
+    private func moveFeatures(from indices: IndexSet, to offset: Int) {
+         var updatedFeatures = appState.unassignedFeatures
+         updatedFeatures.move(fromOffsets: indices, toOffset: offset)
+         for (index, feature) in updatedFeatures.enumerated() {
+            feature.displayOrder = index
+        }
+         appState.unassignedFeatures = updatedFeatures
     }
 }

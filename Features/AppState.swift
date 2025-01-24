@@ -6,9 +6,11 @@ class AppState: ObservableObject {
     @Published var rootNode: FDDNode?
     @Published var selectedNode: FDDNode?
     @Published var selectedTab: Int = 0
+    @Published var unassignedFeatures: [Feature] = []
     
     private var document: FeaturesDocument?
     private var cancellables = Set<AnyCancellable>()
+    private var selectedNodeId: UUID?
     
     init() {}
     
@@ -23,7 +25,16 @@ class AppState: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] updatedAppState in
                 self?.rootNode = updatedAppState.rootNode
-                self?.selectedNode = updatedAppState.selectedNode
+                self?.selectedNodeId = updatedAppState.selectedNode?.id
+                self?.updateSelectedNode()
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+        
+        document?.$unassignedFeatures
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] updatedFeatures in
+                self?.unassignedFeatures = updatedFeatures
                 self?.objectWillChange.send()
             }
             .store(in: &cancellables)
@@ -34,21 +45,25 @@ class AppState: ObservableObject {
     }
     
     func selectNode(node: FDDNode?) {
-        selectedNode = node
+        selectedNodeId = node?.id
+        updateSelectedNode()
     }
     
     func addChild(to parent: FDDNode, ofType childType: NodeType) {
         guard let document = document else { return }
         let newNode = document.addChild(to: parent, ofType: childType)
-        selectedNode = newNode
+        selectedNodeId = newNode.id
+        updateSelectedNode()
     }
     
     func deleteNode(node: FDDNode) {
         if let parent = node.parent {
             parent.removeChild(node)
-            selectedNode = parent
+            selectedNodeId = parent.id
+            updateSelectedNode()
         } else if rootNode?.id == node.id {
             rootNode = nil
+            selectedNodeId = nil
             selectedNode = nil
         }
     }
@@ -59,6 +74,28 @@ class AppState: ObservableObject {
     
     func load() {
         rootNode = document?.appState.rootNode
-        selectedNode = document?.appState.selectedNode
+        selectedNodeId = document?.appState.selectedNode?.id
+        updateSelectedNode()
+        unassignedFeatures = document?.unassignedFeatures ?? []
+    }
+    
+    private func updateSelectedNode() {
+         if let rootNode = rootNode, let selectedNodeId = selectedNodeId {
+                selectedNode = findNode(with: selectedNodeId, in: rootNode)
+          } else {
+              selectedNode = nil
+          }
+    }
+    
+    private func findNode(with id: UUID, in node: FDDNode) -> FDDNode? {
+        if node.id == id {
+            return node
+        }
+        for child in node.children {
+            if let found = findNode(with: id, in: child) {
+                return found
+            }
+        }
+        return nil
     }
 }

@@ -102,4 +102,9 @@ class Activity: FDDNode {
         hasher.combine(target)
         hasher.combine(initials) // Hash initials
     }
+    
+    func renumberFeatures() {
+           objectWillChange.send()
+           features?.enumerated().forEach { $1.displayOrder = $0 }
+    }
 }
