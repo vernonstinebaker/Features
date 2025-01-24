@@ -8,6 +8,7 @@ struct OverallFeaturesList: View {
         VStack(spacing: 0) {
             headerView
             columnHeaders
+                .padding()
             featureList
         }
         .padding(.horizontal)
