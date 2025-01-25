@@ -12,7 +12,6 @@ struct WorkPackageList: View {
         }
     }
     
-    // Header View
     private var headerView: some View {
         HStack {
             Text("Work Packages")
@@ -30,7 +29,6 @@ struct WorkPackageList: View {
         .padding(.bottom, 8)
     }
     
-    // Column Headers
     private var columnHeaders: some View {
         HStack {
             Text("Name")
@@ -53,26 +51,29 @@ struct WorkPackageList: View {
         .background(Color(.separatorColor).opacity(0.1))
     }
     
-    // Work Package List
     private var workPackageList: some View {
         List {
             if let workPackages = project.workPackages {
-                ForEach(workPackages.indices, id: \.self) { index in
+                ForEach(workPackages) { workPackage in
                     let workPackageBinding = Binding<WorkPackage>(
-                        get: { workPackages[index] },
-                        set: { project.workPackages?[index] = $0 }
+                        get: { workPackage },
+                        set: { newValue in
+                            if let index = project.workPackages?.firstIndex(where: { $0.id == workPackage.id }) {
+                                project.workPackages?[index] = newValue
+                            }
+                        }
                     )
                     WorkPackageRow(workPackage: workPackageBinding)
-                        .swipeActions {
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
-                                project.deleteWorkPackage(at: index)
+                                if let index = project.workPackages?.firstIndex(where: { $0.id == workPackage.id }) {
+                                    project.deleteWorkPackage(at: index)
+                                }
                             } label: {
                                 Label("Delete", systemImage: "trash")
                             }
                         }
                 }
-            } else {
-                EmptyView()
             }
         }
         .listStyle(.plain)
@@ -81,7 +82,6 @@ struct WorkPackageList: View {
             .stroke(Color(.separatorColor), lineWidth: 1))
     }
     
-    // Add Work Package
     private func addWorkPackage() {
         let newWorkPackage = WorkPackage(
             name: "New Work Package",

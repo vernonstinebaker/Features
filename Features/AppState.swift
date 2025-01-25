@@ -40,7 +40,7 @@ class AppState: ObservableObject {
             .store(in: &cancellables)
     }
 
-    private func load() {
+    internal func load() {
         rootNode = document?.appState.rootNode
         selectedNodeId = document?.appState.selectedNode?.id
         updateSelectedNode()
@@ -69,6 +69,8 @@ class AppState: ObservableObject {
 
     func createRootNode(rootNodeType: NodeType) {
         document?.createRootNode(rootNodeType: rootNodeType)
+         selectedNodeId = document?.appState.rootNode?.id
+         updateSelectedNode()
     }
 
     func selectNode(node: FDDNode?) {
@@ -89,17 +91,27 @@ class AppState: ObservableObject {
     }
 
     func deleteNode(node: FDDNode) {
-        guard let parent = node.parent ?? rootNode else { return }
-        let index = parent.children.firstIndex { $0.id == node.id }!
+         guard let parent = node.parent ?? rootNode else { return }
+        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else {
+            print("Node not found in parent's children, not deleting: \(node.name)")
+            return
+        }
         let oldNode = parent.children[index]
+        let oldSelectedNodeId = selectedNodeId
         
         parent.removeChild(node)
-        selectedNodeId = parent.id
-        updateSelectedNode()
         
+        // if the node being deleted was selected, clear it
+        if selectedNodeId == node.id {
+            selectedNodeId = parent.id
+        }
+       
+       
+        updateSelectedNode()
+
         document?.undoManager?.registerUndo(withTarget: self) { target in
             parent.addChild(oldNode)
-            target.selectedNodeId = oldNode.id
+            target.selectedNodeId = oldSelectedNodeId
             target.updateSelectedNode()
         }
     }

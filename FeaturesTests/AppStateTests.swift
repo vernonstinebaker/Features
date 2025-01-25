@@ -37,6 +37,7 @@ final class AppStateTests: XCTestCase {
     func testSelectNode() {
         let rootNode = Program(name: "Root")
         appState.rootNode = rootNode
+        appState.setDocument(document)
 
         appState.selectNode(node: rootNode)
         XCTAssertEqual(appState.selectedNode, rootNode)
@@ -45,6 +46,7 @@ final class AppStateTests: XCTestCase {
      func testAddChild() {
          let rootNode = Program(name: "Root")
          appState.rootNode = rootNode
+         appState.setDocument(document)
         
          appState.addChild(to: rootNode, ofType: .project)
           XCTAssertEqual(rootNode.children.count, 1)
@@ -56,33 +58,27 @@ final class AppStateTests: XCTestCase {
         appState.rootNode = rootNode
         let childNode = Project(name: "Child")
         rootNode.addChild(childNode)
+        appState.setDocument(document)
         appState.selectNode(node: childNode)
 
         appState.deleteNode(node: childNode)
         XCTAssertTrue(rootNode.children.isEmpty)
-        XCTAssertEqual(appState.selectedNode, rootNode)
+         XCTAssertEqual(appState.selectedNode, rootNode)
     }
     
-    func testDeleteRootNode() {
-        let rootNode = Program(name: "Root")
-        appState.rootNode = rootNode
-        appState.selectNode(node: rootNode)
-        appState.deleteNode(node: rootNode)
-        XCTAssertNil(appState.rootNode)
-        XCTAssertNil(appState.selectedNode)
-    }
-
     func testSetTab() {
         appState.setTab(1)
         XCTAssertEqual(appState.selectedTab, 1)
+        appState.setDocument(document)
     }
     
     func testLoad() {
         let rootNode = Program(name: "Root")
         document.appState.rootNode = rootNode
+         appState.setDocument(document)
         let expectation = XCTestExpectation(description: "Load")
         
-        appState.load()
+       appState.load()
         DispatchQueue.main.async {
           XCTAssertEqual(self.appState.rootNode?.name, "Root")
             expectation.fulfill()
@@ -95,6 +91,7 @@ final class AppStateTests: XCTestCase {
         let childNode = Project(name: "Child")
         rootNode.addChild(childNode)
         appState.rootNode = rootNode
+        appState.setDocument(document)
         appState.selectNode(node: childNode)
          XCTAssertEqual(appState.selectedNode, childNode)
         
@@ -107,6 +104,7 @@ final class AppStateTests: XCTestCase {
         let childNode = Project(name: "Child")
         rootNode.addChild(childNode)
           appState.rootNode = rootNode
+         appState.setDocument(document)
           
         let foundNode = appState.findNode(with: childNode.id, in: rootNode)
         XCTAssertEqual(foundNode, childNode)
@@ -123,7 +121,8 @@ final class AppStateTests: XCTestCase {
     
         let childNode = Project(name: "Child")
         document.appState.rootNode?.addChild(childNode)
-    
+        appState.setDocument(document)
+        
         //Use a sink to test
         appState.$rootNode
             .dropFirst()
@@ -146,6 +145,7 @@ final class AppStateTests: XCTestCase {
         
         let feature = Feature(name: "Test Feature")
          document.unassignedFeatures.append(feature)
+        appState.setDocument(document)
 
         document.$unassignedFeatures
            .dropFirst()

@@ -32,6 +32,9 @@ struct ContentView: View {
                 Text("Select a node to view details")
             }
         }
-       
+        .onAppear {
+            document.undoManager = undoManager
+            appState.undoManager = undoManager
+        }
     }
 }
