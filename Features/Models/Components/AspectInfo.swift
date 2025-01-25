@@ -1,13 +1,75 @@
 import Foundation
 
 class AspectInfo: Codable, Hashable {
-    var subjectName: String
-    var activityName: String
-    var featureName: String
-    var milestoneName: String
-    var milestoneDefinitions: [MilestoneDefinition]?
-    var extensionElements: [String: String]?
-    var baseAttributes: BaseAttributes?
+    @Published var subjectName: String {
+        willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.subjectName
+             undoManager.registerUndo(withTarget: self) { target in
+                target.subjectName = oldValue
+            }
+        }
+    }
+    @Published var activityName: String {
+         willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.activityName
+             undoManager.registerUndo(withTarget: self) { target in
+               target.activityName = oldValue
+           }
+        }
+    }
+    @Published var featureName: String {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.featureName
+             undoManager.registerUndo(withTarget: self) { target in
+               target.featureName = oldValue
+            }
+        }
+    }
+    @Published var milestoneName: String {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.milestoneName
+            undoManager.registerUndo(withTarget: self) { target in
+                target.milestoneName = oldValue
+           }
+        }
+    }
+    @Published var milestoneDefinitions: [MilestoneDefinition]? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.milestoneDefinitions
+            undoManager.registerUndo(withTarget: self) { target in
+                target.milestoneDefinitions = oldValue
+            }
+             print("AspectInfo MilestoneDefinitions will set")
+        }
+        didSet {
+             print("AspectInfo MilestoneDefinitions did set")
+        }
+    }
+    @Published var extensionElements: [String: String]? {
+         willSet {
+             guard let undoManager = undoManager else { return }
+            let oldValue = self.extensionElements
+             undoManager.registerUndo(withTarget: self) { target in
+                 target.extensionElements = oldValue
+            }
+        }
+    }
+    @Published var baseAttributes: BaseAttributes? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.baseAttributes
+             undoManager.registerUndo(withTarget: self) { target in
+                target.baseAttributes = oldValue
+           }
+        }
+    }
+    
+    weak var undoManager: UndoManager?
 
     init() {
         self.subjectName = "Subject Area"
@@ -16,6 +78,29 @@ class AspectInfo: Codable, Hashable {
         self.milestoneName = "Milestone"
         self.milestoneDefinitions = []
     }
+
+    required init(from decoder: Decoder) throws {
+           let container = try decoder.container(keyedBy: CodingKeys.self)
+           subjectName = try container.decodeIfPresent(String.self, forKey: .subjectName) ?? "Subject Area"
+           activityName = try container.decodeIfPresent(String.self, forKey: .activityName) ?? "Business Activity"
+            featureName = try container.decodeIfPresent(String.self, forKey: .featureName) ?? "Feature"
+           milestoneName = try container.decodeIfPresent(String.self, forKey: .milestoneName) ?? "Milestone"
+            milestoneDefinitions = try container.decodeIfPresent([MilestoneDefinition].self, forKey: .milestoneDefinitions)
+           extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
+           baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
+    }
+
+      func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(subjectName, forKey: .subjectName)
+        try container.encode(activityName, forKey: .activityName)
+        try container.encode(featureName, forKey: .featureName)
+        try container.encode(milestoneName, forKey: .milestoneName)
+          try container.encodeIfPresent(milestoneDefinitions, forKey: .milestoneDefinitions)
+          try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
+          try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
+    }
+
 
     func addDefaultMilestones() {
         self.milestoneDefinitions = Self.defaultMilestones
@@ -55,5 +140,15 @@ class AspectInfo: Codable, Hashable {
         hasher.combine(milestoneDefinitions)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case subjectName
+        case activityName
+        case featureName
+        case milestoneName
+        case milestoneDefinitions
+        case extensionElements
+        case baseAttributes
     }
 }

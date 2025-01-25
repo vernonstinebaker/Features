@@ -66,7 +66,7 @@ struct AspectView: View {
                 }
 
                 // Milestone Definitions Section
-                MilestoneDefinitionList(aspect: aspect)
+                MilestoneDefinitionList(aspect: $aspect)
 
                 Spacer()
             }
@@ -74,5 +74,8 @@ struct AspectView: View {
         }
         .background(Color(.windowBackgroundColor))
         .navigationTitle(aspect.name)
+         .onAppear {
+             print("AspectView \(aspect.name) ")
+         }
     }
 }

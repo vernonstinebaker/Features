@@ -27,7 +27,6 @@ class AppState: ObservableObject {
                 self?.rootNode = updatedAppState.rootNode
                 self?.selectedNodeId = updatedAppState.selectedNode?.id
                 self?.updateSelectedNode()
-                self?.objectWillChange.send()
             }
             .store(in: &cancellables)
 
@@ -35,7 +34,6 @@ class AppState: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] updatedFeatures in
                 self?.unassignedFeatures = updatedFeatures
-                self?.objectWillChange.send()
             }
             .store(in: &cancellables)
     }
@@ -70,7 +68,7 @@ class AppState: ObservableObject {
     func createRootNode(rootNodeType: NodeType) {
         document?.createRootNode(rootNodeType: rootNodeType)
          selectedNodeId = document?.appState.rootNode?.id
-         updateSelectedNode()
+        updateSelectedNode()
     }
 
     func selectNode(node: FDDNode?) {
@@ -105,7 +103,6 @@ class AppState: ObservableObject {
         if selectedNodeId == node.id {
             selectedNodeId = parent.id
         }
-       
        
         updateSelectedNode()
 

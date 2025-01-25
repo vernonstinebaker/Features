@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MilestoneDefinitionList: View {
-    @ObservedObject var aspect: Aspect
+    @Binding var aspect: Aspect
     private let visibleRows = 6
     
     private var totalEffort: Int {

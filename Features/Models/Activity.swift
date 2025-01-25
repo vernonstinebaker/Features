@@ -11,10 +11,34 @@ class Activity: FDDNode {
             }
         }
     }
-    @Published var features: [Feature]?
+    @Published var features: [Feature]? {
+         willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.features
+             undoManager.registerUndo(withTarget: self) { target in
+                target.features = oldValue
+             }
+         }
+    }
     @Published var progress: Progress?
-    @Published var extensionElements: [String: String]?
-    @Published var baseAttributes: BaseAttributes?
+    @Published var extensionElements: [String: String]? {
+        willSet {
+             guard let undoManager = undoManager else { return }
+            let oldValue = self.extensionElements
+            undoManager.registerUndo(withTarget: self) { target in
+               target.extensionElements = oldValue
+            }
+        }
+    }
+    @Published var baseAttributes: BaseAttributes? {
+         willSet {
+             guard let undoManager = undoManager else { return }
+            let oldValue = self.baseAttributes
+             undoManager.registerUndo(withTarget: self) { target in
+               target.baseAttributes = oldValue
+            }
+        }
+    }
     @Published var target: String? {
         willSet {
             guard let undoManager = undoManager else { return }
@@ -128,7 +152,6 @@ class Activity: FDDNode {
     }
     
     func renumberFeatures() {
-           objectWillChange.send()
            features?.enumerated().forEach { $1.displayOrder = $0 }
     }
 }

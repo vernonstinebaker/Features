@@ -2,8 +2,24 @@ import Foundation
 import Combine
 
 class Project: FDDNode {
-    @Published var aspects: [Aspect]
-    @Published var workPackages: [WorkPackage]?
+    @Published var aspects: [Aspect] {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.aspects
+            undoManager.registerUndo(withTarget: self) { target in
+                target.aspects = oldValue
+            }
+        }
+    }
+    @Published var workPackages: [WorkPackage]? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.workPackages
+            undoManager.registerUndo(withTarget: self) { target in
+                target.workPackages = oldValue
+            }
+        }
+    }
 
     enum CodingKeys: String, CodingKey {
         case id, name, aspects, workPackages
@@ -53,7 +69,6 @@ class Project: FDDNode {
     }
 
     func addWorkPackage(_ workPackage: WorkPackage) {
-        objectWillChange.send()
         let oldWorkPackages = workPackages
         
         if workPackages == nil {
@@ -62,20 +77,17 @@ class Project: FDDNode {
         workPackages?.append(workPackage)
         
         undoManager?.registerUndo(withTarget: self) { target in
-            target.objectWillChange.send()
             target.workPackages = oldWorkPackages
         }
     }
 
     func deleteWorkPackage(at index: Int) {
         guard let workPackages = workPackages else { return }
-        objectWillChange.send()
         let oldWorkPackages = workPackages
         
         self.workPackages?.remove(at: index)
         
         undoManager?.registerUndo(withTarget: self) { target in
-            target.objectWillChange.send()
             target.workPackages = oldWorkPackages
         }
     }

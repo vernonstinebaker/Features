@@ -1,11 +1,44 @@
 import Foundation
+import Combine
 
 class Subject: FDDNode {
-    @Published var prefix: String?
-    @Published var activities: [Activity]?
+    @Published var prefix: String? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.prefix
+            undoManager.registerUndo(withTarget: self) { target in
+                target.prefix = oldValue
+            }
+        }
+    }
+    @Published var activities: [Activity]? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.activities
+            undoManager.registerUndo(withTarget: self) { target in
+               target.activities = oldValue
+            }
+        }
+    }
     @Published var progress: Progress?
-    @Published var extensionElements: [String: String]?
-    @Published var baseAttributes: BaseAttributes?
+    @Published var extensionElements: [String: String]? {
+        willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.extensionElements
+             undoManager.registerUndo(withTarget: self) { target in
+                target.extensionElements = oldValue
+            }
+        }
+    }
+     @Published var baseAttributes: BaseAttributes? {
+          willSet {
+              guard let undoManager = undoManager else { return }
+              let oldValue = self.baseAttributes
+              undoManager.registerUndo(withTarget: self) { target in
+                 target.baseAttributes = oldValue
+              }
+         }
+    }
 
     enum CodingKeys: String, CodingKey {
         case prefix
@@ -20,7 +53,7 @@ class Subject: FDDNode {
         self.activities = []
         self.progress = nil
         self.extensionElements = nil
-        self.baseAttributes = nil
+         self.baseAttributes = nil
         super.init(id: id, name: name, type: .subject)
     }
 
@@ -42,7 +75,7 @@ class Subject: FDDNode {
     }
     
     override var children: [FDDNode] {
-        get { activities ?? [] } // Fix: Return an empty array if activities is nil
+        get { activities ?? [] }
         set { activities = newValue as? [Activity] ?? [] }
     }
 

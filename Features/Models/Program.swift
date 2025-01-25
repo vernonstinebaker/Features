@@ -2,7 +2,15 @@ import Foundation
 import SwiftUI
 
 class Program: FDDNode {
-    @Published var projects: [Project]
+    @Published var projects: [Project] {
+        willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.projects
+             undoManager.registerUndo(withTarget: self) { target in
+                target.projects = oldValue
+             }
+        }
+    }
 
     enum CodingKeys: String, CodingKey {
         case id

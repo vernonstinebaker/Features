@@ -22,14 +22,14 @@ final class SupportingTypeTests: XCTestCase {
     
     func testMilestoneStatus() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-         var milestone = Milestone(definition: definition)
+        let milestone = Milestone(definition: definition)
          milestone.status = .complete
           XCTAssertEqual(milestone.status, .complete)
     }
     
      func testMilestoneOverdue() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-         var milestone = Milestone(definition: definition)
+         let milestone = Milestone(definition: definition)
          milestone.planned = Calendar.current.date(byAdding: .day, value: -1, to: Date())
          XCTAssertTrue(milestone.isOverdue)
      }
@@ -37,7 +37,7 @@ final class SupportingTypeTests: XCTestCase {
     func testMilestonePlanned() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
         let plannedDate = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
-        var milestone = Milestone(definition: definition)
+        let milestone = Milestone(definition: definition)
         milestone.planned = plannedDate
         XCTAssertEqual(milestone.planned, plannedDate)
     }
@@ -45,21 +45,21 @@ final class SupportingTypeTests: XCTestCase {
     func testMilestoneActual() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
         let actualDate = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
-        var milestone = Milestone(definition: definition)
+        let milestone = Milestone(definition: definition)
         milestone.actual = actualDate
         XCTAssertEqual(milestone.actual, actualDate)
     }
     
     func testMilestoneExtensionElements() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-        var milestone = Milestone(definition: definition)
+        let milestone = Milestone(definition: definition)
         milestone.extensionElements = ["test": "value"]
         XCTAssertEqual(milestone.extensionElements?["test"], "value")
     }
     
     func testMilestoneBaseAttributes() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-        var milestone = Milestone(definition: definition)
+        let milestone = Milestone(definition: definition)
           let baseAttributes = BaseAttributes(name: "Test Attributes")
            milestone.baseAttributes = baseAttributes
          XCTAssertEqual(milestone.baseAttributes, baseAttributes)
@@ -75,19 +75,19 @@ final class SupportingTypeTests: XCTestCase {
      }
     
     func testMilestoneDefinitionDescription() {
-        var milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
+        let milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
         milestoneDefinition.description = "Test Description"
           XCTAssertEqual(milestoneDefinition.description, "Test Description")
     }
     
     func testMilestoneDefinitionExtensionElements() {
-          var milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
+        let milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
           milestoneDefinition.extensionElements = ["test":"value"]
           XCTAssertEqual(milestoneDefinition.extensionElements?["test"], "value")
     }
     
     func testMilestoneDefinitionBaseAttributes() {
-        var milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
+        let milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
         let baseAttributes = BaseAttributes(name: "Test Attributes")
         milestoneDefinition.baseAttributes = baseAttributes
          XCTAssertEqual(milestoneDefinition.baseAttributes, baseAttributes)
@@ -145,7 +145,7 @@ final class SupportingTypeTests: XCTestCase {
       func testUpdateProgress() {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
           let milestone = Milestone(definition: definition, status: .complete)
-          var progress = Progress(milestones: [milestone])
+          let progress = Progress(milestones: [milestone])
            progress.updateProgress(withDefinitions: [definition])
           XCTAssertEqual(progress.completed, 1)
       }

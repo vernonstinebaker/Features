@@ -47,7 +47,11 @@ class FeaturesDocument: ReferenceFileDocument {
             }
             unassignedFeatures = snapshot.unassignedFeatures
         } catch {
-            appState.rootNode = try FDDNode.decodePolymorphic(from: data)
+             do {
+                appState.rootNode = try FDDNode.decodePolymorphic(from: data)
+            } catch {
+                 print("Failed to decode document: \(error)")
+             }
         }
         appState.setDocument(self)
         

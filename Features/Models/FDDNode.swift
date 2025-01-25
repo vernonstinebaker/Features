@@ -3,8 +3,24 @@ import Combine
 
 class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     let id: UUID
-    @Published var isExpanded: Bool = true
-    @Published var name: String
+    @Published var isExpanded: Bool = true {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.isExpanded
+            undoManager.registerUndo(withTarget: self) { target in
+                target.isExpanded = oldValue
+            }
+        }
+    }
+    @Published var name: String {
+        willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.name
+             undoManager.registerUndo(withTarget: self) { target in
+                target.name = oldValue
+            }
+        }
+    }
     @Published var children: [FDDNode] = []
     let type: NodeType
     weak var parent: FDDNode?
@@ -119,7 +135,6 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
 
     func invalidateProgress() {
         print("Invalidating progress for node \(name).")
-        objectWillChange.send()
         notifyParent()
     }
 
@@ -127,7 +142,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             print("Notifying parent of node \(self.name).")
-            self.parent?.invalidateProgress() // Invalidate parent's progress
+            self.parent?.invalidateProgress()
             self.parent?.objectWillChange.send()
             print("Sent objectWillChange to parent \(self.parent?.name ?? "nil").")
             self.parent?.notifyParent()

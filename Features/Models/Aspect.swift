@@ -9,6 +9,10 @@ class Aspect: FDDNode {
             undoManager.registerUndo(withTarget: self) { target in
                 target.info = oldValue
             }
+             print("Aspect Info will set \(self.name)")
+        }
+        didSet {
+              print("Aspect Info did set \(self.name)")
         }
     }
     @Published var subjects: [Subject] = [] {
@@ -18,11 +22,39 @@ class Aspect: FDDNode {
             undoManager.registerUndo(withTarget: self) { target in
                 target.subjects = oldValue
             }
+              print("Aspect Subjects will set \(self.name)")
         }
+         didSet {
+               print("Aspect Subjects did set \(self.name)")
+         }
     }
     @Published var progress: Progress?
-    @Published var extensionElements: [String: String]?
-    @Published var baseAttributes: BaseAttributes?
+    @Published var extensionElements: [String: String]? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.extensionElements
+             undoManager.registerUndo(withTarget: self) { target in
+                target.extensionElements = oldValue
+             }
+              print("Aspect ExtensionElements will set \(self.name)")
+        }
+        didSet {
+             print("Aspect ExtensionElements did set \(self.name)")
+        }
+    }
+    @Published var baseAttributes: BaseAttributes? {
+         willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.baseAttributes
+             undoManager.registerUndo(withTarget: self) { target in
+                target.baseAttributes = oldValue
+             }
+              print("Aspect BaseAttributes will set \(self.name)")
+         }
+         didSet {
+             print("Aspect BaseAttributes did set \(self.name)")
+         }
+    }
 
     enum CodingKeys: String, CodingKey {
         case info
@@ -116,7 +148,8 @@ class Aspect: FDDNode {
         
         undoManager.registerUndo(withTarget: self) { target in
             target.info?.milestoneDefinitions = oldDefinitions
-       }
+        }
+         print("Aspect addNewMilestone \(self.name)")
     }
     
     func addDefaultMilestones() {
@@ -130,6 +163,7 @@ class Aspect: FDDNode {
         undoManager.registerUndo(withTarget: self) { target in
             target.info?.milestoneDefinitions = oldDefinitions
        }
+         print("Aspect addDefaultMilestones \(self.name)")
     }
     
     func deleteMilestoneDefinition(at index: Int) {
@@ -143,6 +177,7 @@ class Aspect: FDDNode {
         undoManager.registerUndo(withTarget: self) { target in
             target.info?.milestoneDefinitions = oldDefinitions
         }
+        print("Aspect deleteMilestoneDefinition \(self.name)")
     }
     
     func updateMilestoneDefinition(at index: Int, with newValue: MilestoneDefinition) {
@@ -167,5 +202,6 @@ class Aspect: FDDNode {
                 target.info?.milestoneDefinitions?[index] = oldDefinition
             }
         }
+         print("Aspect updateMilestoneDefinition \(self.name)")
     }
 }

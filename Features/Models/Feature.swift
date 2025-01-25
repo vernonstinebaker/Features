@@ -2,15 +2,79 @@ import Foundation
 import Combine
 
 class Feature: FDDNode {
-    @Published var status: FeatureStatus
-    @Published var displayOrder: Int?
-    @Published var initials: String?
-    @Published var workPackageId: UUID?
-    @Published var milestones: [Milestone]?
-    @Published var remarks: [Note]?
+    @Published var status: FeatureStatus {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.status
+            undoManager.registerUndo(withTarget: self) { target in
+                target.status = oldValue
+            }
+        }
+    }
+    @Published var displayOrder: Int? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.displayOrder
+             undoManager.registerUndo(withTarget: self) { target in
+                 target.displayOrder = oldValue
+             }
+        }
+    }
+    @Published var initials: String? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.initials
+             undoManager.registerUndo(withTarget: self) { target in
+                target.initials = oldValue
+            }
+        }
+    }
+    @Published var workPackageId: UUID? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+             let oldValue = self.workPackageId
+            undoManager.registerUndo(withTarget: self) { target in
+                target.workPackageId = oldValue
+            }
+        }
+    }
+     @Published var milestones: [Milestone]? {
+           willSet {
+                guard let undoManager = undoManager else { return }
+                let oldValue = self.milestones
+               undoManager.registerUndo(withTarget: self) { target in
+                   target.milestones = oldValue
+               }
+           }
+       }
+    @Published var remarks: [Note]? {
+        willSet {
+             guard let undoManager = undoManager else { return }
+            let oldValue = self.remarks
+            undoManager.registerUndo(withTarget: self) { target in
+               target.remarks = oldValue
+            }
+        }
+    }
     var progress: Progress?
-    @Published var extensionElements: [String: String]?
-    @Published var baseAttributes: BaseAttributes?
+    @Published var extensionElements: [String: String]? {
+        willSet {
+             guard let undoManager = undoManager else { return }
+             let oldValue = self.extensionElements
+             undoManager.registerUndo(withTarget: self) { target in
+                target.extensionElements = oldValue
+             }
+        }
+    }
+    @Published var baseAttributes: BaseAttributes? {
+          willSet {
+              guard let undoManager = undoManager else { return }
+              let oldValue = self.baseAttributes
+              undoManager.registerUndo(withTarget: self) { target in
+                 target.baseAttributes = oldValue
+              }
+         }
+    }
 
     enum CodingKeys: String, CodingKey {
         case status
@@ -152,7 +216,7 @@ class Feature: FDDNode {
     }
 
     func markMilestoneComplete(at index: Int, isComplete: Bool) {
-           guard var milestones = milestones, index < milestones.count else { return }
+        guard let milestones = milestones, index < milestones.count else { return }
             
             let oldValue = milestones[index]
             milestones[index].status = isComplete ? .complete : .notstarted
@@ -163,10 +227,6 @@ class Feature: FDDNode {
                  target.invalidateProgress()
              }
              self.invalidateProgress()
-    }
-
-    private func propagateProgressUpdate() {
-        invalidateProgress()
     }
     
     var dueDate: Date {
@@ -185,7 +245,7 @@ class Feature: FDDNode {
                 }
             } else {
                 // Modify the last milestone directly
-                if var milestones = milestones, !milestones.isEmpty {
+                if let milestones = milestones, !milestones.isEmpty {
                     milestones[milestones.count - 1].planned = newValue
                     self.milestones = milestones
                 }
