@@ -79,38 +79,28 @@ class AppState: ObservableObject {
     func addChild(to parent: FDDNode, ofType childType: NodeType) {
         guard let document = document else { return }
         let newNode = document.addChild(to: parent, ofType: childType)
+        document.undoManager?.registerUndo(withTarget: self) { target in
+            parent.removeChild(newNode)
+            target.selectedNodeId = parent.id
+            target.updateSelectedNode()
+        }
         selectedNodeId = newNode.id
         updateSelectedNode()
     }
 
     func deleteNode(node: FDDNode) {
-        if let parent = node.parent {
-//            let index = parent.children.firstIndex { $0.id == node.id }!
-            
-            // Register undo
-            document?.undoManager?.registerUndo(withTarget: self) { target in
-                parent.addChild(node)
-                target.selectedNodeId = node.id
-                target.updateSelectedNode()
-            }
-            
-            parent.removeChild(node)
-            selectedNodeId = parent.id
-            updateSelectedNode()
-            
-        } else if rootNode?.id == node.id {
-            let oldRoot = rootNode!
-            
-            // Register undo
-            document?.undoManager?.registerUndo(withTarget: self) { target in
-                target.rootNode = oldRoot
-                target.selectedNodeId = oldRoot.id
-                target.updateSelectedNode()
-            }
-            
-            rootNode = nil
-            selectedNodeId = nil
-            selectedNode = nil
+        guard let parent = node.parent ?? rootNode else { return }
+        let index = parent.children.firstIndex { $0.id == node.id }!
+        let oldNode = parent.children[index]
+        
+        parent.removeChild(node)
+        selectedNodeId = parent.id
+        updateSelectedNode()
+        
+        document?.undoManager?.registerUndo(withTarget: self) { target in
+            parent.addChild(oldNode)
+            target.selectedNodeId = oldNode.id
+            target.updateSelectedNode()
         }
     }
 

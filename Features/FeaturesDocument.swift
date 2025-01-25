@@ -68,36 +68,18 @@ class FeaturesDocument: ReferenceFileDocument {
 
     func createFeature() -> Feature {
         let newFeature = Feature(name: "New Feature")
-        let index = unassignedFeatures.count
         unassignedFeatures.append(newFeature)
-        registerUndoForAddFeature(newFeature, at: index)
+        undoManager?.registerUndo(withTarget: self) { target in
+            target.unassignedFeatures.removeAll { $0.id == newFeature.id }
+        }
         return newFeature
     }
 
     func deleteFeature(feature: Feature) {
         guard let index = unassignedFeatures.firstIndex(where: { $0.id == feature.id }) else { return }
-        let removedFeature = unassignedFeatures.remove(at: index)
-        registerUndoForDeleteFeature(removedFeature, at: index)
-    }
-
-    private func registerUndoForAddFeature(_ feature: Feature, at index: Int) {
+        let deletedFeature = unassignedFeatures.remove(at: index)
         undoManager?.registerUndo(withTarget: self) { target in
-            target.unassignedFeatures.remove(at: index)
-            target.registerRedoForDeleteFeature(feature, at: index)
-        }
-    }
-
-    private func registerRedoForDeleteFeature(_ feature: Feature, at index: Int) {
-        undoManager?.registerUndo(withTarget: self) { target in
-            target.unassignedFeatures.insert(feature, at: index)
-            target.registerUndoForAddFeature(feature, at: index)
-        }
-    }
-
-    private func registerUndoForDeleteFeature(_ feature: Feature, at index: Int) {
-        undoManager?.registerUndo(withTarget: self) { target in
-            target.unassignedFeatures.insert(feature, at: index)
-            target.registerRedoForDeleteFeature(feature, at: index)
+            target.unassignedFeatures.insert(deletedFeature, at: index)
         }
     }
 }
