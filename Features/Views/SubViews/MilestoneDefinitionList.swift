@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MilestoneDefinitionList: View {
     @ObservedObject var aspect: Aspect
+    @State private var focusNewDefinition = false
     private let visibleRows = 6
     
     private var totalEffort: Int {
@@ -9,7 +10,8 @@ struct MilestoneDefinitionList: View {
     }
     
     private var canAddMilestone: Bool {
-        totalEffort < 100
+        let currentTotal = totalEffort
+        return currentTotal < 100
     }
     
     var body: some View {
@@ -23,7 +25,10 @@ struct MilestoneDefinitionList: View {
                         if aspect.info == nil {
                             aspect.info = AspectInfo()
                         }
-                        aspect.addNewMilestone()
+                        if canAddMilestone {
+                            aspect.addNewMilestone()
+                            focusNewDefinition = true
+                        }
                     }) {
                         HStack {
                             Image(systemName: "plus.circle.fill")
@@ -54,11 +59,15 @@ struct MilestoneDefinitionList: View {
                 
                 List {
                     if let definitions = aspect.info?.milestoneDefinitions {
-                        ForEach(Array(definitions.enumerated()), id: \.element.hashValue) { index, definition in
+                        ForEach(Array(definitions.enumerated()), id: \.offset) { index, definition in
                             let definitionBinding = Binding<MilestoneDefinition>(
                                 get: { definitions[index] },
                                 set: { newValue in
-                                    aspect.updateMilestoneDefinition(at: index, with: newValue)
+                                    // Only update if the total effort would not exceed 100
+                                    let currentTotal = totalEffort - definition.effort + newValue.effort
+                                    if currentTotal <= 100 {
+                                        aspect.updateMilestoneDefinition(at: index, with: newValue)
+                                    }
                                 }
                             )
                             MilestoneDefinitionRow(definition: definitionBinding)

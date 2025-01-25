@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AspectView: View {
     @ObservedObject var aspect: Aspect
+    @FocusState private var nameFieldIsFocused: Bool
 
     var body: some View {
         ScrollView {
@@ -9,6 +10,7 @@ struct AspectView: View {
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         FormField(title: "Name", text: $aspect.name)
+                            .focused($nameFieldIsFocused)
                     }
                     .padding(.vertical, 8)
                 } label: {
@@ -78,7 +80,10 @@ struct AspectView: View {
             if aspect.info == nil {
                 aspect.info = AspectInfo()
             }
+            // Set focus to the Name field on appear
+            DispatchQueue.main.async {
+                nameFieldIsFocused = true
+            }
         }
     }
 }
-

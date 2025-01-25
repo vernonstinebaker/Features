@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProjectView: View {
     @ObservedObject var project: Project
+    @FocusState private var nameFieldIsFocused: Bool
 
     var body: some View {
         ScrollView {
@@ -10,6 +11,7 @@ struct ProjectView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         TextField("Project Name", text: $project.name)
                             .textFieldStyle(.roundedBorder)
+                            .focused($nameFieldIsFocused)
                     }
                     .padding(.vertical, 8)
                 } label: {
@@ -25,5 +27,10 @@ struct ProjectView: View {
             .padding()
         }
         .background(Color(.windowBackgroundColor))
+        .onAppear {
+             DispatchQueue.main.async {
+                 nameFieldIsFocused = true
+             }
+         }
     }
 }
