@@ -6,11 +6,12 @@ extension FeaturesDocument {
         switch childType {
         case .program: newNode = Program(name: "New Program")
         case .project: newNode = Project(name: "New Project")
-        case .aspect:  newNode = Aspect(name: "New Aspect")
-//            if let aspect = newNode as? Aspect {
-//                aspect.info = AspectInfo()
-//                aspect.info?.addDefaultMilestones()
-//            }
+        case .aspect:
+            let aspect = Aspect(name: "New Aspect")
+            let aspectInfo = AspectInfo()
+            aspectInfo.undoManager = undoManager
+            aspect.info = aspectInfo
+            newNode = aspect
         case .subject: newNode = Subject(name: "New Subject")
         case .activity: newNode = Activity(name: "New Activity")
         case .feature:
@@ -21,7 +22,6 @@ extension FeaturesDocument {
                     Milestone(planned: Date(), definition: definition)
                 }
             }
-
             if let project = feature.findParentProject(),
                let firstWorkPackage = project.workPackages?.first {
                 feature.workPackageId = firstWorkPackage.id

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MilestoneDefinitionList: View {
-    @Binding var aspect: Aspect
+    @ObservedObject var aspect: Aspect
     private let visibleRows = 6
     
     private var totalEffort: Int {
@@ -15,12 +15,16 @@ struct MilestoneDefinitionList: View {
     var body: some View {
         GroupBox {
             VStack(spacing: 0) {
-                // Header with "New Milestone" button
                 HStack {
                     Text("Milestone Definitions")
                         .font(.headline)
                     Spacer()
-                    Button(action: addNewMilestone) {
+                    Button(action: {
+                        if aspect.info == nil {
+                            aspect.info = AspectInfo()
+                        }
+                        aspect.addNewMilestone()
+                    }) {
                         HStack {
                             Image(systemName: "plus.circle.fill")
                                 .foregroundColor(canAddMilestone ? .accentColor : .gray)
@@ -32,7 +36,6 @@ struct MilestoneDefinitionList: View {
                 }
                 .padding(.bottom, 8)
                 
-                // Column Headers
                 HStack {
                     Text("Name")
                         .font(.subheadline)
@@ -49,10 +52,9 @@ struct MilestoneDefinitionList: View {
                 .padding(.vertical, 6)
                 .background(Color(.separatorColor).opacity(0.1))
                 
-                // Milestone Definitions List
                 List {
                     if let definitions = aspect.info?.milestoneDefinitions {
-                        ForEach(definitions.indices, id: \.self) { index in
+                        ForEach(Array(definitions.enumerated()), id: \.element.hashValue) { index, definition in
                             let definitionBinding = Binding<MilestoneDefinition>(
                                 get: { definitions[index] },
                                 set: { newValue in
@@ -60,7 +62,7 @@ struct MilestoneDefinitionList: View {
                                 }
                             )
                             MilestoneDefinitionRow(definition: definitionBinding)
-                                .swipeActions {
+                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                     Button(role: .destructive) {
                                         aspect.deleteMilestoneDefinition(at: index)
                                     } label: {
@@ -68,8 +70,6 @@ struct MilestoneDefinitionList: View {
                                     }
                                 }
                         }
-                    } else {
-                        EmptyView()
                     }
                 }
                 .listStyle(.plain)
@@ -77,10 +77,14 @@ struct MilestoneDefinitionList: View {
                 .background(RoundedRectangle(cornerRadius: 8)
                     .stroke(Color(.separatorColor), lineWidth: 1))
                 
-                // Footer with "Add Default Development Milestones" button and total effort
                 HStack {
                     if aspect.info?.milestoneDefinitions?.isEmpty ?? true {
-                        Button(action: addDefaultMilestones) {
+                        Button(action: {
+                            if aspect.info == nil {
+                                aspect.info = AspectInfo()
+                            }
+                            aspect.addDefaultMilestones()
+                        }) {
                             HStack {
                                 Image(systemName: "plus.circle.fill")
                                     .foregroundColor(canAddMilestone ? .accentColor : .gray)
@@ -104,17 +108,5 @@ struct MilestoneDefinitionList: View {
                 .font(.headline)
                 .foregroundStyle(.secondary)
         }
-    }
-    
-    private func addNewMilestone() {
-        aspect.addNewMilestone()
-    }
-    
-    private func addDefaultMilestones() {
-       aspect.addDefaultMilestones()
-    }
-    
-    private func deleteMilestoneDefinition(at index: Int) {
-        aspect.deleteMilestoneDefinition(at: index)
     }
 }

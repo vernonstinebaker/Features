@@ -6,7 +6,6 @@ struct AspectView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // General Information Section
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
                         FormField(title: "Name", text: $aspect.name)
@@ -18,43 +17,45 @@ struct AspectView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                // Aspect Information Section
                 GroupBox {
-                    let info = aspect.info ?? AspectInfo()
                     VStack(alignment: .leading, spacing: 12) {
                         FormField(title: "Subject", text: .init(
-                            get: { info.subjectName },
+                            get: { aspect.info?.subjectName ?? "Subject Area" },
                             set: { newValue in
-                                let updatedInfo = aspect.info ?? AspectInfo()
-                                updatedInfo.subjectName = newValue
-                                aspect.info = updatedInfo
+                                if aspect.info == nil {
+                                    aspect.info = AspectInfo()
+                                }
+                                aspect.info?.subjectName = newValue
                             }
                         ))
 
                         FormField(title: "Activity", text: .init(
-                            get: { info.activityName },
+                            get: { aspect.info?.activityName ?? "Business Activity" },
                             set: { newValue in
-                                let updatedInfo = aspect.info ?? AspectInfo()
-                                updatedInfo.activityName = newValue
-                                aspect.info = updatedInfo
+                                if aspect.info == nil {
+                                    aspect.info = AspectInfo()
+                                }
+                                aspect.info?.activityName = newValue
                             }
                         ))
 
                         FormField(title: "Feature", text: .init(
-                            get: { info.featureName },
+                            get: { aspect.info?.featureName ?? "Feature" },
                             set: { newValue in
-                                let updatedInfo = aspect.info ?? AspectInfo()
-                                updatedInfo.featureName = newValue
-                                aspect.info = updatedInfo
+                                if aspect.info == nil {
+                                    aspect.info = AspectInfo()
+                                }
+                                aspect.info?.featureName = newValue
                             }
                         ))
 
                         FormField(title: "Milestone", text: .init(
-                            get: { info.milestoneName },
+                            get: { aspect.info?.milestoneName ?? "Milestone" },
                             set: { newValue in
-                                let updatedInfo = aspect.info ?? AspectInfo()
-                                updatedInfo.milestoneName = newValue
-                                aspect.info = updatedInfo
+                                if aspect.info == nil {
+                                    aspect.info = AspectInfo()
+                                }
+                                aspect.info?.milestoneName = newValue
                             }
                         ))
                     }
@@ -65,8 +66,7 @@ struct AspectView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                // Milestone Definitions Section
-                MilestoneDefinitionList(aspect: $aspect)
+                MilestoneDefinitionList(aspect: aspect)
 
                 Spacer()
             }
@@ -74,8 +74,11 @@ struct AspectView: View {
         }
         .background(Color(.windowBackgroundColor))
         .navigationTitle(aspect.name)
-         .onAppear {
-             print("AspectView \(aspect.name) ")
-         }
+        .onAppear {
+            if aspect.info == nil {
+                aspect.info = AspectInfo()
+            }
+        }
     }
 }
+

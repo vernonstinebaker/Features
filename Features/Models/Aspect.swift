@@ -3,59 +3,43 @@ import Combine
 
 class Aspect: FDDNode {
     @Published var info: AspectInfo? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.info
-            undoManager.registerUndo(withTarget: self) { target in
-                target.info = oldValue
+            willSet {
+                guard let undoManager = undoManager else { return }
+                let oldValue = self.info
+                undoManager.registerUndo(withTarget: self) { target in
+                    target.info = oldValue
+                }
             }
-             print("Aspect Info will set \(self.name)")
         }
-        didSet {
-              print("Aspect Info did set \(self.name)")
-        }
-    }
-    @Published var subjects: [Subject] = [] {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.subjects
-            undoManager.registerUndo(withTarget: self) { target in
-                target.subjects = oldValue
+        @Published var subjects: [Subject] = []
+        @Published var progress: Progress? {
+            willSet {
+                guard let undoManager = undoManager else { return }
+                let oldValue = self.progress
+                undoManager.registerUndo(withTarget: self) { target in
+                    target.progress = oldValue
+                }
             }
-              print("Aspect Subjects will set \(self.name)")
         }
-         didSet {
-               print("Aspect Subjects did set \(self.name)")
-         }
-    }
-    @Published var progress: Progress?
-    @Published var extensionElements: [String: String]? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-             let oldValue = self.extensionElements
-             undoManager.registerUndo(withTarget: self) { target in
-                target.extensionElements = oldValue
-             }
-              print("Aspect ExtensionElements will set \(self.name)")
+        @Published var extensionElements: [String: String]? {
+            willSet {
+                guard let undoManager = undoManager else { return }
+                let oldValue = self.extensionElements
+                undoManager.registerUndo(withTarget: self) { target in
+                    target.extensionElements = oldValue
+                }
+            }
         }
-        didSet {
-             print("Aspect ExtensionElements did set \(self.name)")
+        @Published var baseAttributes: BaseAttributes? {
+            willSet {
+                guard let undoManager = undoManager else { return }
+                let oldValue = self.baseAttributes
+                undoManager.registerUndo(withTarget: self) { target in
+                    target.baseAttributes = oldValue
+                }
+            }
         }
-    }
-    @Published var baseAttributes: BaseAttributes? {
-         willSet {
-             guard let undoManager = undoManager else { return }
-             let oldValue = self.baseAttributes
-             undoManager.registerUndo(withTarget: self) { target in
-                target.baseAttributes = oldValue
-             }
-              print("Aspect BaseAttributes will set \(self.name)")
-         }
-         didSet {
-             print("Aspect BaseAttributes did set \(self.name)")
-         }
-    }
-
+    
     enum CodingKeys: String, CodingKey {
         case info
         case subjects
@@ -134,74 +118,70 @@ class Aspect: FDDNode {
     }
     
     func addNewMilestone() {
-        guard let undoManager = undoManager else { return }
-        guard let info = self.info else { return }
-        let oldDefinitions = info.milestoneDefinitions ?? []
+        objectWillChange.send()
         
+        if info == nil {
+            info = AspectInfo()
+        }
+        
+        let oldInfo = info
         let newMilestone = MilestoneDefinition(name: "New Milestone", effort: 0)
-       
-        if self.info?.milestoneDefinitions == nil {
-            self.info?.milestoneDefinitions = []
+        
+        if info?.milestoneDefinitions == nil {
+            info?.milestoneDefinitions = []
         }
         
-        self.info?.milestoneDefinitions?.append(newMilestone)
+        info?.milestoneDefinitions?.append(newMilestone)
         
-        undoManager.registerUndo(withTarget: self) { target in
-            target.info?.milestoneDefinitions = oldDefinitions
+        undoManager?.registerUndo(withTarget: self) { target in
+            target.objectWillChange.send()
+            target.info = oldInfo
         }
-         print("Aspect addNewMilestone \(self.name)")
     }
     
     func addDefaultMilestones() {
-        guard let undoManager = undoManager else { return }
-        guard let info = self.info else { return }
-        let oldDefinitions = info.milestoneDefinitions ?? []
+        objectWillChange.send()
         
-       
-        self.info?.addDefaultMilestones()
+        if info == nil {
+            info = AspectInfo()
+        }
         
-        undoManager.registerUndo(withTarget: self) { target in
-            target.info?.milestoneDefinitions = oldDefinitions
-       }
-         print("Aspect addDefaultMilestones \(self.name)")
+        let oldInfo = info
+        info?.addDefaultMilestones()
+        
+        undoManager?.registerUndo(withTarget: self) { target in
+            target.objectWillChange.send()
+            target.info = oldInfo
+        }
     }
     
     func deleteMilestoneDefinition(at index: Int) {
-        guard let undoManager = undoManager, let definitions = self.info?.milestoneDefinitions else { return }
+        objectWillChange.send()
+        guard (info?.milestoneDefinitions) != nil else { return }
         
-        let oldDefinitions = definitions
-    
+        let oldInfo = info
+        info?.milestoneDefinitions?.remove(at: index)
         
-        self.info?.milestoneDefinitions?.remove(at: index)
-        
-        undoManager.registerUndo(withTarget: self) { target in
-            target.info?.milestoneDefinitions = oldDefinitions
+        undoManager?.registerUndo(withTarget: self) { target in
+            target.objectWillChange.send()
+            target.info = oldInfo
         }
-        print("Aspect deleteMilestoneDefinition \(self.name)")
     }
     
     func updateMilestoneDefinition(at index: Int, with newValue: MilestoneDefinition) {
-        guard let undoManager = undoManager,
-              let definitions = self.info?.milestoneDefinitions else { return }
+        objectWillChange.send()
+        guard let definitions = info?.milestoneDefinitions else { return }
         
-         let oldDefinition = definitions[index]
-
-        if self.info?.milestoneDefinitions == nil {
-            self.info?.milestoneDefinitions = []
-        }
-         
-        let currentEffort = (self.info?.milestoneDefinitions?.reduce(0) { $0 + $1.effort } ?? 0) - (self.info?.milestoneDefinitions?[index].effort ?? 0)
-
-         if currentEffort + newValue.effort <= 100 {
-            self.info?.milestoneDefinitions?[index] = newValue
-         }
+        let oldInfo = info
+        let currentEffort = (definitions.reduce(0) { $0 + $1.effort }) - definitions[index].effort
         
-        undoManager.registerUndo(withTarget: self) { target in
-            if let definitions = target.info?.milestoneDefinitions,
-               index < definitions.count {
-                target.info?.milestoneDefinitions?[index] = oldDefinition
+        if currentEffort + newValue.effort <= 100 {
+            info?.milestoneDefinitions?[index] = newValue
+            
+            undoManager?.registerUndo(withTarget: self) { target in
+                target.objectWillChange.send()
+                target.info = oldInfo
             }
         }
-         print("Aspect updateMilestoneDefinition \(self.name)")
     }
 }
