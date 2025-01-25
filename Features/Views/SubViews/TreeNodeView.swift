@@ -6,7 +6,6 @@ struct TreeNodeView: View {
     @ObservedObject var document: FeaturesDocument
     let level: Int
     @State private var isExpanded: Bool = true
-    @State private var showDeleteConfirmation: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -60,13 +59,10 @@ struct TreeNodeView: View {
                 }
 
                 Button(role: .destructive) {
-                    showDeleteConfirmation = true
+                   appState.deleteNode(node: node)
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }
-            }
-            .confirmDelete(isPresented: $showDeleteConfirmation) {
-                appState.deleteNode(node: node)
             }
 
             if isExpanded {
