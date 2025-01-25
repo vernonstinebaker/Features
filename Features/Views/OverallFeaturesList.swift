@@ -63,6 +63,13 @@ struct OverallFeaturesList: View {
                         }
                     }
                 }
+                .swipeActions {
+                    Button(role: .destructive) {
+                        document.deleteFeature(feature: feature)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
             }
             .onMove { indices, offset in
                 moveFeatures(from: indices, to: offset)
