@@ -19,11 +19,18 @@ struct FeatureDropDelegate: DropDelegate {
               let toIndex = features.firstIndex(where: { $0.id == feature.id }),
               fromIndex != toIndex else { return }
         
+        let oldFeatures = features
+        
         withAnimation {
             features.move(fromOffsets: IndexSet(integer: fromIndex),
                        toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
             activity.features = features
             items = features
+        }
+        
+        activity.undoManager?.registerUndo(withTarget: activity) { target in
+            target.features = oldFeatures
+            target.renumberFeatures()
         }
     }
     

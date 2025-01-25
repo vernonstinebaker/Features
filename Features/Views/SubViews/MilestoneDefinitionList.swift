@@ -56,25 +56,13 @@ struct MilestoneDefinitionList: View {
                             let definitionBinding = Binding<MilestoneDefinition>(
                                 get: { definitions[index] },
                                 set: { newValue in
-                                    let updatedAspect = aspect
-                                    if updatedAspect.info == nil {
-                                        updatedAspect.info = AspectInfo()
-                                    }
-                                    if updatedAspect.info?.milestoneDefinitions == nil {
-                                        updatedAspect.info?.milestoneDefinitions = []
-                                    }
-                                    
-                                    let currentEffort = totalEffort - (updatedAspect.info?.milestoneDefinitions?[index].effort ?? 0)
-                                    if currentEffort + newValue.effort <= 100 {
-                                        updatedAspect.info?.milestoneDefinitions?[index] = newValue
-                                        aspect.info = updatedAspect.info
-                                    }
+                                    aspect.updateMilestoneDefinition(at: index, with: newValue)
                                 }
                             )
                             MilestoneDefinitionRow(definition: definitionBinding)
                                 .swipeActions {
                                     Button(role: .destructive) {
-                                        deleteMilestoneDefinition(at: index)
+                                        aspect.deleteMilestoneDefinition(at: index)
                                     } label: {
                                         Label("Delete", systemImage: "trash")
                                     }
@@ -119,36 +107,14 @@ struct MilestoneDefinitionList: View {
     }
     
     private func addNewMilestone() {
-        guard canAddMilestone else { return }
-        
-        let updatedAspect = aspect
-        if updatedAspect.info == nil {
-            updatedAspect.info = AspectInfo()
-        }
-        if updatedAspect.info?.milestoneDefinitions == nil {
-            updatedAspect.info?.milestoneDefinitions = []
-        }
-        
-        updatedAspect.info?.milestoneDefinitions?.append(
-            MilestoneDefinition(name: "New Milestone", effort: 0)
-        )
-        aspect.info = updatedAspect.info
+        aspect.addNewMilestone()
     }
     
     private func addDefaultMilestones() {
-        guard canAddMilestone else { return }
-        
-        let updatedAspect = aspect
-        if updatedAspect.info == nil {
-            updatedAspect.info = AspectInfo()
-        }
-        updatedAspect.info?.addDefaultMilestones()
-        aspect.info = updatedAspect.info
+       aspect.addDefaultMilestones()
     }
     
     private func deleteMilestoneDefinition(at index: Int) {
-        let updatedAspect = aspect
-        updatedAspect.info?.milestoneDefinitions?.remove(at: index)
-        aspect.info = updatedAspect.info
+        aspect.deleteMilestoneDefinition(at: index)
     }
 }

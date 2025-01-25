@@ -50,6 +50,11 @@ class FeaturesDocument: ReferenceFileDocument {
             appState.rootNode = try FDDNode.decodePolymorphic(from: data)
         }
         appState.setDocument(self)
+        
+        // Set the undoManager for the loaded root node, if any
+        if let rootNode = appState.rootNode {
+            self.setUndoManager(for: rootNode)
+        }
     }
 
     func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
@@ -64,6 +69,13 @@ class FeaturesDocument: ReferenceFileDocument {
         let rootNode: FDDNode = rootNodeType == .program ? Program(name: "New Program") : Project(name: "New Project")
         appState.rootNode = rootNode
         appState.selectedNode = rootNode
+        
+        self.setUndoManager(for: rootNode)
+        
+        undoManager?.registerUndo(withTarget: self) { target in
+            target.appState.rootNode = nil
+            target.appState.selectedNode = nil
+        }
     }
 
     func createFeature() -> Feature {
@@ -81,6 +93,63 @@ class FeaturesDocument: ReferenceFileDocument {
         undoManager?.registerUndo(withTarget: self) { target in
             target.unassignedFeatures.insert(deletedFeature, at: index)
         }
+    }
+    
+    private func setUndoManager(for node: FDDNode) {
+        node.undoManager = undoManager
+        for child in node.children {
+            setUndoManager(for: child)
+        }
+    }
+    
+    func moveFeatures(from indices: IndexSet, to offset: Int) {
+         guard let undoManager = undoManager else { return }
+         let oldFeatures = unassignedFeatures
+         
+         var updatedFeatures = unassignedFeatures
+         updatedFeatures.move(fromOffsets: indices, toOffset: offset)
+         for (index, feature) in updatedFeatures.enumerated() {
+            feature.displayOrder = index
+        }
+         
+         undoManager.registerUndo(withTarget: self) { target in
+             target.unassignedFeatures = oldFeatures
+             for (index, feature) in oldFeatures.enumerated() {
+                feature.displayOrder = index
+            }
+         }
+         unassignedFeatures = updatedFeatures
+     }
+    
+   func moveFeatureToActivity(feature: Feature, activity: Activity) {
+        guard let undoManager = undoManager else { return }
+         let oldDisplayOrder = feature.displayOrder
+         let oldParent = feature.parent
+                 
+         deleteFeature(feature: feature)
+         feature.parent?.removeChild(feature)
+         feature.displayOrder = (activity.features?.count ?? 0)
+         activity.addChild(feature)
+         activity.renumberFeatures()
+         
+         undoManager.registerUndo(withTarget: self) { target in
+             if let oldParent = oldParent,
+                let feature = oldParent.children.first(where: { $0.id == feature.id }) as? Feature,
+                let activity = oldParent as? Activity {
+                 feature.displayOrder = oldDisplayOrder
+
+                 // Restore feature to the activity, if it wasn't there.
+                if let features = activity.features, !features.contains(where: { $0.id == feature.id }) {
+                   var mutableFeatures = features
+                   mutableFeatures.append(feature)
+                   activity.features = mutableFeatures
+                   activity.renumberFeatures()
+                } else if activity.features == nil {
+                    activity.features = [feature]
+                    activity.renumberFeatures()
+                }
+            }
+         }
     }
 }
 

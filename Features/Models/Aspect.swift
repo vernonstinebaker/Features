@@ -1,8 +1,25 @@
 import Foundation
+import Combine
 
 class Aspect: FDDNode {
-    @Published var info: AspectInfo?
-    @Published var subjects: [Subject] = []
+    @Published var info: AspectInfo? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.info
+            undoManager.registerUndo(withTarget: self) { target in
+                target.info = oldValue
+            }
+        }
+    }
+    @Published var subjects: [Subject] = [] {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.subjects
+            undoManager.registerUndo(withTarget: self) { target in
+                target.subjects = oldValue
+            }
+        }
+    }
     @Published var progress: Progress?
     @Published var extensionElements: [String: String]?
     @Published var baseAttributes: BaseAttributes?
@@ -82,5 +99,73 @@ class Aspect: FDDNode {
         hasher.combine(progress)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
+    }
+    
+    func addNewMilestone() {
+        guard let undoManager = undoManager else { return }
+        guard let info = self.info else { return }
+        let oldDefinitions = info.milestoneDefinitions ?? []
+        
+        let newMilestone = MilestoneDefinition(name: "New Milestone", effort: 0)
+       
+        if self.info?.milestoneDefinitions == nil {
+            self.info?.milestoneDefinitions = []
+        }
+        
+        self.info?.milestoneDefinitions?.append(newMilestone)
+        
+        undoManager.registerUndo(withTarget: self) { target in
+            target.info?.milestoneDefinitions = oldDefinitions
+       }
+    }
+    
+    func addDefaultMilestones() {
+        guard let undoManager = undoManager else { return }
+        guard let info = self.info else { return }
+        let oldDefinitions = info.milestoneDefinitions ?? []
+        
+       
+        self.info?.addDefaultMilestones()
+        
+        undoManager.registerUndo(withTarget: self) { target in
+            target.info?.milestoneDefinitions = oldDefinitions
+       }
+    }
+    
+    func deleteMilestoneDefinition(at index: Int) {
+        guard let undoManager = undoManager, let definitions = self.info?.milestoneDefinitions else { return }
+        
+        let oldDefinitions = definitions
+    
+        
+        self.info?.milestoneDefinitions?.remove(at: index)
+        
+        undoManager.registerUndo(withTarget: self) { target in
+            target.info?.milestoneDefinitions = oldDefinitions
+        }
+    }
+    
+    func updateMilestoneDefinition(at index: Int, with newValue: MilestoneDefinition) {
+        guard let undoManager = undoManager,
+              let definitions = self.info?.milestoneDefinitions else { return }
+        
+         let oldDefinition = definitions[index]
+
+        if self.info?.milestoneDefinitions == nil {
+            self.info?.milestoneDefinitions = []
+        }
+         
+        let currentEffort = (self.info?.milestoneDefinitions?.reduce(0) { $0 + $1.effort } ?? 0) - (self.info?.milestoneDefinitions?[index].effort ?? 0)
+
+         if currentEffort + newValue.effort <= 100 {
+            self.info?.milestoneDefinitions?[index] = newValue
+         }
+        
+        undoManager.registerUndo(withTarget: self) { target in
+            if let definitions = target.info?.milestoneDefinitions,
+               index < definitions.count {
+                target.info?.milestoneDefinitions?[index] = oldDefinition
+            }
+        }
     }
 }

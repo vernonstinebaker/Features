@@ -26,7 +26,7 @@ struct FeatureGridView: View {
                  features = selectedNode.queryFeatures()
              }
          }
-        .onChange(of: appState.selectedNode) { 
+        .onChange(of: appState.selectedNode) {
             if let selectedNode = appState.selectedNode {
                  features = selectedNode.queryFeatures()
              }

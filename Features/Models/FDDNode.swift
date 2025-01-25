@@ -8,6 +8,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     @Published var children: [FDDNode] = []
     let type: NodeType
     weak var parent: FDDNode?
+    weak var undoManager: UndoManager?
     
     init(id: UUID = UUID(), name: String, type: NodeType, children: [FDDNode] = []) {
         self.id = id
@@ -143,4 +144,3 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
 }
-

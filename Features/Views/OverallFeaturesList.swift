@@ -53,11 +53,7 @@ struct OverallFeaturesList: View {
                 .contextMenu {
                     ForEach(activities, id: \.id) { activity in
                         Button {
-                            document.deleteFeature(feature: feature)
-                            feature.parent?.removeChild(feature)
-                            feature.displayOrder = (activity.features?.count ?? 0)
-                            activity.addChild(feature)
-                            activity.renumberFeatures()
+                            document.moveFeatureToActivity(feature: feature, activity: activity)
                         } label: {
                             Text(activity.pathDescription)
                         }
@@ -72,17 +68,8 @@ struct OverallFeaturesList: View {
                 }
             }
             .onMove { indices, offset in
-                moveFeatures(from: indices, to: offset)
+                document.moveFeatures(from: indices, to: offset)
             }
         }
-    }
-    
-    private func moveFeatures(from indices: IndexSet, to offset: Int) {
-         var updatedFeatures = appState.unassignedFeatures
-         updatedFeatures.move(fromOffsets: indices, toOffset: offset)
-         for (index, feature) in updatedFeatures.enumerated() {
-            feature.displayOrder = index
-        }
-         appState.unassignedFeatures = updatedFeatures
     }
 }

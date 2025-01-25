@@ -2,13 +2,37 @@ import Foundation
 import SwiftUI
 
 class Activity: FDDNode {
-    @Published var status: FeatureStatus
+    @Published var status: FeatureStatus {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.status
+            undoManager.registerUndo(withTarget: self) { target in
+                target.status = oldValue
+            }
+        }
+    }
     @Published var features: [Feature]?
     @Published var progress: Progress?
     @Published var extensionElements: [String: String]?
     @Published var baseAttributes: BaseAttributes?
-    @Published var target: String?
-    @Published var initials: String?
+    @Published var target: String? {
+        willSet {
+            guard let undoManager = undoManager else { return }
+            let oldValue = self.target
+             undoManager.registerUndo(withTarget: self) { target in
+                target.target = oldValue
+            }
+        }
+    }
+    @Published var initials: String? {
+         willSet {
+             guard let undoManager = undoManager else { return }
+            let oldValue = self.initials
+             undoManager.registerUndo(withTarget: self) { target in
+                target.initials = oldValue
+            }
+        }
+    }
 
     enum CodingKeys: String, CodingKey {
         case status
