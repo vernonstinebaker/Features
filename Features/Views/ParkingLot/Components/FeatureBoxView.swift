@@ -34,8 +34,8 @@ struct FeatureBoxView: View {
                 }
             
             FeatureProgressView(progress: currentProgress)
-                .onChange(of: feature.progress) {
-                    feature.invalidateProgress()
+                .onChange(of: feature._nodeProgress) {
+//                    feature.invalidateProgress()
                 }
             
             Text(Self.dateFormatter.string(from: feature.dueDate))

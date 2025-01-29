@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 struct TreeNodeView: View {
     @ObservedObject var node: FDDNode
@@ -6,7 +7,7 @@ struct TreeNodeView: View {
     @ObservedObject var document: FeaturesDocument
     let level: Int
     @State private var isExpanded: Bool = true
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
@@ -23,19 +24,19 @@ struct TreeNodeView: View {
                         .font(.caption)
                         .foregroundColor(.clear)
                 }
-
+                
                 Text(node.name)
                     .foregroundStyle(.primary)
                     .frame(minWidth: 150, alignment: .leading)
-
+                
                 Spacer()
-
+                
                 HStack(spacing: 16) {
                     Text(node.type.rawValue)
                         .foregroundStyle(.primary)
                         .font(.caption)
                         .frame(width: 100, alignment: .trailing)
-
+                    
                     let progress = node.calculateProgress()
                     let percentage = progress != nil && progress!.total > 0 ?  Int((Double(progress!.completed) / Double(progress!.total)) * 100) : 0
                     Text("\(percentage)%")
@@ -57,16 +58,16 @@ struct TreeNodeView: View {
                         appState.addChild(to: node, ofType: childType)
                     }
                 }
-
+                
                 Button(role: .destructive) {
-                   appState.deleteNode(node: node)
+                    appState.deleteNode(node: node)
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }
             }
-
+            
             if isExpanded {
-               ForEach(node.children) { child in
+                ForEach(node.children) { child in
                     TreeNodeView(
                         node: child,
                         document: document,
@@ -74,9 +75,6 @@ struct TreeNodeView: View {
                     )
                 }
             }
-        }
-        .onReceive(node.objectWillChange) { _ in
-            print("Received notice to update view for node \(node.name)")
         }
     }
 }

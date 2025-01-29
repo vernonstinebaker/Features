@@ -35,6 +35,13 @@ extension FeaturesDocument {
         }
         
         parent.addChild(newNode)
+        
+         if let feature = newNode as? Feature {
+             if feature.findParentAspect() != nil {
+               feature.updateMilestones()
+             }
+        }
+        
         return newNode
     }
 }

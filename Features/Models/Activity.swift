@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Combine
 
 class Activity: FDDNode {
     @Published var status: FeatureStatus {
@@ -20,7 +21,7 @@ class Activity: FDDNode {
              }
          }
     }
-    @Published var progress: Progress?
+    
     @Published var extensionElements: [String: String]? {
         willSet {
              guard let undoManager = undoManager else { return }
@@ -71,7 +72,6 @@ class Activity: FDDNode {
     required init(id: UUID = UUID(), name: String) {
         status = .notStarted
         features = nil
-        progress = nil
         extensionElements = nil
         baseAttributes = nil
         target = nil
@@ -84,7 +84,6 @@ class Activity: FDDNode {
         name: String,
         status: FeatureStatus = .notStarted,
         features: [Feature]? = nil,
-        progress: Progress? = nil,
         extensionElements: [String: String]? = nil,
         baseAttributes: BaseAttributes? = nil,
         target: String? = nil,
@@ -92,7 +91,6 @@ class Activity: FDDNode {
     ) {
         self.status = status
         self.features = features
-        self.progress = progress
         self.extensionElements = extensionElements
         self.baseAttributes = baseAttributes
         self.target = target
@@ -109,7 +107,6 @@ class Activity: FDDNode {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         status = try container.decode(FeatureStatus.self, forKey: .status)
         features = try container.decodeIfPresent([Feature].self, forKey: .features)
-        progress = try container.decodeIfPresent(Progress.self, forKey: .progress)
         extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
         baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         target = try container.decodeIfPresent(String.self, forKey: .target)
@@ -122,7 +119,6 @@ class Activity: FDDNode {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(features, forKey: .features)
-        try container.encodeIfPresent(progress, forKey: .progress)
         try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
         try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
         try container.encodeIfPresent(target, forKey: .target)
@@ -133,7 +129,6 @@ class Activity: FDDNode {
         return lhs.id == rhs.id &&
         lhs.status == rhs.status &&
         lhs.features == rhs.features &&
-        lhs.progress == rhs.progress &&
         lhs.extensionElements == rhs.extensionElements &&
         lhs.baseAttributes == rhs.baseAttributes &&
         lhs.target == rhs.target &&
@@ -144,7 +139,6 @@ class Activity: FDDNode {
         super.hash(into: &hasher)
         hasher.combine(status)
         hasher.combine(features)
-        hasher.combine(progress)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
         hasher.combine(target)
@@ -153,5 +147,20 @@ class Activity: FDDNode {
     
     func renumberFeatures() {
            features?.enumerated().forEach { $1.displayOrder = $0 }
+    }
+    
+    override func calculateProgress() -> Progress? {
+        let childProgress = children.compactMap { $0.calculateProgress() }
+
+        guard !childProgress.isEmpty else {
+            print("No child progress for node \(name). Returning nil.")
+            return nil
+        }
+
+        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
+        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
+
+        print("Calculated progress for node \(name): \(completedEffort)/\(totalEffort).")
+        return Progress(completed: completedEffort, total: totalEffort)
     }
 }

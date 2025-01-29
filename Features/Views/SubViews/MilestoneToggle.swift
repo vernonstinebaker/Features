@@ -1,11 +1,3 @@
-//
-//  MilestoneToggle.swift
-//  Features
-//
-//  Created by Vernon Stinebaker on 1/22/25.
-//
-
-
 import SwiftUI
 
 struct MilestoneToggle: View {

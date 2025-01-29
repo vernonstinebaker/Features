@@ -46,6 +46,9 @@ class Feature: FDDNode {
                    target.milestones = oldValue
                }
            }
+        didSet {
+            _nodeProgress = calculateProgress()
+        }
        }
     @Published var remarks: [Note]? {
         willSet {
@@ -56,7 +59,7 @@ class Feature: FDDNode {
             }
         }
     }
-    var progress: Progress?
+    
     @Published var extensionElements: [String: String]? {
         willSet {
              guard let undoManager = undoManager else { return }
@@ -95,7 +98,6 @@ class Feature: FDDNode {
          workPackageId = nil
          milestones = nil
          remarks = nil
-         progress = nil
          extensionElements = nil
          baseAttributes = nil
         super.init(id: id, name: name, type: .feature)
@@ -120,7 +122,6 @@ class Feature: FDDNode {
         self.workPackageId = workPackageId
         self.milestones = milestones
         self.remarks = remarks
-        self.progress = progress
         self.extensionElements = extensionElements
         self.baseAttributes = baseAttributes
         super.init(id: id, name: name, type: .feature)
@@ -134,7 +135,6 @@ class Feature: FDDNode {
         workPackageId = try container.decodeIfPresent(UUID.self, forKey: .workPackageId)
         milestones = try container.decodeIfPresent([Milestone].self, forKey: .milestones)
         remarks = try container.decodeIfPresent([Note].self, forKey: .remarks)
-        progress = try container.decodeIfPresent(Progress.self, forKey: .progress)
         extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
         baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         try super.init(from: decoder)
@@ -149,7 +149,6 @@ class Feature: FDDNode {
         try container.encodeIfPresent(workPackageId, forKey: .workPackageId)
         try container.encodeIfPresent(milestones, forKey: .milestones)
         try container.encodeIfPresent(remarks, forKey: .remarks)
-        try container.encodeIfPresent(progress, forKey: .progress)
         try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
         try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
@@ -162,7 +161,6 @@ class Feature: FDDNode {
                lhs.workPackageId == rhs.workPackageId &&
                lhs.milestones == rhs.milestones &&
                lhs.remarks == rhs.remarks &&
-               lhs.progress == rhs.progress &&
                lhs.extensionElements == rhs.extensionElements &&
                lhs.baseAttributes == rhs.baseAttributes
     }
@@ -175,7 +173,6 @@ class Feature: FDDNode {
         hasher.combine(workPackageId)
         hasher.combine(milestones)
         hasher.combine(remarks)
-        hasher.combine(progress)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
     }
@@ -216,18 +213,14 @@ class Feature: FDDNode {
     }
 
     func markMilestoneComplete(at index: Int, isComplete: Bool) {
-        guard let milestones = milestones, index < milestones.count else { return }
+        guard let milestones = milestones, index < milestones.count else {
+            return
+        }
             
-            let oldValue = milestones[index]
-            milestones[index].status = isComplete ? .complete : .notstarted
+             milestones[index].status = isComplete ? .complete : .notstarted
             self.milestones = milestones
-            
-             self.undoManager?.registerUndo(withTarget: self) { target in
-                 target.milestones?[index] = oldValue
-                 target.invalidateProgress()
-             }
-             self.invalidateProgress()
-    }
+        _nodeProgress = calculateProgress()
+       }
     
     var dueDate: Date {
         get {

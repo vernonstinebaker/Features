@@ -12,15 +12,7 @@ class Aspect: FDDNode {
             }
         }
         @Published var subjects: [Subject] = []
-        @Published var progress: Progress? {
-            willSet {
-                guard let undoManager = undoManager else { return }
-                let oldValue = self.progress
-                undoManager.registerUndo(withTarget: self) { target in
-                    target.progress = oldValue
-                }
-            }
-        }
+
         @Published var extensionElements: [String: String]? {
             willSet {
                 guard let undoManager = undoManager else { return }
@@ -51,7 +43,6 @@ class Aspect: FDDNode {
     required init(id: UUID = UUID(), name: String) {
         info = nil
         subjects = []
-        progress = nil
         extensionElements = nil
         baseAttributes = nil
         super.init(id: id, name: name, type: .aspect)
@@ -68,7 +59,6 @@ class Aspect: FDDNode {
     ) {
         self.info = info
         self.subjects = subjects
-        self.progress = progress
         self.extensionElements = extensionElements
         self.baseAttributes = baseAttributes
         super.init(id: id, name: name, type: .aspect)
@@ -83,7 +73,6 @@ class Aspect: FDDNode {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         info = try container.decodeIfPresent(AspectInfo.self, forKey: .info)
         subjects = try container.decodeIfPresent([Subject].self, forKey: .subjects) ?? []
-        progress = try container.decodeIfPresent(Progress.self, forKey: .progress)
         extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
         baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         try super.init(from: decoder)
@@ -94,7 +83,6 @@ class Aspect: FDDNode {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(info, forKey: .info)
         try container.encodeIfPresent(subjects, forKey: .subjects)
-        try container.encodeIfPresent(progress, forKey: .progress)
         try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
         try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
@@ -103,7 +91,6 @@ class Aspect: FDDNode {
         return lhs.id == rhs.id &&
                lhs.info == rhs.info &&
                lhs.subjects == rhs.subjects &&
-               lhs.progress == rhs.progress &&
                lhs.extensionElements == rhs.extensionElements &&
                lhs.baseAttributes == rhs.baseAttributes
     }
@@ -112,7 +99,6 @@ class Aspect: FDDNode {
         super.hash(into: &hasher)
         hasher.combine(info)
         hasher.combine(subjects)
-        hasher.combine(progress)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
     }

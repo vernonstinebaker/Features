@@ -20,11 +20,11 @@ class Subject: FDDNode {
             }
         }
     }
-    @Published var progress: Progress?
+    
     @Published var extensionElements: [String: String]? {
         willSet {
              guard let undoManager = undoManager else { return }
-             let oldValue = self.extensionElements
+            let oldValue = self.extensionElements
              undoManager.registerUndo(withTarget: self) { target in
                 target.extensionElements = oldValue
             }
@@ -51,7 +51,6 @@ class Subject: FDDNode {
     required init(id: UUID = UUID(), name: String, activities: [Activity]? = nil) {
         self.prefix = nil
         self.activities = []
-        self.progress = nil
         self.extensionElements = nil
          self.baseAttributes = nil
         super.init(id: id, name: name, type: .subject)
@@ -68,7 +67,6 @@ class Subject: FDDNode {
     ) {
         self.prefix = prefix
         self.activities = activities
-        self.progress = progress
         self.extensionElements = extensionElements
         self.baseAttributes = baseAttributes
         super.init(id: id, name: name, type: .subject)
@@ -83,9 +81,8 @@ class Subject: FDDNode {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         prefix = try container.decodeIfPresent(String.self, forKey: .prefix)
         activities = try container.decodeIfPresent([Activity].self, forKey: .activities) ?? []
-        progress = try container.decodeIfPresent(Progress.self, forKey: .progress)
         extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
-        baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
+         baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         try super.init(from: decoder)
     }
 
@@ -94,16 +91,14 @@ class Subject: FDDNode {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(prefix, forKey: .prefix)
         try container.encodeIfPresent(activities, forKey: .activities)
-        try container.encodeIfPresent(progress, forKey: .progress)
         try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
-        try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
+         try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
 
     static func == (lhs: Subject, rhs: Subject) -> Bool {
         return lhs.id == rhs.id &&
                lhs.prefix == rhs.prefix &&
                lhs.activities == rhs.activities &&
-               lhs.progress == rhs.progress &&
                lhs.extensionElements == rhs.extensionElements &&
                lhs.baseAttributes == rhs.baseAttributes
     }
@@ -112,8 +107,31 @@ class Subject: FDDNode {
         super.hash(into: &hasher)
         hasher.combine(prefix)
         hasher.combine(activities)
-        hasher.combine(progress)
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
     }
+    
+    
+    override func calculateProgress() -> Progress? {
+         let childProgress = children.compactMap { $0.calculateProgress() }
+
+         guard !childProgress.isEmpty else {
+             print("No child progress for node \(name). Returning nil.")
+             return nil
+         }
+
+         let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
+         let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
+
+         print("Calculated progress for node \(name): \(completedEffort)/\(totalEffort).")
+         return Progress(completed: completedEffort, total: totalEffort)
+     }
+    
+//    override func notifyParent() {
+//        DispatchQueue.main.async { [weak self] in
+//            guard let self = self else { return }
+//            print("Notifying parent of node \(self.name).")
+//             self.parent?.notifyParent()
+//        }
+//    }
 }

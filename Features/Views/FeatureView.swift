@@ -125,22 +125,27 @@ struct FeatureView: View {
     }
 
     private func milestoneRow(for index: Int, definitions: [MilestoneDefinition]) -> some View {
+        
         let milestoneBinding = Binding<Milestone>(
             get: {
-                if feature.milestones?.count ?? 0 <= index {
-                    feature.updateMilestones()
+                if let milestones = feature.milestones, index < milestones.count {
+                    return milestones[index]
+                } else {
+                   return Milestone(definition: definitions[index])
                 }
-                return feature.milestones?[index] ?? Milestone(planned: Date(), definition: definitions[index])
             },
             set: { newValue in
-                if feature.milestones?.count ?? 0 <= index {
-                    feature.milestones?.append(newValue)
-                } else {
-                    feature.milestones?[index] = newValue
+                if feature.milestones == nil {
+                    feature.milestones = []
                 }
-            }
+                if feature.milestones!.count <= index {
+                   feature.milestones!.append(newValue)
+                } else {
+                    feature.milestones![index] = newValue
+                }
+           }
         )
-
+        
         return MilestoneRow(
             feature: feature,
             milestone: milestoneBinding,
