@@ -44,10 +44,6 @@ class AspectInfo: Codable, Hashable {
             undoManager.registerUndo(withTarget: self) { target in
                 target.milestoneDefinitions = oldValue
             }
-             print("AspectInfo MilestoneDefinitions will set")
-        }
-        didSet {
-             print("AspectInfo MilestoneDefinitions did set")
         }
     }
     @Published var extensionElements: [String: String]? {

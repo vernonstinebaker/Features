@@ -158,24 +158,24 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-     func recalculateProgress()  {
-        let childProgress = children.compactMap { $0._nodeProgress }
+    func recalculateProgress()  {
             
-        guard !childProgress.isEmpty else {
-            _nodeProgress = nil
-            return
-        }
+            let childProgress = children.compactMap { $0._nodeProgress }
+                
+            guard !childProgress.isEmpty else {
+                _nodeProgress = nil
+                return
+            }
             
-        let totalProgress = childProgress.reduce(0) { total, progress in
-            total + progress.completed
-        }
-         
-        let milestones = childProgress.flatMap( {$0.milestones ?? []})
+            let totalPercentage = childProgress.reduce(0) { total, progress in
+                total + progress.completed
+            }
 
-        let newProgress = Progress(completed: totalProgress / childProgress.count , milestones: milestones)
+             let milestones = childProgress.flatMap( {$0.milestones ?? []})
+            let newProgress = Progress(completed: totalPercentage, milestones: milestones)
 
-        _nodeProgress = newProgress
-    }
+             _nodeProgress = newProgress
+         }
     
     func propagateProgress() {
         parent?.recalculateProgress()
