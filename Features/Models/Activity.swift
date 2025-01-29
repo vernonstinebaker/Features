@@ -149,18 +149,4 @@ class Activity: FDDNode {
            features?.enumerated().forEach { $1.displayOrder = $0 }
     }
     
-    override func calculateProgress() -> Progress? {
-        let childProgress = children.compactMap { $0.calculateProgress() }
-
-        guard !childProgress.isEmpty else {
-            print("No child progress for node \(name). Returning nil.")
-            return nil
-        }
-
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
-        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
-
-        print("Calculated progress for node \(name): \(completedEffort)/\(totalEffort).")
-        return Progress(completed: completedEffort, total: totalEffort)
-    }
 }

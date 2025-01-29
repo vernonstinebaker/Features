@@ -47,7 +47,7 @@ class Feature: FDDNode {
                }
            }
         didSet {
-            _nodeProgress = calculateProgress()
+            recalculateProgress()
         }
        }
     @Published var remarks: [Note]? {
@@ -191,36 +191,6 @@ class Feature: FDDNode {
             self.milestones = updatedMilestones
         }
     }
-
-    override func calculateProgress() -> Progress? {
-          guard let aspect = findParentAspect(),
-                let definitions = aspect.info?.milestoneDefinitions else {
-              return nil
-          }
-
-          let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-              if milestone.status == .complete,
-                 let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                  return total + definition.effort
-              }
-              return total
-          }
-
-          let totalEffort = definitions.reduce(0) { $0 + $1.effort }
-        
-        print("Calculated progress for feature \(name): \(completedEffort)/\(totalEffort).")
-        return Progress(completed: completedEffort, total: totalEffort, milestones: milestones ?? [])
-    }
-
-    func markMilestoneComplete(at index: Int, isComplete: Bool) {
-        guard let milestones = milestones, index < milestones.count else {
-            return
-        }
-            
-             milestones[index].status = isComplete ? .complete : .notstarted
-            self.milestones = milestones
-        _nodeProgress = calculateProgress()
-       }
     
     var dueDate: Date {
         get {
@@ -263,4 +233,23 @@ class Feature: FDDNode {
     var parentActivity: Activity? {
         return parent as? Activity
     }
+    
+   override func recalculateProgress() {
+         guard let aspect = findParentAspect(),
+                let definitions = aspect.info?.milestoneDefinitions else {
+             _nodeProgress = nil
+                return
+          }
+
+          let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+              if milestone.status == .complete,
+                 let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
+                  return total + definition.effort
+              }
+              return total
+          }
+         
+           _nodeProgress = Progress(completed: completedEffort, milestones: milestones)
+            propagateProgress()
+        }
 }

@@ -104,7 +104,8 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         children.append(child)
          
         child.$_nodeProgress
-             .sink { [weak self] _ in
+             .sink { [weak self] progress in
+                 print("Child \(progress) progress changed in \(self?.name ?? "nil"), recalculating...")
                  self?.recalculateProgress()
                  self?.propagateProgress()
              }
@@ -142,19 +143,6 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         return nil
     }
     
-    func calculateProgress() -> Progress? {
-        let childProgress = children.compactMap { $0.calculateProgress() }
-        
-        guard !childProgress.isEmpty else {
-            return nil
-        }
-        
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
-        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
-        
-        return Progress(completed: completedEffort, total: totalEffort)
-    }
-    
     
     func queryFeatures() -> [Feature] {
         children.flatMap { child in
@@ -166,21 +154,33 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-    func recalculateProgress() {
-        let childProgress = children.compactMap { $0.calculateProgress() }
+     func recalculateProgress()  {
+        let childProgress = children.compactMap { $0 as? Feature }
         
-        guard !childProgress.isEmpty else {
-            _nodeProgress = nil
-            return
+         guard !childProgress.isEmpty else {
+             print("No child progress for node \(name). Setting progress to nil.")
+             _nodeProgress = nil
+             return
+         }
+        
+        let completedEffort = childProgress.reduce(0) { completedEffort, feature in
+            completedEffort + (feature._nodeProgress?.completed ?? 0)
         }
         
-        let totalEffort = childProgress.reduce(0) { $0 + ($1.total) }
-        let completedEffort = childProgress.reduce(0) { $0 + ($1.completed) }
+        let totalEffort = childProgress.reduce(0) { total, feature in
+             total + (feature.milestones?.reduce(0) { milestoneTotal, milestone in
+                  milestoneTotal + (milestone.definition?.effort ?? 0)
+                } ?? 0)
+        }
+        let newProgress = Progress(completed: completedEffort, milestones: (children.compactMap({$0 as? Feature})).flatMap({$0.milestones ?? []}))
+
+          _nodeProgress = newProgress
         
-        _nodeProgress = Progress(completed: completedEffort, total: totalEffort)
+         print("Calculated progress for node \(name): \(completedEffort)")
      }
     
-    private func propagateProgress() {
+    func propagateProgress() {
+        print("Propagating progress for node \(name)")
         parent?.recalculateProgress()
         parent?.propagateProgress()
     }

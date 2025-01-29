@@ -4,7 +4,7 @@ struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
     
     private var currentProgress: Progress? {
-        feature.calculateProgress() // Dynamic calculation like TreeView
+        feature._nodeProgress
     }
 
     private static let dateFormatter: DateFormatter = {
@@ -34,9 +34,6 @@ struct FeatureBoxView: View {
                 }
             
             FeatureProgressView(progress: currentProgress)
-                .onChange(of: feature._nodeProgress) {
-//                    feature.invalidateProgress()
-                }
             
             Text(Self.dateFormatter.string(from: feature.dueDate))
                 .font(.caption)
@@ -59,7 +56,7 @@ struct FeatureBoxView: View {
         }
         
         // Priority order matters here
-        if progress.total > 0 && progress.completed == progress.total {
+        if progress.milestones != nil && (progress.completed == progress.milestones!.reduce(0, { $0 + ($1.definition?.effort ?? 0) })) {
             return Color(red: 0.70, green: 0.90, blue: 0.70) // Green - 100% complete
         } else if feature.isPastDue {
             return Color(red: 0.98, green: 0.70, blue: 0.70) // Red - overdue

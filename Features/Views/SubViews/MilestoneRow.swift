@@ -26,8 +26,7 @@ struct MilestoneRow: View {
             .frame(width: 120)
             .labelsHidden()
 
-
-            MilestoneToggle(feature: feature, milestone: $milestone)
+            MilestoneToggle(milestone: $milestone, feature: feature)
         }
         .padding(.vertical, 8)
     }

@@ -2,13 +2,18 @@ import SwiftUI
 
 struct FeatureProgressView: View {
     let progress: Progress?
-
+    
     private var percentageText: String {
-        if let progress = progress {
-            return "\(Int((Double(progress.completed) / Double(progress.total)) * 100))%"
-        } else {
+        guard let progress = progress, let milestones = progress.milestones, !milestones.isEmpty else {
+           return "0%"
+        }
+        let totalEffort = milestones.reduce(0, { $0 + ($1.definition?.effort ?? 0)})
+        
+        guard totalEffort > 0 else {
             return "0%"
         }
+        return "\(Int((Double(progress.completed) / Double(totalEffort)) * 100))%"
+
     }
 
     var body: some View {
@@ -21,7 +26,7 @@ struct FeatureProgressView: View {
                 Rectangle()
                     .fill(Color.yellow.opacity(0.5))
                     .frame(
-                        width: geometry.size.width * (progress != nil ? CGFloat(Double(progress!.completed) / Double(progress!.total)) : 0),
+                        width: geometry.size.width * (progress != nil && progress!.milestones != nil && !progress!.milestones!.isEmpty ? CGFloat(Double(progress!.completed) / Double(progress!.milestones!.reduce(0, { $0 + ($1.definition?.effort ?? 0) }))) : 0),
                         height: ViewConstants.progressBarHeight
                     )
 
