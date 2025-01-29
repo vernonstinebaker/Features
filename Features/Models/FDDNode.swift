@@ -46,6 +46,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         // Set the parent of each child
         for child in children {
             child.parent = self
+            setupChildSubscriber(child)
         }
     }
     
@@ -87,6 +88,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         // Set the parent of each child
         for child in children {
             child.parent = self
+             setupChildSubscriber(child)
         }
     }
     
@@ -102,22 +104,24 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     func addChild(_ child: FDDNode) {
         child.parent = self
         children.append(child)
-         
-        child.$_nodeProgress
-             .sink { [weak self] progress in
-                 print("Child \(progress) progress changed in \(self?.name ?? "nil"), recalculating...")
-                 self?.recalculateProgress()
-                 self?.propagateProgress()
-             }
-             .store(in: &cancellables)
-         
+        setupChildSubscriber(child)
         recalculateProgress()
+    }
+    
+    private func setupChildSubscriber(_ child: FDDNode) {
+        child.$_nodeProgress
+            .sink { [weak self] progress in
+                self?.recalculateProgress()
+                self?.propagateProgress()
+            }
+            .store(in: &cancellables)
     }
     
     func removeChild(_ child: FDDNode) {
         if let index = children.firstIndex(where: { $0.id == child.id }) {
             children.remove(at: index)
             child.parent = nil
+            recalculateProgress()
         }
     }
     
@@ -155,32 +159,25 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     }
     
      func recalculateProgress()  {
-        let childProgress = children.compactMap { $0 as? Feature }
-        
-         guard !childProgress.isEmpty else {
-             print("No child progress for node \(name). Setting progress to nil.")
-             _nodeProgress = nil
-             return
-         }
-        
-        let completedEffort = childProgress.reduce(0) { completedEffort, feature in
-            completedEffort + (feature._nodeProgress?.completed ?? 0)
+        let childProgress = children.compactMap { $0._nodeProgress }
+            
+        guard !childProgress.isEmpty else {
+            _nodeProgress = nil
+            return
         }
-        
-        let totalEffort = childProgress.reduce(0) { total, feature in
-             total + (feature.milestones?.reduce(0) { milestoneTotal, milestone in
-                  milestoneTotal + (milestone.definition?.effort ?? 0)
-                } ?? 0)
+            
+        let totalProgress = childProgress.reduce(0) { total, progress in
+            total + progress.completed
         }
-        let newProgress = Progress(completed: completedEffort, milestones: (children.compactMap({$0 as? Feature})).flatMap({$0.milestones ?? []}))
+         
+        let milestones = childProgress.flatMap( {$0.milestones ?? []})
 
-          _nodeProgress = newProgress
-        
-         print("Calculated progress for node \(name): \(completedEffort)")
-     }
+        let newProgress = Progress(completed: totalProgress / childProgress.count , milestones: milestones)
+
+        _nodeProgress = newProgress
+    }
     
     func propagateProgress() {
-        print("Propagating progress for node \(name)")
         parent?.recalculateProgress()
         parent?.propagateProgress()
     }
