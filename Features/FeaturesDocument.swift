@@ -125,33 +125,38 @@ class FeaturesDocument: ReferenceFileDocument {
          unassignedFeatures = updatedFeatures
      }
     
-   func moveFeatureToActivity(feature: Feature, activity: Activity) {
-        guard let undoManager = undoManager else { return }
-         let oldDisplayOrder = feature.displayOrder
-         let oldParent = feature.parent
-                 
-         deleteFeature(feature: feature)
-         feature.parent?.removeChild(feature)
+    func moveFeatureToActivity(feature: Feature, activity: Activity) {
+         guard let undoManager = undoManager else { return }
+         
+         var oldIndex: Int?
+         if let index = unassignedFeatures.firstIndex(where: { $0.id == feature.id }) {
+            oldIndex = index
+         }
+         
+        let featureCopy = feature
+         
+         unassignedFeatures.removeAll { $0.id == feature.id }
+         
          feature.displayOrder = (activity.features?.count ?? 0)
          activity.addChild(feature)
-         activity.renumberFeatures()
          
          undoManager.registerUndo(withTarget: self) { target in
-             if let oldParent = oldParent,
-                let feature = oldParent.children.first(where: { $0.id == feature.id }) as? Feature,
-                let activity = oldParent as? Activity {
-                 feature.displayOrder = oldDisplayOrder
-
-                 // Restore feature to the activity, if it wasn't there.
-                if let features = activity.features, !features.contains(where: { $0.id == feature.id }) {
-                   var mutableFeatures = features
-                   mutableFeatures.append(feature)
-                   activity.features = mutableFeatures
-                   activity.renumberFeatures()
-                } else if activity.features == nil {
-                    activity.features = [feature]
-                    activity.renumberFeatures()
-                }
+            if let activity = activity.parent?.children.first(where: { $0.id == activity.id }) as? Activity,
+                let feature = activity.children.first(where: { $0.id == featureCopy.id }) as? Feature {
+                
+                 activity.removeChild(feature)
+                 activity.renumberFeatures()
+            }
+             
+             if let oldIndex = oldIndex {
+                featureCopy.milestones = nil
+                target.unassignedFeatures.insert(featureCopy, at: oldIndex)
+                 for (index, feature) in target.unassignedFeatures.enumerated() {
+                     feature.displayOrder = index
+                 }
+                 if target.appState.selectedNode?.id == featureCopy.id {
+                    target.appState.selectNode(node: activity)
+                 }
             }
          }
     }
