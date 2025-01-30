@@ -37,7 +37,7 @@ struct TreeNodeView: View {
                         .font(.caption)
                         .frame(width: 100, alignment: .trailing)
                     
-                    let progress = node._nodeProgress
+                    let progress = node.progress
                     let percentage = progress != nil && (progress!.milestones?.count ?? 0) > 0 ?  Int((Double(progress!.completed) / Double(progress!.milestones?.reduce(0, { $0 + ($1.definition?.effort ?? 0) }) ?? 0)) * 100) : 0
                     Text("\(percentage)%")
                         .foregroundStyle(.secondary)

@@ -4,7 +4,7 @@ struct FeatureBoxView: View {
     @ObservedObject var feature: Feature
     
     private var currentProgress: Progress? {
-        feature._nodeProgress
+        feature.progress
     }
 
     private static let dateFormatter: DateFormatter = {

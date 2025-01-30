@@ -47,7 +47,7 @@ class Feature: FDDNode {
                }
            }
         didSet {
-            recalculateProgress()
+            calculateProgress()
         }
        }
     @Published var remarks: [Note]? {
@@ -234,10 +234,10 @@ class Feature: FDDNode {
         return parent as? Activity
     }
     
-   override func recalculateProgress() {
+   override func calculateProgress() {
          guard let aspect = findParentAspect(),
                 let definitions = aspect.info?.milestoneDefinitions else {
-             _nodeProgress = nil
+             progress = nil
                 return
           }
 
@@ -249,7 +249,7 @@ class Feature: FDDNode {
               return total
           }
          
-           _nodeProgress = Progress(completed: completedEffort, milestones: milestones)
+           progress = Progress(completed: completedEffort, milestones: milestones)
             propagateProgress()
         }
 }

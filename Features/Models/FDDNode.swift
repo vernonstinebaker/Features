@@ -3,12 +3,12 @@ import Combine
 
 class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     let id: UUID
-    @Published var _nodeProgress: Progress? {
+    @Published var progress: Progress? {
         willSet {
             guard let undoManager = undoManager else { return }
-            let oldValue = self._nodeProgress
+            let oldValue = self.progress
             undoManager.registerUndo(withTarget: self) { target in
-                target._nodeProgress = oldValue
+                target.progress = oldValue
             }
         }
     }
@@ -67,7 +67,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         hasher.combine(name)
         hasher.combine(type)
         hasher.combine(children)
-        hasher.combine(_nodeProgress)
+        hasher.combine(progress)
     }
     
     enum CodingKeys: String, CodingKey {
@@ -84,7 +84,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         name = try container.decode(String.self, forKey: .name)
         type = try container.decode(NodeType.self, forKey: .type)
         children = try container.decode([FDDNode].self, forKey: .children)
-        _nodeProgress = try container.decodeIfPresent(Progress.self, forKey: ._nodeProgress)
+        progress = try container.decodeIfPresent(Progress.self, forKey: ._nodeProgress)
         // Set the parent of each child
         for child in children {
             child.parent = self
@@ -98,20 +98,20 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
         try container.encode(children, forKey: .children)
-        try container.encodeIfPresent(_nodeProgress, forKey: ._nodeProgress)
+        try container.encodeIfPresent(progress, forKey: ._nodeProgress)
     }
     
     func addChild(_ child: FDDNode) {
         child.parent = self
         children.append(child)
         setupChildSubscriber(child)
-        recalculateProgress()
+        calculateProgress()
     }
     
     private func setupChildSubscriber(_ child: FDDNode) {
-        child.$_nodeProgress
+        child.$progress
             .sink { [weak self] progress in
-                self?.recalculateProgress()
+                self?.calculateProgress()
                 self?.propagateProgress()
             }
             .store(in: &cancellables)
@@ -121,7 +121,7 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         if let index = children.firstIndex(where: { $0.id == child.id }) {
             children.remove(at: index)
             child.parent = nil
-            recalculateProgress()
+            calculateProgress()
         }
     }
     
@@ -158,12 +158,12 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-    func recalculateProgress()  {
+    func calculateProgress()  {
             
-            let childProgress = children.compactMap { $0._nodeProgress }
+            let childProgress = children.compactMap { $0.progress }
                 
             guard !childProgress.isEmpty else {
-                _nodeProgress = nil
+                progress = nil
                 return
             }
             
@@ -174,11 +174,11 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
              let milestones = childProgress.flatMap( {$0.milestones ?? []})
             let newProgress = Progress(completed: totalPercentage, milestones: milestones)
 
-             _nodeProgress = newProgress
+             progress = newProgress
          }
     
     func propagateProgress() {
-        parent?.recalculateProgress()
+        parent?.calculateProgress()
         parent?.propagateProgress()
     }
 }
