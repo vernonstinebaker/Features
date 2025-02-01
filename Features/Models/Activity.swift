@@ -5,8 +5,6 @@ import Combine
 class Activity: FDDNode {
     @UndoablePublished var status: FeatureStatus
     @UndoablePublished var features: [Feature]?
-    @UndoablePublished var extensionElements: [String: String]?
-    @UndoablePublished var baseAttributes: BaseAttributes?
     @UndoablePublished var target: String?
     @UndoablePublished var initials: String?
 
@@ -23,8 +21,6 @@ class Activity: FDDNode {
     required init(id: UUID = UUID(), name: String) {
         status = .notStarted
         features = nil
-        extensionElements = nil
-        baseAttributes = nil
         target = nil
         initials = nil
         super.init(id: id, name: name, type: .activity)
@@ -35,15 +31,11 @@ class Activity: FDDNode {
         name: String,
         status: FeatureStatus = .notStarted,
         features: [Feature]? = nil,
-        extensionElements: [String: String]? = nil,
-        baseAttributes: BaseAttributes? = nil,
         target: String? = nil,
         initials: String? = nil
     ) {
         self.status = status
         self.features = features
-        self.extensionElements = extensionElements
-        self.baseAttributes = baseAttributes
         self.target = target
         self.initials = initials // Initialize initials
         super.init(id: id, name: name, type: .activity)
@@ -58,8 +50,6 @@ class Activity: FDDNode {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         status = try container.decode(FeatureStatus.self, forKey: .status)
         features = try container.decodeIfPresent([Feature].self, forKey: .features)
-        extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
-        baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         target = try container.decodeIfPresent(String.self, forKey: .target)
         initials = try container.decodeIfPresent(String.self, forKey: .initials)
         try super.init(from: decoder)
@@ -70,8 +60,6 @@ class Activity: FDDNode {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(features, forKey: .features)
-        try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
-        try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
         try container.encodeIfPresent(target, forKey: .target)
         try container.encodeIfPresent(initials, forKey: .initials)
     }
@@ -80,8 +68,6 @@ class Activity: FDDNode {
         return lhs.id == rhs.id &&
         lhs.status == rhs.status &&
         lhs.features == rhs.features &&
-        lhs.extensionElements == rhs.extensionElements &&
-        lhs.baseAttributes == rhs.baseAttributes &&
         lhs.target == rhs.target &&
         lhs.initials == rhs.initials // Compare initials
     }
@@ -90,8 +76,6 @@ class Activity: FDDNode {
         super.hash(into: &hasher)
         hasher.combine(status)
         hasher.combine(features)
-        hasher.combine(extensionElements)
-        hasher.combine(baseAttributes)
         hasher.combine(target)
         hasher.combine(initials) // Hash initials
     }

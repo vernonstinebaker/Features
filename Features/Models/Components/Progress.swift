@@ -2,19 +2,9 @@ import Foundation
 import Combine
 
 class Progress: Codable, Equatable, Hashable, ObservableObject {
-    @Published var completed: Int {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.completed
-            undoManager.registerUndo(withTarget: self) { target in
-                target.completed = oldValue
-            }
-        }
-    }
+    @UndoablePublished var completed: Int
     var milestones: [Milestone]?
     
-    weak var undoManager: UndoManager?
-
     init(completed: Int = 0, milestones: [Milestone]? = nil) {
         self.completed = completed
         self.milestones = milestones

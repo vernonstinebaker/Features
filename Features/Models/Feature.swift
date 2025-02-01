@@ -6,14 +6,11 @@ class Feature: FDDNode {
     @UndoablePublished var displayOrder: Int?
     @UndoablePublished var initials: String?
     @UndoablePublished var workPackageId: UUID?
-     @UndoablePublished var milestones: [Milestone]? {
+    @UndoablePublished var milestones: [Milestone]? {
         didSet {
             calculateProgress()
         }
        }
-    @UndoablePublished var remarks: [Note]?    
-    @UndoablePublished var extensionElements: [String: String]?
-    @UndoablePublished var baseAttributes: BaseAttributes?
 
     enum CodingKeys: String, CodingKey {
         case status
@@ -21,10 +18,7 @@ class Feature: FDDNode {
         case initials
         case workPackageId
         case milestones
-        case remarks
         case progress
-        case extensionElements
-        case baseAttributes
     }
 
     required init(id: UUID = UUID(), name: String) {
@@ -33,9 +27,6 @@ class Feature: FDDNode {
          initials = nil
          workPackageId = nil
          milestones = nil
-         remarks = nil
-         extensionElements = nil
-         baseAttributes = nil
         super.init(id: id, name: name, type: .feature)
     }
 
@@ -47,19 +38,13 @@ class Feature: FDDNode {
         initials: String? = nil,
         workPackageId: UUID? = nil,
         milestones: [Milestone]? = nil,
-        remarks: [Note]? = nil,
-        progress: Progress? = nil,
-        extensionElements: [String: String]? = nil,
-        baseAttributes: BaseAttributes? = nil
+        progress: Progress? = nil
     ) {
         self.status = status
         self.displayOrder = displayOrder
         self.initials = initials
         self.workPackageId = workPackageId
         self.milestones = milestones
-        self.remarks = remarks
-        self.extensionElements = extensionElements
-        self.baseAttributes = baseAttributes
         super.init(id: id, name: name, type: .feature)
     }
 
@@ -70,9 +55,6 @@ class Feature: FDDNode {
         initials = try container.decodeIfPresent(String.self, forKey: .initials)
         workPackageId = try container.decodeIfPresent(UUID.self, forKey: .workPackageId)
         milestones = try container.decodeIfPresent([Milestone].self, forKey: .milestones)
-        remarks = try container.decodeIfPresent([Note].self, forKey: .remarks)
-        extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
-        baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         try super.init(from: decoder)
     }
 
@@ -84,9 +66,6 @@ class Feature: FDDNode {
         try container.encodeIfPresent(initials, forKey: .initials)
         try container.encodeIfPresent(workPackageId, forKey: .workPackageId)
         try container.encodeIfPresent(milestones, forKey: .milestones)
-        try container.encodeIfPresent(remarks, forKey: .remarks)
-        try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
-        try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
 
     static func == (lhs: Feature, rhs: Feature) -> Bool {
@@ -95,10 +74,7 @@ class Feature: FDDNode {
                 lhs.displayOrder == rhs.displayOrder &&
                lhs.initials == rhs.initials &&
                lhs.workPackageId == rhs.workPackageId &&
-               lhs.milestones == rhs.milestones &&
-               lhs.remarks == rhs.remarks &&
-               lhs.extensionElements == rhs.extensionElements &&
-               lhs.baseAttributes == rhs.baseAttributes
+               lhs.milestones == rhs.milestones
     }
 
     override func hash(into hasher: inout Hasher) {
@@ -108,9 +84,6 @@ class Feature: FDDNode {
         hasher.combine(initials)
         hasher.combine(workPackageId)
         hasher.combine(milestones)
-        hasher.combine(remarks)
-        hasher.combine(extensionElements)
-        hasher.combine(baseAttributes)
     }
 
     func updateMilestones() {
@@ -186,6 +159,7 @@ class Feature: FDDNode {
           }
          
            progress = Progress(completed: completedEffort, milestones: milestones)
-            propagateProgress()
+         objectWillChange.send()
+         propagateProgress()
         }
 }

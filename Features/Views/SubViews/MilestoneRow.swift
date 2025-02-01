@@ -2,11 +2,12 @@ import SwiftUI
 
 struct MilestoneRow: View {
     @ObservedObject var feature: Feature
-    @Binding var milestone: Milestone
+    @State var milestone: Milestone
     let definition: MilestoneDefinition
 
     var body: some View {
-        HStack {
+        print("MilestoneRow: Drawing view for milestone: \(milestone.definition?.name ?? "unknown"), status: \(milestone.status?.rawValue ?? "unknown")")
+        return HStack {
             Text(definition.name)
                 .frame(maxWidth: .infinity, alignment: .leading)
 

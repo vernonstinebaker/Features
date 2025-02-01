@@ -4,8 +4,6 @@ import Combine
 class Subject: FDDNode {
     @UndoablePublished var prefix: String?
     @UndoablePublished var activities: [Activity]?
-    @UndoablePublished var extensionElements: [String: String]?
-    @UndoablePublished var baseAttributes: BaseAttributes?
 
     enum CodingKeys: String, CodingKey {
         case prefix
@@ -18,8 +16,6 @@ class Subject: FDDNode {
     required init(id: UUID = UUID(), name: String, activities: [Activity]? = nil) {
         self.prefix = nil
         self.activities = []
-        self.extensionElements = nil
-         self.baseAttributes = nil
         super.init(id: id, name: name, type: .subject)
     }
 
@@ -28,14 +24,10 @@ class Subject: FDDNode {
         name: String,
         prefix: String? = nil,
         activities: [Activity] = [],
-        progress: Progress? = nil,
-        extensionElements: [String: String]? = nil,
-        baseAttributes: BaseAttributes? = nil
+        progress: Progress? = nil
     ) {
         self.prefix = prefix
         self.activities = activities
-        self.extensionElements = extensionElements
-        self.baseAttributes = baseAttributes
         super.init(id: id, name: name, type: .subject)
     }
     
@@ -48,8 +40,6 @@ class Subject: FDDNode {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         prefix = try container.decodeIfPresent(String.self, forKey: .prefix)
         activities = try container.decodeIfPresent([Activity].self, forKey: .activities) ?? []
-        extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
-         baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
         try super.init(from: decoder)
     }
 
@@ -58,23 +48,17 @@ class Subject: FDDNode {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(prefix, forKey: .prefix)
         try container.encodeIfPresent(activities, forKey: .activities)
-        try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
-         try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
 
     static func == (lhs: Subject, rhs: Subject) -> Bool {
         return lhs.id == rhs.id &&
                lhs.prefix == rhs.prefix &&
-               lhs.activities == rhs.activities &&
-               lhs.extensionElements == rhs.extensionElements &&
-               lhs.baseAttributes == rhs.baseAttributes
+               lhs.activities == rhs.activities
     }
 
     override func hash(into hasher: inout Hasher) {
         super.hash(into: &hasher)
         hasher.combine(prefix)
         hasher.combine(activities)
-        hasher.combine(extensionElements)
-        hasher.combine(baseAttributes)
     }
 }

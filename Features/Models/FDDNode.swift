@@ -4,14 +4,29 @@ import Combine
 
 class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     let id: UUID
-    @UndoablePublished var progress: Progress?
+    @UndoablePublished var progress: Progress? {
+        didSet {
+             objectWillChange.send()
+        }
+    }
     @UndoablePublished var isExpanded: Bool = true
     @UndoablePublished var name: String {
         willSet {
             objectWillChange.send()
         }
     }
-    @Published var children: [FDDNode] = []
+    @Published var children: [FDDNode] = [] {
+        willSet {
+           for child in newValue {
+               child.parent = self
+               setupChildSubscriber(child)
+           }
+       }
+        didSet {
+            objectWillChange.send()
+             calculateProgress()
+        }
+    }
     let type: NodeType
     weak var parent: FDDNode?
     

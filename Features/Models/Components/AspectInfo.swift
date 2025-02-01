@@ -51,10 +51,7 @@ class AspectInfo: Codable, Hashable, ObservableObject {
             }
         }
     }
-    
-    @Published var extensionElements: [String: String]?
-    @Published var baseAttributes: BaseAttributes?
-    
+        
     weak var undoManager: UndoManager?
     
     init() {
@@ -72,8 +69,6 @@ class AspectInfo: Codable, Hashable, ObservableObject {
         featureName = try container.decodeIfPresent(String.self, forKey: .featureName) ?? "Feature"
         milestoneName = try container.decodeIfPresent(String.self, forKey: .milestoneName) ?? "Milestone"
         milestoneDefinitions = try container.decodeIfPresent([MilestoneDefinition].self, forKey: .milestoneDefinitions)
-        extensionElements = try container.decodeIfPresent([String: String].self, forKey: .extensionElements)
-        baseAttributes = try container.decodeIfPresent(BaseAttributes.self, forKey: .baseAttributes)
     }
     
     func encode(to encoder: Encoder) throws {
@@ -83,8 +78,6 @@ class AspectInfo: Codable, Hashable, ObservableObject {
         try container.encode(featureName, forKey: .featureName)
         try container.encode(milestoneName, forKey: .milestoneName)
         try container.encodeIfPresent(milestoneDefinitions, forKey: .milestoneDefinitions)
-        try container.encodeIfPresent(extensionElements, forKey: .extensionElements)
-        try container.encodeIfPresent(baseAttributes, forKey: .baseAttributes)
     }
     
     
@@ -93,9 +86,7 @@ class AspectInfo: Codable, Hashable, ObservableObject {
                lhs.activityName == rhs.activityName &&
                lhs.featureName == rhs.featureName &&
                lhs.milestoneName == rhs.milestoneName &&
-               lhs.milestoneDefinitions == rhs.milestoneDefinitions &&
-               lhs.extensionElements == rhs.extensionElements &&
-               lhs.baseAttributes == rhs.baseAttributes
+               lhs.milestoneDefinitions == rhs.milestoneDefinitions
     }
     
     func hash(into hasher: inout Hasher) {
@@ -104,8 +95,6 @@ class AspectInfo: Codable, Hashable, ObservableObject {
         hasher.combine(featureName)
         hasher.combine(milestoneName)
         hasher.combine(milestoneDefinitions)
-        hasher.combine(extensionElements)
-        hasher.combine(baseAttributes)
     }
     
     enum CodingKeys: String, CodingKey {
@@ -114,7 +103,5 @@ class AspectInfo: Codable, Hashable, ObservableObject {
         case featureName
         case milestoneName
         case milestoneDefinitions
-        case extensionElements
-        case baseAttributes
     }
 }
