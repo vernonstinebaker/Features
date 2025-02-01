@@ -19,7 +19,15 @@ struct ParkingLotView: View {
                     if let feature = selectedNode as? Feature {
                         ScrollView {
                             HStack {
-                                FeatureBoxView(feature: feature)
+                                FeatureBoxView(
+                                    featureName: Binding(
+                                        get: { feature.name },
+                                        set: { newValue in
+                                            feature.name = newValue
+                                        }
+                                    ),
+                                    feature: feature
+                                )
                                 Spacer()
                             }
                         }

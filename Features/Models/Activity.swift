@@ -3,61 +3,12 @@ import SwiftUI
 import Combine
 
 class Activity: FDDNode {
-    @Published var status: FeatureStatus {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.status
-            undoManager.registerUndo(withTarget: self) { target in
-                target.status = oldValue
-            }
-        }
-    }
-    @Published var features: [Feature]? {
-         willSet {
-             guard let undoManager = undoManager else { return }
-             let oldValue = self.features
-             undoManager.registerUndo(withTarget: self) { target in
-                target.features = oldValue
-             }
-         }
-    }
-    
-    @Published var extensionElements: [String: String]? {
-        willSet {
-             guard let undoManager = undoManager else { return }
-            let oldValue = self.extensionElements
-            undoManager.registerUndo(withTarget: self) { target in
-               target.extensionElements = oldValue
-            }
-        }
-    }
-    @Published var baseAttributes: BaseAttributes? {
-         willSet {
-             guard let undoManager = undoManager else { return }
-            let oldValue = self.baseAttributes
-             undoManager.registerUndo(withTarget: self) { target in
-               target.baseAttributes = oldValue
-            }
-        }
-    }
-    @Published var target: String? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.target
-             undoManager.registerUndo(withTarget: self) { target in
-                target.target = oldValue
-            }
-        }
-    }
-    @Published var initials: String? {
-         willSet {
-             guard let undoManager = undoManager else { return }
-            let oldValue = self.initials
-             undoManager.registerUndo(withTarget: self) { target in
-                target.initials = oldValue
-            }
-        }
-    }
+    @UndoablePublished var status: FeatureStatus
+    @UndoablePublished var features: [Feature]?
+    @UndoablePublished var extensionElements: [String: String]?
+    @UndoablePublished var baseAttributes: BaseAttributes?
+    @UndoablePublished var target: String?
+    @UndoablePublished var initials: String?
 
     enum CodingKeys: String, CodingKey {
         case status

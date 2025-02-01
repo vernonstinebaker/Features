@@ -33,8 +33,9 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            document.undoManager = undoManager
-            appState.undoManager = undoManager
+           appState.undoManager = undoManager
+           document.undoManager = undoManager
+           
         }
     }
 }

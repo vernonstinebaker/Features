@@ -2,43 +2,10 @@ import Foundation
 import Combine
 
 class Subject: FDDNode {
-    @Published var prefix: String? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.prefix
-            undoManager.registerUndo(withTarget: self) { target in
-                target.prefix = oldValue
-            }
-        }
-    }
-    @Published var activities: [Activity]? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.activities
-            undoManager.registerUndo(withTarget: self) { target in
-               target.activities = oldValue
-            }
-        }
-    }
-    
-    @Published var extensionElements: [String: String]? {
-        willSet {
-             guard let undoManager = undoManager else { return }
-            let oldValue = self.extensionElements
-             undoManager.registerUndo(withTarget: self) { target in
-                target.extensionElements = oldValue
-            }
-        }
-    }
-     @Published var baseAttributes: BaseAttributes? {
-          willSet {
-              guard let undoManager = undoManager else { return }
-              let oldValue = self.baseAttributes
-              undoManager.registerUndo(withTarget: self) { target in
-                 target.baseAttributes = oldValue
-              }
-         }
-    }
+    @UndoablePublished var prefix: String?
+    @UndoablePublished var activities: [Activity]?
+    @UndoablePublished var extensionElements: [String: String]?
+    @UndoablePublished var baseAttributes: BaseAttributes?
 
     enum CodingKeys: String, CodingKey {
         case prefix

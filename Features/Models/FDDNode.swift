@@ -1,40 +1,19 @@
 import Foundation
+import SwiftUI
 import Combine
 
 class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     let id: UUID
-    @Published var progress: Progress? {
+    @UndoablePublished var progress: Progress?
+    @UndoablePublished var isExpanded: Bool = true
+    @UndoablePublished var name: String {
         willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.progress
-            undoManager.registerUndo(withTarget: self) { target in
-                target.progress = oldValue
-            }
-        }
-    }
-    
-    @Published var isExpanded: Bool = true {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.isExpanded
-            undoManager.registerUndo(withTarget: self) { target in
-                target.isExpanded = oldValue
-            }
-        }
-    }
-    @Published var name: String {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.name
-            undoManager.registerUndo(withTarget: self) { target in
-                target.name = oldValue
-            }
+            objectWillChange.send()
         }
     }
     @Published var children: [FDDNode] = []
     let type: NodeType
     weak var parent: FDDNode?
-    weak var undoManager: UndoManager?
     
     private var cancellables: Set<AnyCancellable> = []
     
@@ -43,11 +22,15 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         self.name = name
         self.type = type
         self.children = children
-        // Set the parent of each child
         for child in children {
             child.parent = self
             setupChildSubscriber(child)
         }
+        
+        $name.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
+        .store(in: &cancellables)
     }
     
     var allowedChildTypes: [NodeType] {
@@ -59,7 +42,6 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         lhs.name == rhs.name &&
         lhs.type == rhs.type &&
         lhs.children == rhs.children
-
     }
     
     func hash(into hasher: inout Hasher) {
@@ -85,10 +67,9 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         type = try container.decode(NodeType.self, forKey: .type)
         children = try container.decode([FDDNode].self, forKey: .children)
         progress = try container.decodeIfPresent(Progress.self, forKey: ._nodeProgress)
-        // Set the parent of each child
         for child in children {
             child.parent = self
-             setupChildSubscriber(child)
+            setupChildSubscriber(child)
         }
     }
     
@@ -109,8 +90,8 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     }
     
     private func setupChildSubscriber(_ child: FDDNode) {
-        child.$progress
-            .sink { [weak self] progress in
+        child.objectWillChange
+            .sink { [weak self] _ in
                 self?.calculateProgress()
                 self?.propagateProgress()
             }
@@ -147,7 +128,6 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         return nil
     }
     
-    
     func queryFeatures() -> [Feature] {
         children.flatMap { child in
             if let feature = child as? Feature {
@@ -158,24 +138,23 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-    func calculateProgress()  {
-            
-            let childProgress = children.compactMap { $0.progress }
-                
-            guard !childProgress.isEmpty else {
-                progress = nil
-                return
-            }
-            
-            let totalPercentage = childProgress.reduce(0) { total, progress in
-                total + progress.completed
-            }
-
-             let milestones = childProgress.flatMap( {$0.milestones ?? []})
-            let newProgress = Progress(completed: totalPercentage, milestones: milestones)
-
-             progress = newProgress
-         }
+    func calculateProgress() {
+        let childProgress = children.compactMap { $0.progress }
+        
+        guard !childProgress.isEmpty else {
+            progress = nil
+            return
+        }
+        
+        let totalPercentage = childProgress.reduce(0) { total, progress in
+            total + progress.completed
+        }
+        
+        let milestones = childProgress.flatMap( {$0.milestones ?? []})
+        let newProgress = Progress(completed: totalPercentage, milestones: milestones)
+        
+        progress = newProgress
+    }
     
     func propagateProgress() {
         parent?.calculateProgress()

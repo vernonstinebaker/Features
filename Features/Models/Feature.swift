@@ -2,82 +2,18 @@ import Foundation
 import Combine
 
 class Feature: FDDNode {
-    @Published var status: FeatureStatus {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.status
-            undoManager.registerUndo(withTarget: self) { target in
-                target.status = oldValue
-            }
-        }
-    }
-    @Published var displayOrder: Int? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.displayOrder
-             undoManager.registerUndo(withTarget: self) { target in
-                 target.displayOrder = oldValue
-             }
-        }
-    }
-    @Published var initials: String? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.initials
-             undoManager.registerUndo(withTarget: self) { target in
-                target.initials = oldValue
-            }
-        }
-    }
-    @Published var workPackageId: UUID? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-             let oldValue = self.workPackageId
-            undoManager.registerUndo(withTarget: self) { target in
-                target.workPackageId = oldValue
-            }
-        }
-    }
-     @Published var milestones: [Milestone]? {
-           willSet {
-                guard let undoManager = undoManager else { return }
-                let oldValue = self.milestones
-               undoManager.registerUndo(withTarget: self) { target in
-                   target.milestones = oldValue
-               }
-           }
+    @UndoablePublished var status: FeatureStatus
+    @UndoablePublished var displayOrder: Int?
+    @UndoablePublished var initials: String?
+    @UndoablePublished var workPackageId: UUID?
+     @UndoablePublished var milestones: [Milestone]? {
         didSet {
             calculateProgress()
         }
        }
-    @Published var remarks: [Note]? {
-        willSet {
-             guard let undoManager = undoManager else { return }
-            let oldValue = self.remarks
-            undoManager.registerUndo(withTarget: self) { target in
-               target.remarks = oldValue
-            }
-        }
-    }
-    
-    @Published var extensionElements: [String: String]? {
-        willSet {
-             guard let undoManager = undoManager else { return }
-             let oldValue = self.extensionElements
-             undoManager.registerUndo(withTarget: self) { target in
-                target.extensionElements = oldValue
-             }
-        }
-    }
-    @Published var baseAttributes: BaseAttributes? {
-          willSet {
-              guard let undoManager = undoManager else { return }
-              let oldValue = self.baseAttributes
-              undoManager.registerUndo(withTarget: self) { target in
-                 target.baseAttributes = oldValue
-              }
-         }
-    }
+    @UndoablePublished var remarks: [Note]?    
+    @UndoablePublished var extensionElements: [String: String]?
+    @UndoablePublished var baseAttributes: BaseAttributes?
 
     enum CodingKeys: String, CodingKey {
         case status

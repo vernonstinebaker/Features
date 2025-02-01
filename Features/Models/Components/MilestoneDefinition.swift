@@ -102,4 +102,13 @@ class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject {
         hasher.combine(extensionElements)
         hasher.combine(baseAttributes)
     }
+    
+    static let defaultMilestones = [
+        MilestoneDefinition(name: "Domain Walkthrough", effort: 1),
+        MilestoneDefinition(name: "Design", effort: 40),
+        MilestoneDefinition(name: "Design Inspection", effort: 3),
+        MilestoneDefinition(name: "Code", effort: 45),
+        MilestoneDefinition(name: "Code Inspection", effort: 10),
+        MilestoneDefinition(name: "Promote to Build", effort: 1)
+    ]
 }

@@ -27,6 +27,7 @@ struct ViewManager: View {
                         }
                         .tag(0)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .environmentObject(appState)
                 }
                 
                 ParkingLotView()
@@ -50,6 +51,7 @@ struct ViewManager: View {
             BreadcrumbView()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure the entire ViewManager fills the available space
+         .environmentObject(appState)
     }
 
     @ViewBuilder

@@ -54,10 +54,13 @@ class FeaturesDocument: ReferenceFileDocument {
              }
         }
         appState.setDocument(self)
+        self.undoManager = UndoManager()
+        self.appState.undoManager = self.undoManager
+
         
         // Set the undoManager for the loaded root node, if any
         if let rootNode = appState.rootNode {
-            self.setUndoManager(for: rootNode)
+             setUndoManager(for: rootNode)
         }
     }
 
@@ -100,7 +103,7 @@ class FeaturesDocument: ReferenceFileDocument {
     }
     
     private func setUndoManager(for node: FDDNode) {
-        node.undoManager = undoManager
+         
         for child in node.children {
             setUndoManager(for: child)
         }
@@ -161,7 +164,6 @@ class FeaturesDocument: ReferenceFileDocument {
          }
     }
 }
-
 extension UTType {
     static var featuresDocument: UTType { UTType(exportedAs: "plus.agility.features") }
 }

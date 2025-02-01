@@ -10,9 +10,9 @@ struct TreeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     TreeNodeView(
-                        node: node,
                         document: document,
-                        level: 0
+                        level: 0,
+                        node: node
                     )
                 }
                 .padding(.leading, 8)

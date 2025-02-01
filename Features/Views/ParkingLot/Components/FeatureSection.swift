@@ -6,6 +6,7 @@ struct FeatureSection: View {
     let subject: Subject?
     @Binding var draggedFeature: Feature?
     @Binding var isDragging: Bool
+    @EnvironmentObject var appState: AppState
     
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -36,7 +37,15 @@ struct FeatureSection: View {
     }
     
     private func featureBoxView(for feature: Feature) -> some View {
-          FeatureBoxView(feature: feature)
+          FeatureBoxView(
+               featureName: Binding(
+                    get: { feature.name },
+                    set: { newValue in
+                         feature.name = newValue
+                    }
+               ),
+              feature: feature)
+              .environmentObject(appState)
               .onDrag {
                   self.draggedFeature = feature
                   self.isDragging = true

@@ -46,7 +46,14 @@ struct GridGroupView: View {
     }
 
     private func gridItemView(for item: Feature) -> some View {
-        FeatureBoxView(feature: item)
+        FeatureBoxView(
+            featureName: Binding(
+                get: { item.name },
+                set: { newValue in
+                     item.name = newValue
+                }
+            ),
+             feature: item)
             .overlay(draggedItem == item ? Color.blue.opacity(0.2) : Color.clear)
             .onDrag {
                 draggedItem = item

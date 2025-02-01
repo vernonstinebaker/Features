@@ -2,11 +2,12 @@ import SwiftUI
 import Combine
 
 struct TreeNodeView: View {
-    @ObservedObject var node: FDDNode
     @EnvironmentObject var appState: AppState
     @ObservedObject var document: FeaturesDocument
     let level: Int
     @State private var isExpanded: Bool = true
+    
+    @ObservedObject var node: FDDNode
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -28,6 +29,7 @@ struct TreeNodeView: View {
                 Text(node.name)
                     .foregroundStyle(.primary)
                     .frame(minWidth: 150, alignment: .leading)
+                     
                 
                 Spacer()
                 
@@ -37,9 +39,7 @@ struct TreeNodeView: View {
                         .font(.caption)
                         .frame(width: 100, alignment: .trailing)
                     
-                    let progress = node.progress
-                    let percentage = progress != nil && (progress!.milestones?.count ?? 0) > 0 ?  Int((Double(progress!.completed) / Double(progress!.milestones?.reduce(0, { $0 + ($1.definition?.effort ?? 0) }) ?? 0)) * 100) : 0
-                    Text("\(percentage)%")
+                    Text(percentageText)
                         .foregroundStyle(.secondary)
                         .frame(width: 50, alignment: .trailing)
                 }
@@ -68,13 +68,28 @@ struct TreeNodeView: View {
             
             if isExpanded {
                 ForEach(node.children) { child in
-                    TreeNodeView(
-                        node: child,
+                   TreeNodeView(
                         document: document,
-                        level: level + 1
-                    )
+                        level: level + 1,
+                        node: child
+                   )
                 }
             }
         }
     }
+    
+    private var percentageText: String {
+        guard let progress = node.progress, let milestones = progress.milestones, !milestones.isEmpty else {
+            return "0%"
+        }
+            
+        let totalEffort = milestones.reduce(0) { $0 + ($1.definition?.effort ?? 0) }
+            
+        guard totalEffort > 0 else {
+             return "0%"
+        }
+        
+        let percentage =  Int((Double(progress.completed) / Double(totalEffort)) * 100)
+        return "\(percentage)%"
+   }
 }

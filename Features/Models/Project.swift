@@ -1,25 +1,12 @@
 import Foundation
 import Combine
+import SwiftUI
 
 class Project: FDDNode {
-    @Published var aspects: [Aspect] {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.aspects
-            undoManager.registerUndo(withTarget: self) { target in
-                target.aspects = oldValue
-            }
-        }
-    }
-    @Published var workPackages: [WorkPackage]? {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.workPackages
-            undoManager.registerUndo(withTarget: self) { target in
-                target.workPackages = oldValue
-            }
-        }
-    }
+    @UndoablePublished var aspects: [Aspect]
+    @UndoablePublished var workPackages: [WorkPackage]?
+    
+     @EnvironmentObject var appState: AppState
 
     enum CodingKeys: String, CodingKey {
         case id, name, aspects, workPackages
@@ -76,7 +63,7 @@ class Project: FDDNode {
         }
         workPackages?.append(workPackage)
         
-        undoManager?.registerUndo(withTarget: self) { target in
+        appState.undoManager?.registerUndo(withTarget: self) { target in
             target.workPackages = oldWorkPackages
         }
     }
@@ -86,8 +73,8 @@ class Project: FDDNode {
         let oldWorkPackages = workPackages
         
         self.workPackages?.remove(at: index)
-        
-        undoManager?.registerUndo(withTarget: self) { target in
+         
+        appState.undoManager?.registerUndo(withTarget: self) { target in
             target.workPackages = oldWorkPackages
         }
     }
