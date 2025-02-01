@@ -5,14 +5,17 @@ import UniformTypeIdentifiers
 
 class FeaturesDocumentTests: XCTestCase {
     var document: FeaturesDocument!
-    
+    var undoManager: UndoManager!
+
     override func setUp() {
         super.setUp()
         document = FeaturesDocument()
+        undoManager = UndoManager()
     }
     
     override func tearDown() {
         document = nil
+        undoManager = nil
         super.tearDown()
     }
     
@@ -91,7 +94,7 @@ class FeaturesDocumentTests: XCTestCase {
         }
         
         aspectNode.info = AspectInfo()
-        aspectNode.info?.addDefaultMilestones()
+        aspectNode.info?.milestoneDefinitions = MilestoneDefinition.defaultMilestones
         
         guard let definitions = aspectNode.info?.milestoneDefinitions else {
             XCTFail("Milestone definitions should not be nil")

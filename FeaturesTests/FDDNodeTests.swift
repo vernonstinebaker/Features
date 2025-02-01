@@ -5,16 +5,19 @@ final class FDDNodeTests: XCTestCase {
 
     var rootNode: FDDNode!
     var childNode: FDDNode!
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
         rootNode = Program(name: "Root")
         childNode = Project(name: "Child")
+        undoManager = UndoManager()
     }
 
     override func tearDown() {
         rootNode = nil
         childNode = nil
+        undoManager = nil
         super.tearDown()
     }
 
@@ -65,41 +68,59 @@ final class FDDNodeTests: XCTestCase {
         childNode.addChild(aspect)
         rootNode.addChild(childNode)
         
-        feature.invalidateProgress()
+        feature.calculateProgress()
 
 
         // Calculate progress at each level
-        let featureProgress = feature.calculateProgress()
-        let activityProgress = activity.calculateProgress()
-        let subjectProgress = subject.calculateProgress()
-        let aspectProgress = aspect.calculateProgress()
-        let projectProgress = childNode.calculateProgress()
-        let programProgress = rootNode.calculateProgress()
+        let featureProgress = feature.progress
+        let activityProgress = activity.progress
+        let subjectProgress = subject.progress
+        let aspectProgress = aspect.progress
+        let projectProgress = childNode.progress
+        let programProgress = rootNode.progress
 
 
         XCTAssertNotNil(featureProgress)
-        XCTAssertEqual(featureProgress?.completed, 100)
-        XCTAssertEqual(featureProgress?.total, 100)
+        if let featureProgress = featureProgress {
+           XCTAssertEqual(featureProgress.completed, 100)
+        } else {
+            XCTFail("progress should not be nil")
+        }
 
         XCTAssertNotNil(activityProgress)
-        XCTAssertEqual(activityProgress?.completed, 100)
-        XCTAssertEqual(activityProgress?.total, 100)
+         if let activityProgress = activityProgress {
+           XCTAssertEqual(activityProgress.completed, 100)
+         } else {
+           XCTFail("progress should not be nil")
+       }
         
         XCTAssertNotNil(subjectProgress)
-        XCTAssertEqual(subjectProgress?.completed, 100)
-        XCTAssertEqual(subjectProgress?.total, 100)
+        if let subjectProgress = subjectProgress {
+          XCTAssertEqual(subjectProgress.completed, 100)
+        }  else {
+              XCTFail("progress should not be nil")
+          }
         
         XCTAssertNotNil(aspectProgress)
-        XCTAssertEqual(aspectProgress?.completed, 100)
-        XCTAssertEqual(aspectProgress?.total, 100)
+        if let aspectProgress = aspectProgress {
+           XCTAssertEqual(aspectProgress.completed, 100)
+        } else {
+            XCTFail("progress should not be nil")
+        }
         
         XCTAssertNotNil(projectProgress)
-        XCTAssertEqual(projectProgress?.completed, 100)
-        XCTAssertEqual(projectProgress?.total, 100)
+        if let projectProgress = projectProgress {
+            XCTAssertEqual(projectProgress.completed, 100)
+        } else {
+            XCTFail("progress should not be nil")
+        }
         
         XCTAssertNotNil(programProgress)
-        XCTAssertEqual(programProgress?.completed, 100)
-        XCTAssertEqual(programProgress?.total, 100)
+        if let programProgress = programProgress {
+            XCTAssertEqual(programProgress.completed, 100)
+        } else {
+             XCTFail("progress should not be nil")
+         }
     }
     
      func testCalculateProgress_TwoMilestonesTwoFeatures() {
@@ -129,46 +150,67 @@ final class FDDNodeTests: XCTestCase {
          childNode.addChild(aspect)
          rootNode.addChild(childNode)
 
-        feature1.invalidateProgress()
-        feature2.invalidateProgress()
+        feature1.calculateProgress()
+         feature2.calculateProgress()
 
          // Calculate progress at each level
-           let feature1Progress = feature1.calculateProgress()
-           let feature2Progress = feature2.calculateProgress()
-           let activityProgress = activity.calculateProgress()
-        let subjectProgress = subject.calculateProgress()
-          let aspectProgress = aspect.calculateProgress()
-         let projectProgress = childNode.calculateProgress()
-           let programProgress = rootNode.calculateProgress()
+           let feature1Progress = feature1.progress
+           let feature2Progress = feature2.progress
+           let activityProgress = activity.progress
+        let subjectProgress = subject.progress
+          let aspectProgress = aspect.progress
+         let projectProgress = childNode.progress
+           let programProgress = rootNode.progress
 
 
           XCTAssertNotNil(feature1Progress)
-           XCTAssertEqual(feature1Progress?.completed, 100)
-          XCTAssertEqual(feature1Progress?.total, 100)
+         if let feature1Progress = feature1Progress {
+           XCTAssertEqual(feature1Progress.completed, 100)
+         } else {
+             XCTFail("progress should not be nil")
+         }
 
            XCTAssertNotNil(feature2Progress)
-          XCTAssertEqual(feature2Progress?.completed, 40)
-          XCTAssertEqual(feature2Progress?.total, 100)
+        if let feature2Progress = feature2Progress {
+           XCTAssertEqual(feature2Progress.completed, 40)
+        }  else {
+            XCTFail("progress should not be nil")
+        }
 
            XCTAssertNotNil(activityProgress)
-           XCTAssertEqual(activityProgress?.completed, 140)
-           XCTAssertEqual(activityProgress?.total, 200)
+        if let activityProgress = activityProgress {
+            XCTAssertEqual(activityProgress.completed, 140)
+        }  else {
+            XCTFail("progress should not be nil")
+        }
 
           XCTAssertNotNil(subjectProgress)
-           XCTAssertEqual(subjectProgress?.completed, 140)
-           XCTAssertEqual(subjectProgress?.total, 200)
+        if let subjectProgress = subjectProgress {
+           XCTAssertEqual(subjectProgress.completed, 140)
+        } else {
+            XCTFail("progress should not be nil")
+        }
            
            XCTAssertNotNil(aspectProgress)
-          XCTAssertEqual(aspectProgress?.completed, 140)
-           XCTAssertEqual(aspectProgress?.total, 200)
+        if let aspectProgress = aspectProgress {
+           XCTAssertEqual(aspectProgress.completed, 140)
+        } else {
+            XCTFail("progress should not be nil")
+        }
 
           XCTAssertNotNil(projectProgress)
-         XCTAssertEqual(projectProgress?.completed, 140)
-        XCTAssertEqual(projectProgress?.total, 200)
+        if let projectProgress = projectProgress {
+            XCTAssertEqual(projectProgress.completed, 140)
+        } else {
+             XCTFail("progress should not be nil")
+         }
        
            XCTAssertNotNil(programProgress)
-          XCTAssertEqual(programProgress?.completed, 140)
-          XCTAssertEqual(programProgress?.total, 200)
+        if let programProgress = programProgress {
+           XCTAssertEqual(programProgress.completed, 140)
+        } else {
+             XCTFail("progress should not be nil")
+        }
     }
     
     func testCalculateProgress_TwoAspectsMultipleFeatures() {
@@ -231,80 +273,119 @@ final class FDDNodeTests: XCTestCase {
         childNode.addChild(aspect2)
         rootNode.addChild(childNode)
 
-        feature1.invalidateProgress()
-        feature2.invalidateProgress()
-        feature3.invalidateProgress()
-        feature4.invalidateProgress()
-        feature5.invalidateProgress()
+        feature1.calculateProgress()
+        feature2.calculateProgress()
+        feature3.calculateProgress()
+        feature4.calculateProgress()
+         feature5.calculateProgress()
 
          // Calculate progress at each level
-           let feature1Progress = feature1.calculateProgress()
-           let feature2Progress = feature2.calculateProgress()
-           let activity1Progress = activity1.calculateProgress()
-        let subject1Progress = subject1.calculateProgress()
-           let aspect1Progress = aspect1.calculateProgress()
+           let feature1Progress = feature1.progress
+           let feature2Progress = feature2.progress
+           let activity1Progress = activity1.progress
+        let subject1Progress = subject1.progress
+           let aspect1Progress = aspect1.progress
           
-           let feature3Progress = feature3.calculateProgress()
-           let feature4Progress = feature4.calculateProgress()
-        let feature5Progress = feature5.calculateProgress()
-           let activity2Progress = activity2.calculateProgress()
-        let subject2Progress = subject2.calculateProgress()
-           let aspect2Progress = aspect2.calculateProgress()
+           let feature3Progress = feature3.progress
+           let feature4Progress = feature4.progress
+        let feature5Progress = feature5.progress
+           let activity2Progress = activity2.progress
+        let subject2Progress = subject2.progress
+           let aspect2Progress = aspect2.progress
           
-           let projectProgress = childNode.calculateProgress()
-           let programProgress = rootNode.calculateProgress()
+           let projectProgress = childNode.progress
+           let programProgress = rootNode.progress
 
         XCTAssertNotNil(feature1Progress)
-          XCTAssertEqual(feature1Progress?.completed, 100)
-         XCTAssertEqual(feature1Progress?.total, 100)
+         if let feature1Progress = feature1Progress {
+            XCTAssertEqual(feature1Progress.completed, 100)
+         } else {
+            XCTFail("progress should not be nil")
+         }
          
            XCTAssertNotNil(feature2Progress)
-          XCTAssertEqual(feature2Progress?.completed, 40)
-          XCTAssertEqual(feature2Progress?.total, 100)
+         if let feature2Progress = feature2Progress {
+            XCTAssertEqual(feature2Progress.completed, 40)
+         } else {
+           XCTFail("progress should not be nil")
+        }
 
            XCTAssertNotNil(activity1Progress)
-            XCTAssertEqual(activity1Progress?.completed, 140) // 100 + 40
-          XCTAssertEqual(activity1Progress?.total, 200)
+        if let activity1Progress = activity1Progress {
+             XCTAssertEqual(activity1Progress.completed, 140)
+        } else {
+             XCTFail("progress should not be nil")
+        }
            
           XCTAssertNotNil(subject1Progress)
-         XCTAssertEqual(subject1Progress?.completed, 140)
-          XCTAssertEqual(subject1Progress?.total, 200)
+         if let subject1Progress = subject1Progress {
+           XCTAssertEqual(subject1Progress.completed, 140)
+         } else {
+            XCTFail("progress should not be nil")
+        }
         
           XCTAssertNotNil(aspect1Progress)
-          XCTAssertEqual(aspect1Progress?.completed, 140)
-          XCTAssertEqual(aspect1Progress?.total, 200)
+          if let aspect1Progress = aspect1Progress {
+            XCTAssertEqual(aspect1Progress.completed, 140)
+         }  else {
+            XCTFail("progress should not be nil")
+         }
         
         XCTAssertNotNil(feature3Progress)
-        XCTAssertEqual(feature3Progress?.completed, 25)
-        XCTAssertEqual(feature3Progress?.total, 100)
+         if let feature3Progress = feature3Progress {
+           XCTAssertEqual(feature3Progress.completed, 25)
+         } else {
+              XCTFail("progress should not be nil")
+         }
         
         XCTAssertNotNil(feature4Progress)
-        XCTAssertEqual(feature4Progress?.completed, 75)
-        XCTAssertEqual(feature4Progress?.total, 100)
+        if let feature4Progress = feature4Progress {
+          XCTAssertEqual(feature4Progress.completed, 75)
+         }  else {
+            XCTFail("progress should not be nil")
+         }
         
         XCTAssertNotNil(feature5Progress)
-        XCTAssertEqual(feature5Progress?.completed, 25)
-        XCTAssertEqual(feature5Progress?.total, 100)
+         if let feature5Progress = feature5Progress {
+            XCTAssertEqual(feature5Progress.completed, 25)
+         }  else {
+            XCTFail("progress should not be nil")
+        }
 
         XCTAssertNotNil(activity2Progress)
-        XCTAssertEqual(activity2Progress?.completed, 125) // 25 + 75 + 25
-        XCTAssertEqual(activity2Progress?.total, 300)
+        if let activity2Progress = activity2Progress {
+           XCTAssertEqual(activity2Progress.completed, 125)
+        } else {
+            XCTFail("progress should not be nil")
+        }
 
          XCTAssertNotNil(subject2Progress)
-        XCTAssertEqual(subject2Progress?.completed, 125)
-        XCTAssertEqual(subject2Progress?.total, 300)
+        if let subject2Progress = subject2Progress {
+           XCTAssertEqual(subject2Progress.completed, 125)
+        } else {
+             XCTFail("progress should not be nil")
+         }
 
           XCTAssertNotNil(aspect2Progress)
-        XCTAssertEqual(aspect2Progress?.completed, 125)
-        XCTAssertEqual(aspect2Progress?.total, 300)
+        if let aspect2Progress = aspect2Progress {
+            XCTAssertEqual(aspect2Progress.completed, 125)
+        } else {
+            XCTFail("progress should not be nil")
+        }
 
         XCTAssertNotNil(projectProgress)
-         XCTAssertEqual(projectProgress?.completed, 265) // 140 + 125
-        XCTAssertEqual(projectProgress?.total, 500) // 200 + 300
+       if let projectProgress = projectProgress {
+          XCTAssertEqual(projectProgress.completed, 265)
+       } else {
+             XCTFail("progress should not be nil")
+        }
       
         XCTAssertNotNil(programProgress)
-        XCTAssertEqual(programProgress?.completed, 265) // 140 + 125
-        XCTAssertEqual(programProgress?.total, 500) // 200 + 300
+         if let programProgress = programProgress {
+           XCTAssertEqual(programProgress.completed, 265)
+        } else {
+           XCTFail("progress should not be nil")
+         }
     }
     
     // MARK: - Polymorphic Decoding Tests
@@ -324,9 +405,5 @@ final class FDDNodeTests: XCTestCase {
         XCTAssertEqual(node.name, "Test Node")
         XCTAssertEqual(node.type, .program)
          XCTAssertTrue((node as? Program)?.projects.isEmpty ?? false)
-    }
-    
-    func testInvalidateProgress() {
-        rootNode.invalidateProgress()
     }
 }

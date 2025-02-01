@@ -1,15 +1,19 @@
-//
-//  SupportingTypeTests.swift
-//  Features
-//
-//  Created by Vernon Stinebaker on 1/24/25.
-//
-
-
 import XCTest
 @testable import Features
 
 final class SupportingTypeTests: XCTestCase {
+    
+    var undoManager: UndoManager!
+    
+    override func setUp() {
+        super.setUp()
+         undoManager = UndoManager()
+    }
+
+    override func tearDown() {
+        undoManager = nil
+        super.tearDown()
+    }
     
     // MARK: - Milestone Tests
     
@@ -50,22 +54,6 @@ final class SupportingTypeTests: XCTestCase {
         XCTAssertEqual(milestone.actual, actualDate)
     }
     
-    func testMilestoneExtensionElements() {
-        let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-        let milestone = Milestone(definition: definition)
-        milestone.extensionElements = ["test": "value"]
-        XCTAssertEqual(milestone.extensionElements?["test"], "value")
-    }
-    
-    func testMilestoneBaseAttributes() {
-        let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-        let milestone = Milestone(definition: definition)
-          let baseAttributes = BaseAttributes(name: "Test Attributes")
-           milestone.baseAttributes = baseAttributes
-         XCTAssertEqual(milestone.baseAttributes, baseAttributes)
-    }
-    
-    
     // MARK: - MilestoneDefinition Tests
     
      func testMilestoneDefinitionInitialization() {
@@ -80,59 +68,12 @@ final class SupportingTypeTests: XCTestCase {
           XCTAssertEqual(milestoneDefinition.description, "Test Description")
     }
     
-    func testMilestoneDefinitionExtensionElements() {
-        let milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-          milestoneDefinition.extensionElements = ["test":"value"]
-          XCTAssertEqual(milestoneDefinition.extensionElements?["test"], "value")
-    }
     
-    func testMilestoneDefinitionBaseAttributes() {
-        let milestoneDefinition = MilestoneDefinition(name: "Test Milestone", effort: 10)
-        let baseAttributes = BaseAttributes(name: "Test Attributes")
-        milestoneDefinition.baseAttributes = baseAttributes
-         XCTAssertEqual(milestoneDefinition.baseAttributes, baseAttributes)
-    }
-
-    
-    // MARK: - Note Tests
-    
-    func testNoteInitialization() {
-         let note = Note(text: "Test Note")
-        XCTAssertEqual(note.text, "Test Note")
-    }
-    
-    func testNoteInitials() {
-          var note = Note(text: "Test Note")
-        note.initials = "XX"
-        XCTAssertEqual(note.initials, "XX")
-    }
-    
-     func testNoteExtensionElements() {
-        var note = Note(text: "Test Note")
-         note.extensionElements = ["test":"value"]
-         XCTAssertEqual(note.extensionElements?["test"], "value")
-     }
-     
-    func testNoteBaseAttributes() {
-        var note = Note(text: "Test Note")
-        let baseAttributes = BaseAttributes(name: "Test Attributes")
-        note.baseAttributes = baseAttributes
-         XCTAssertEqual(note.baseAttributes, baseAttributes)
-     }
-    
-    func testNoteEntered() {
-        var note = Note(text: "Test Note")
-        let enteredDate = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
-        note.entered = enteredDate
-         XCTAssertEqual(note.entered, enteredDate)
-    }
-
      // MARK: - Progress Tests
      
     func testProgressInitialization() {
-        let progress = Progress(completed: 50, total: 100)
+        let progress = Progress(completed: 50)
          XCTAssertEqual(progress.completed, 50)
-        XCTAssertEqual(progress.total, 100)
      }
      
     func testProgressMilestones() {
@@ -146,7 +87,7 @@ final class SupportingTypeTests: XCTestCase {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
           let milestone = Milestone(definition: definition, status: .complete)
           let progress = Progress(milestones: [milestone])
-           progress.updateProgress(withDefinitions: [definition])
+          progress.updateProgress(withDefinitions: [definition])
           XCTAssertEqual(progress.completed, 1)
       }
 

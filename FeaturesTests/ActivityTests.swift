@@ -5,16 +5,19 @@ final class ActivityTests: XCTestCase {
 
     var activity: Activity!
     var feature: Feature!
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
         activity = Activity(name: "Test Activity")
         feature = Feature(name: "Test Feature")
+         undoManager = UndoManager()
     }
 
     override func tearDown() {
         activity = nil
         feature = nil
+        undoManager = nil
         super.tearDown()
     }
 
@@ -52,14 +55,15 @@ final class ActivityTests: XCTestCase {
         program.addChild(project)
         
         activity.addChild(feature)
-       
-        feature.invalidateProgress()
+        feature.calculateProgress()
 
-
-        let progress = activity.calculateProgress()
-        XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 10)
-        XCTAssertEqual(progress?.total, 10)
+         activity.calculateProgress()
+        XCTAssertNotNil(activity.progress)
+         if let progress = activity.progress {
+            XCTAssertEqual(progress.completed, 10)
+         } else {
+             XCTFail("Progress should not be nil")
+         }
     }
     
     // MARK: - Property Tests

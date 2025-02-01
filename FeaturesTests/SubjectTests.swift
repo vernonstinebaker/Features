@@ -10,6 +10,7 @@ final class SubjectTests: XCTestCase {
     var aspect: Aspect!
      var program: Program!
     var project: Project!
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
@@ -32,6 +33,7 @@ final class SubjectTests: XCTestCase {
          aspect.addChild(subject)
          project.addChild(aspect)
            program.addChild(project)
+        undoManager = UndoManager()
     }
 
     override func tearDown() {
@@ -42,6 +44,7 @@ final class SubjectTests: XCTestCase {
          aspect = nil
         project = nil
         program = nil
+        undoManager = nil
         super.tearDown()
     }
 
@@ -60,11 +63,14 @@ final class SubjectTests: XCTestCase {
     // MARK: - Progress Calculation Tests
 
     func testCalculateProgress() {
-        feature.invalidateProgress()
-        let progress = subject.calculateProgress()
-        XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 10)
-        XCTAssertEqual(progress?.total, 10)
+         feature.calculateProgress()
+        subject.calculateProgress()
+        XCTAssertNotNil(subject.progress)
+        if let progress = subject.progress {
+            XCTAssertEqual(progress.completed, 10)
+         } else {
+           XCTFail("Progress should not be nil")
+        }
     }
     
     // MARK: - Property Tests

@@ -5,16 +5,19 @@ final class AspectTests: XCTestCase {
 
     var aspect: Aspect!
     var subject: Subject!
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
         aspect = Aspect(name: "Test Aspect")
         subject = Subject(name: "Test Subject")
+         undoManager = UndoManager()
     }
 
     override func tearDown() {
         aspect = nil
         subject = nil
+        undoManager = nil
         super.tearDown()
     }
 
@@ -30,7 +33,7 @@ final class AspectTests: XCTestCase {
 
     func testAddDefaultMilestones() {
         aspect.info = AspectInfo()
-        aspect.info?.addDefaultMilestones()
+          aspect.info?.milestoneDefinitions = MilestoneDefinition.defaultMilestones
         XCTAssertEqual(aspect.info?.milestoneDefinitions?.count, 6)
     }
     

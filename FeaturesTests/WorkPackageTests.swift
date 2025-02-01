@@ -5,16 +5,19 @@ final class WorkPackageTests: XCTestCase {
 
     var workPackage: WorkPackage!
     var featureIds: [UUID]!
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
         featureIds = [UUID(), UUID(), UUID()]
         workPackage = WorkPackage(name: "Test Work Package", initials: "TW", featureSeqs: featureIds)
+        undoManager = UndoManager()
     }
 
     override func tearDown() {
         workPackage = nil
         featureIds = nil
+        undoManager = nil
         super.tearDown()
     }
     
@@ -37,7 +40,7 @@ final class WorkPackageTests: XCTestCase {
      }
     
     func testProgress() {
-        let progress = Progress(completed: 50, total: 100)
+        let progress = Progress(completed: 50)
         workPackage.progress = progress
         XCTAssertEqual(workPackage.progress, progress)
     }

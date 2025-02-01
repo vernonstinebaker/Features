@@ -10,7 +10,7 @@ final class ProgramTests: XCTestCase {
     var activity: Activity!
      var feature: Feature!
     var milestoneDefinition: MilestoneDefinition!
-
+    var undoManager: UndoManager!
 
     override func setUp() {
         super.setUp()
@@ -32,6 +32,7 @@ final class ProgramTests: XCTestCase {
          aspect.addChild(subject)
        project.addChild(aspect)
           program.addChild(project)
+        undoManager = UndoManager()
     }
 
     override func tearDown() {
@@ -42,6 +43,7 @@ final class ProgramTests: XCTestCase {
         activity = nil
         feature = nil
         milestoneDefinition = nil
+        undoManager = nil
         super.tearDown()
     }
 
@@ -60,11 +62,14 @@ final class ProgramTests: XCTestCase {
     // MARK: - Progress Calculation Tests
 
      func testCalculateProgress() {
-        feature.invalidateProgress()
-         let progress = program.calculateProgress()
-        XCTAssertNotNil(progress)
-        XCTAssertEqual(progress?.completed, 10)
-        XCTAssertEqual(progress?.total, 10)
+        feature.calculateProgress()
+        program.calculateProgress()
+        XCTAssertNotNil(program.progress)
+        if let progress = program.progress {
+            XCTAssertEqual(progress.completed, 10)
+        } else {
+            XCTFail("Progress should not be nil")
+        }
      }
     
     // MARK: - Property Tests
