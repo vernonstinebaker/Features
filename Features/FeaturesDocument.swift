@@ -8,6 +8,8 @@ class FeaturesDocument: ReferenceFileDocument {
     @Published var unassignedFeatures: [Feature] = []
     var undoManager: UndoManager?
     private var cancellables = Set<AnyCancellable>()
+    @Published var hasUnsavedChanges: Bool = false
+
 
     static var readableContentTypes: [UTType] { [.featuresDocument] }
     static var writableContentTypes: [UTType] { [.featuresDocument] }
@@ -15,6 +17,8 @@ class FeaturesDocument: ReferenceFileDocument {
     init() {
         self.appState = AppState()
         self.appState.setDocument(self)
+        
+        setUpAutosave()
     }
 
     struct DocumentSnapshot: Codable {
@@ -62,6 +66,8 @@ class FeaturesDocument: ReferenceFileDocument {
         if let rootNode = appState.rootNode {
              setUndoManager(for: rootNode)
         }
+        
+        setUpAutosave()
     }
 
     func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
@@ -163,7 +169,20 @@ class FeaturesDocument: ReferenceFileDocument {
             }
          }
     }
-}
-extension UTType {
-    static var featuresDocument: UTType { UTType(exportedAs: "plus.agility.features") }
+        
+    private func setUpAutosave() {
+        $appState
+            .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+            .sink { [weak self] _ in
+                 self?.hasUnsavedChanges = true
+            }
+            .store(in: &cancellables)
+
+        $unassignedFeatures
+            .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.hasUnsavedChanges = true
+            }
+            .store(in: &cancellables)
+    }
 }

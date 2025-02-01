@@ -12,10 +12,11 @@ class AppState: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var selectedNodeId: UUID?
 
-    init() {}
+    init() { }
 
     func setDocument(_ document: FeaturesDocument) {
         self.document = document
+        self.undoManager = document.undoManager
         setupSubscribers()
         load()
     }

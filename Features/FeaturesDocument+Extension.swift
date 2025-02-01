@@ -1,4 +1,5 @@
 import Foundation
+import UniformTypeIdentifiers
 
 extension FeaturesDocument {
     func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
@@ -44,4 +45,8 @@ extension FeaturesDocument {
         
         return newNode
     }
+}
+
+extension UTType {
+    static var featuresDocument: UTType { UTType(exportedAs: "plus.agility.features") }
 }
