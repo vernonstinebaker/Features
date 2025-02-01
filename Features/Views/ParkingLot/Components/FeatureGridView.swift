@@ -59,7 +59,8 @@ struct FeatureGridView: View {
                          ),
                         groupId: 0,
                         availableWidth: availableWidth,
-                        draggedItem: $draggedFeature
+                        draggedItem: $draggedFeature,
+                        getUndoManager: { appState.getUndoManager() }
                     )
                 }
             }

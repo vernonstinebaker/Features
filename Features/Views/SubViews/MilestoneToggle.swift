@@ -8,12 +8,14 @@ struct MilestoneToggle: View {
         Toggle(isOn: Binding(
             get: { milestone.status == .complete },
             set: { isComplete in
+                 
                 guard let milestones = feature.milestones else { return }
                 if let index = milestones.firstIndex(where: { $0.id == milestone.id }) {
-                    milestones[index].status = isComplete ? .complete : .notstarted
-                    feature.milestones = milestones
-                   
+                   milestones[index].status = isComplete ? .complete : .notstarted
+                     feature.milestones = milestones
+                    feature.objectWillChange.send()
                 }
+                
             }
         )) {
             // Empty label to align the toggle properly

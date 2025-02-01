@@ -57,7 +57,8 @@ struct FeatureSection: View {
                 items: Binding(
                     get: { features },
                     set: { _ in } // do nothing, the features are set by the FeatureGridView when re-ordering is applied.
-                )
+                ),
+                getUndoManager: { appState.getUndoManager() }
               ))
               .overlay(
                   RoundedRectangle(cornerRadius: 5)

@@ -7,6 +7,7 @@ struct GridGroupView: View {
     let groupId: Int
     let availableWidth: CGFloat
     @Binding var draggedItem: Feature?
+    var getUndoManager: (() -> UndoManager?)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -69,7 +70,8 @@ struct GridGroupView: View {
                           items = newItems
                        }
                     }
-                )
+                ),
+                getUndoManager: getUndoManager
             ))
     }
 }

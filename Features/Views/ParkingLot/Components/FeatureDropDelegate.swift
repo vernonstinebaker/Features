@@ -5,7 +5,14 @@ struct FeatureDropDelegate: DropDelegate {
     let feature: Feature
     @Binding var draggedFeature: Feature?
     @Binding var items: [Feature]?
-    @EnvironmentObject var appState: AppState
+    var getUndoManager: (() -> UndoManager?)?
+    
+    init(feature: Feature, draggedFeature: Binding<Feature?>, items: Binding<[Feature]?>, getUndoManager: (() -> UndoManager?)? = nil) {
+        self.feature = feature
+        self._draggedFeature = draggedFeature
+        self._items = items
+         self.getUndoManager = getUndoManager
+    }
     
     func performDrop(info: DropInfo) -> Bool {
         draggedFeature = nil
@@ -29,11 +36,11 @@ struct FeatureDropDelegate: DropDelegate {
             items = features
         }
         
-        if let undoManager = appState.undoManager {
-            undoManager.registerUndo(withTarget: activity) { target in
+        if let undoManager = getUndoManager?() {
+             undoManager.registerUndo(withTarget: activity) { target in
                 target.features = oldFeatures
                 target.renumberFeatures()
-            }
+             }
         }
     }
     

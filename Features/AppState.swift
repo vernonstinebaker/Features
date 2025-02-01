@@ -113,4 +113,8 @@ class AppState: ObservableObject {
     func setTab(_ tab: Int) {
         selectedTab = tab
     }
+    
+    func getUndoManager() -> UndoManager? {
+           return undoManager
+       }
 }
