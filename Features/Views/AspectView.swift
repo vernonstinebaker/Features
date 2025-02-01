@@ -68,7 +68,7 @@ struct AspectView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                MilestoneDefinitionListView(aspect: aspect)
+                MilestoneDefinitionList(aspect: aspect)
 
                 Spacer()
             }

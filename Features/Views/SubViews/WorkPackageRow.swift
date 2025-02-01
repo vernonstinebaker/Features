@@ -27,27 +27,27 @@ struct WorkPackageRow: View {
 
             TextField("", text: Binding(
                 get: { workPackage.initials ?? "" },
-                set: { workPackage.initials = $0 }
+                set: { workPackage.initials = $0.isEmpty ? nil : $0 }
             ))
             .textFieldStyle(.plain)
-            .frame(width: 80)
+            .frame(width: 60, alignment: .center)
             .focused($focusedField, equals: .initials)
             .onSubmit {
                 focusedField = nil // Resign focus after editing initials
             }
 
             Text("\(workPackage.featureSeqs.count)")
-                .frame(width: 80)
+                .frame(width: 60, alignment: .trailing)
         }
-        .onChange(of: focusedField) {
-            // Handle tab key press manually
-            if focusedField == .name {
-                // Focus is on the name field
-            } else if focusedField == .initials {
-                // Focus is on the initials field
-            } else {
-                // Focus is lost
-            }
-        }
+         .onChange(of: focusedField) {
+             // Handle tab key press manually
+             if focusedField == .name {
+                 // Focus is on the name field
+             } else if focusedField == .initials {
+                 // Focus is on the initials field
+             } else {
+                 // Focus is lost
+             }
+         }
     }
 }

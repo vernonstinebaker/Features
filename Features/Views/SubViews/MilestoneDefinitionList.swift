@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MilestoneDefinitionListView: View {
+struct MilestoneDefinitionList: View {
     @ObservedObject var aspect: Aspect
     @State private var isAddingNewMilestone = false
     @State private var editedDefinitions: [MilestoneDefinition] = []
