@@ -1,39 +1,13 @@
 import Foundation
-import SwiftUI
 import Combine
 
 class WorkPackage: Codable, Identifiable, ObservableObject, Equatable, Hashable {
-    @Published var name: String {
-        willSet {
-             guard let undoManager = undoManager else { return }
-             let oldValue = self.name
-             undoManager.registerUndo(withTarget: self) { target in
-                target.name = oldValue
-            }
-        }
-    }
-    @Published var initials: String? {
-        willSet {
-             guard let undoManager = undoManager else { return }
-             let oldValue = self.initials
-             undoManager.registerUndo(withTarget: self) { target in
-                target.initials = oldValue
-            }
-        }
-    }
-    var featureSeqs: [UUID]
-    @Published var progress: Progress? {
-           willSet {
-               guard let undoManager = undoManager else { return }
-              let oldValue = self.progress
-             undoManager.registerUndo(withTarget: self) { target in
-                 target.progress = oldValue
-              }
-         }
-    }
-    let id: UUID
+    @UndoablePublished var name: String
+    @UndoablePublished var initials: String?
+    @UndoablePublished var progress: Progress?
     
-    weak var undoManager: UndoManager?
+    let id: UUID
+    var featureSeqs: [UUID]
 
     enum CodingKeys: String, CodingKey {
         case name, initials, featureSeqs, progress, id

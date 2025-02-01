@@ -6,7 +6,6 @@ struct MilestoneRow: View {
     let definition: MilestoneDefinition
 
     var body: some View {
-        print("MilestoneRow: Drawing view for milestone: \(milestone.definition?.name ?? "unknown"), status: \(milestone.status?.rawValue ?? "unknown")")
         return HStack {
             Text(definition.name)
                 .frame(maxWidth: .infinity, alignment: .leading)

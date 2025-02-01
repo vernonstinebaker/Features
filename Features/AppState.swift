@@ -90,10 +90,7 @@ class AppState: ObservableObject {
 
     func deleteNode(node: FDDNode) {
          guard let parent = node.parent ?? rootNode else { return }
-        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else {
-            print("Node not found in parent's children, not deleting: \(node.name)")
-            return
-        }
+        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
         let oldNode = parent.children[index]
         let oldSelectedNodeId = selectedNodeId
         

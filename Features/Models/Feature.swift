@@ -10,7 +10,7 @@ class Feature: FDDNode {
         didSet {
             calculateProgress()
         }
-       }
+   }
 
     enum CodingKeys: String, CodingKey {
         case status

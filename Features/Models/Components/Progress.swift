@@ -3,6 +3,7 @@ import Combine
 
 class Progress: Codable, Equatable, Hashable, ObservableObject {
     @UndoablePublished var completed: Int
+    
     var milestones: [Milestone]?
     
     init(completed: Int = 0, milestones: [Milestone]? = nil) {

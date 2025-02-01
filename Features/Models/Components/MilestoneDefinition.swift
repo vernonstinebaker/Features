@@ -2,38 +2,9 @@ import Foundation
 import Combine
 
 class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject {
-    @Published var name: String {
-        willSet {
-            objectWillChange.send()
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.name
-            undoManager.registerUndo(withTarget: self) { target in
-                target.name = oldValue
-            }
-        }
-    }
-    @Published var effort: Int {
-        willSet {
-            objectWillChange.send()
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.effort
-            undoManager.registerUndo(withTarget: self) { target in
-                target.effort = oldValue
-            }
-        }
-    }
-    @Published var description: String? {
-        willSet {
-            objectWillChange.send()
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.description
-            undoManager.registerUndo(withTarget: self) { target in
-                target.description = oldValue
-            }
-        }
-    }
-    
-    weak var undoManager: UndoManager?
+    @UndoablePublished var name: String
+    @UndoablePublished var effort: Int
+    @UndoablePublished var description: String?
 
     init(name: String, effort: Int, description: String? = nil) {
         self.name = name

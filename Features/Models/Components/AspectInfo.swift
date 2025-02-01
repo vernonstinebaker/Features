@@ -2,45 +2,10 @@ import Foundation
 import Combine
 
 class AspectInfo: Codable, Hashable, ObservableObject {
-    @Published var subjectName: String {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.subjectName
-            undoManager.registerUndo(withTarget: self) { target in
-                target.subjectName = oldValue
-            }
-        }
-    }
-    
-    @Published var activityName: String {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.activityName
-            undoManager.registerUndo(withTarget: self) { target in
-                target.activityName = oldValue
-            }
-        }
-    }
-    
-    @Published var featureName: String {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.featureName
-            undoManager.registerUndo(withTarget: self) { target in
-                target.featureName = oldValue
-            }
-        }
-    }
-    
-    @Published var milestoneName: String {
-        willSet {
-            guard let undoManager = undoManager else { return }
-            let oldValue = self.milestoneName
-            undoManager.registerUndo(withTarget: self) { target in
-                target.milestoneName = oldValue
-            }
-        }
-    }
+    @UndoablePublished var subjectName: String
+    @UndoablePublished var activityName: String
+    @UndoablePublished var featureName: String
+    @UndoablePublished var milestoneName: String
     
     @Published var milestoneDefinitions: [MilestoneDefinition]? {
         willSet {

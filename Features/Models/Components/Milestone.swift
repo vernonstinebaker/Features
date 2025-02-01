@@ -8,8 +8,6 @@ class Milestone: Codable, Equatable, Hashable, ObservableObject {
     @UndoablePublished var status: StatusEnum?
     let definition: MilestoneDefinition?
     
-    weak var undoManager: UndoManager?
-
     init(
         id: UUID = UUID(),
         planned: Date? = nil,

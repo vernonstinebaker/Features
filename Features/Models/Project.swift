@@ -4,9 +4,12 @@ import SwiftUI
 
 class Project: FDDNode {
     @UndoablePublished var aspects: [Aspect]
-    @UndoablePublished var workPackages: [WorkPackage]?
+    @UndoablePublished var workPackages: [WorkPackage]? {
+        didSet {
+            objectWillChange.send()
+        }
+    }
     
-     @EnvironmentObject var appState: AppState
 
     enum CodingKeys: String, CodingKey {
         case id, name, aspects, workPackages
@@ -56,27 +59,18 @@ class Project: FDDNode {
     }
 
     func addWorkPackage(_ workPackage: WorkPackage) {
-        let oldWorkPackages = workPackages
-        
-        if workPackages == nil {
+       if workPackages == nil {
             workPackages = []
         }
         workPackages?.append(workPackage)
-        
-        appState.undoManager?.registerUndo(withTarget: self) { target in
-            target.workPackages = oldWorkPackages
-        }
     }
 
     func deleteWorkPackage(at index: Int) {
-        guard let workPackages = workPackages else { return }
-        let oldWorkPackages = workPackages
+        guard var workPackages = workPackages else { return }
         
-        self.workPackages?.remove(at: index)
-         
-        appState.undoManager?.registerUndo(withTarget: self) { target in
-            target.workPackages = oldWorkPackages
-        }
+        workPackages.remove(at: index)
+        
+        self.workPackages = workPackages
     }
 
     func queryActivities() -> [Activity] {

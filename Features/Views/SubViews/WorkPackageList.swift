@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WorkPackageList: View {
     @ObservedObject var project: Project
+     @EnvironmentObject var appState: AppState
     private let visibleRows = 6
     
     var body: some View {
@@ -55,19 +56,20 @@ struct WorkPackageList: View {
         List {
             if let workPackages = project.workPackages {
                 ForEach(workPackages) { workPackage in
-                    let workPackageBinding = Binding<WorkPackage>(
-                        get: { workPackage },
-                        set: { newValue in
-                            if let index = project.workPackages?.firstIndex(where: { $0.id == workPackage.id }) {
-                                project.workPackages?[index] = newValue
-                            }
-                        }
-                    )
-                    WorkPackageRow(workPackage: workPackageBinding)
+                   WorkPackageRowView(workPackageRow: WorkPackageRowViewModel(workPackage: workPackage))
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
                                 if let index = project.workPackages?.firstIndex(where: { $0.id == workPackage.id }) {
+                                    
+                                    let deletedWorkPackage = project.workPackages![index]
                                     project.deleteWorkPackage(at: index)
+                                    
+                                    appState.undoManager?.registerUndo(withTarget: project) { target in
+                                        if target.workPackages == nil {
+                                            target.workPackages = []
+                                        }
+                                       target.workPackages?.insert(deletedWorkPackage, at: index)
+                                    }
                                 }
                             } label: {
                                 Label("Delete", systemImage: "trash")
@@ -89,5 +91,8 @@ struct WorkPackageList: View {
             featureSeqs: []
         )
         project.addWorkPackage(newWorkPackage)
+        appState.undoManager?.registerUndo(withTarget: project) { target in
+             target.workPackages?.removeAll(where: { $0.id == newWorkPackage.id })
+         }
     }
 }
