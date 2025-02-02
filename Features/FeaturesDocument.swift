@@ -182,3 +182,15 @@ class FeaturesDocument: ReferenceFileDocument {
             .store(in: &cancellables)
     }
 }
+
+extension FeaturesDocument {
+    func handleUnsavedChanges() -> Bool {
+        return hasUnsavedChanges
+    }
+    
+    func save(_ sender: Any?) throws {
+        NSDocumentController.shared.currentDocument?.save(sender)
+        hasUnsavedChanges = false
+        DocumentDirtyTracker.shared.reset()
+    }
+}
