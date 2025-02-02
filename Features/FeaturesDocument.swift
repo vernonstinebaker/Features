@@ -6,28 +6,30 @@ import Combine
 class FeaturesDocument: ReferenceFileDocument {
     @Published var appState: AppState
     @Published var unassignedFeatures: [Feature] = []
-    var undoManager: UndoManager?
-    private var cancellables = Set<AnyCancellable>()
     @Published var hasUnsavedChanges: Bool = false
-
-
+    
+    var undoManager: UndoManager?
+    
+    private var cancellables = Set<AnyCancellable>()
+    
     static var readableContentTypes: [UTType] { [.featuresDocument] }
     static var writableContentTypes: [UTType] { [.featuresDocument] }
-
+    
     init() {
         self.appState = AppState()
+        self.undoManager = UndoManager()
         self.appState.setDocument(self)
-        
+        UndoManagerSingleton.shared.setUndoManager(self.undoManager)
         setUpAutosave()
     }
-
+    
     struct DocumentSnapshot: Codable {
         var rootNode: RootNode?
         var unassignedFeatures: [Feature]
     }
-
+    
     typealias Snapshot = DocumentSnapshot
-
+    
     func snapshot(contentType: UTType) throws -> Snapshot {
         DocumentSnapshot(rootNode: appState.rootNode.map { node in
             switch node.type {
@@ -37,7 +39,7 @@ class FeaturesDocument: ReferenceFileDocument {
             }
         }, unassignedFeatures: unassignedFeatures)
     }
-
+    
     required init(configuration: ReadConfiguration) throws {
         self.appState = AppState()
         guard let data = configuration.file.regularFileContents else { return }
@@ -57,26 +59,25 @@ class FeaturesDocument: ReferenceFileDocument {
                  print("Failed to decode document: \(error)")
              }
         }
-        appState.setDocument(self)
-        self.undoManager = UndoManager()
-        self.appState.undoManager = self.undoManager
-
         
-        // Set the undoManager for the loaded root node, if any
+        self.undoManager = UndoManager()
+         self.appState.setDocument(self)
+         self.appState.undoManager = self.undoManager
+        
         if let rootNode = appState.rootNode {
              setUndoManager(for: rootNode)
         }
         
         setUpAutosave()
     }
-
+    
     func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
         let data = try JSONEncoder().encode(snapshot)
         undoManager?.registerUndo(withTarget: self) { _ in }
         undoManager?.setActionIsDiscardable(true)
         return FileWrapper(regularFileWithContents: data)
     }
-
+    
     func createRootNode(rootNodeType: NodeType) {
         guard rootNodeType.canBeRoot else { return }
         let rootNode: FDDNode = rootNodeType == .program ? Program(name: "New Program") : Project(name: "New Project")
@@ -90,7 +91,7 @@ class FeaturesDocument: ReferenceFileDocument {
             target.appState.selectedNode = nil
         }
     }
-
+    
     func createFeature() -> Feature {
         let newFeature = Feature(name: "New Feature")
         unassignedFeatures.append(newFeature)
@@ -99,7 +100,7 @@ class FeaturesDocument: ReferenceFileDocument {
         }
         return newFeature
     }
-
+    
     func deleteFeature(feature: Feature) {
         guard let index = unassignedFeatures.firstIndex(where: { $0.id == feature.id }) else { return }
         let deletedFeature = unassignedFeatures.remove(at: index)
@@ -109,7 +110,7 @@ class FeaturesDocument: ReferenceFileDocument {
     }
     
     private func setUndoManager(for node: FDDNode) {
-         
+        
         for child in node.children {
             setUndoManager(for: child)
         }
@@ -169,7 +170,7 @@ class FeaturesDocument: ReferenceFileDocument {
             }
          }
     }
-        
+    
     private func setUpAutosave() {
         $appState
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
@@ -177,7 +178,7 @@ class FeaturesDocument: ReferenceFileDocument {
                  self?.hasUnsavedChanges = true
             }
             .store(in: &cancellables)
-
+        
         $unassignedFeatures
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
             .sink { [weak self] _ in

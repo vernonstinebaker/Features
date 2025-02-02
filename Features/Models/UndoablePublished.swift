@@ -5,12 +5,12 @@ import SwiftUI
 @propertyWrapper
 public class UndoablePublished<Value>: ObservableObject {
     @Published private var value: Value
-    
+
     public var wrappedValue: Value {
         get { value }
         set {
             objectWillChange.send()
-            guard let undoManager = undoManager else {
+            guard let undoManager = UndoManagerSingleton.shared.undoManager else {
                 value = newValue
                 return
             }
@@ -22,20 +22,18 @@ public class UndoablePublished<Value>: ObservableObject {
         }
     }
     
-    public weak var undoManager: UndoManager?
-    
-    public init(wrappedValue: Value, undoManager: UndoManager? = nil) {
+    public init(wrappedValue: Value) {
         self.value = wrappedValue
-        self.undoManager = undoManager
     }
-    
+
     public var projectedValue: Published<Value>.Publisher {
         _value.projectedValue
     }
 }
 
 extension UndoablePublished where Value: ExpressibleByNilLiteral {
-    public convenience init(undoManager: UndoManager? = nil) {
-        self.init(wrappedValue: nil, undoManager: undoManager)
+    public convenience init() {
+        self.init(wrappedValue: nil)
     }
 }
+

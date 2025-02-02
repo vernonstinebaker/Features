@@ -7,7 +7,9 @@ class AppState: ObservableObject {
     @Published var selectedNode: FDDNode?
     @Published var selectedTab: Int = 0
     @Published var unassignedFeatures: [Feature] = []
+    
     var undoManager: UndoManager?
+    
     private var document: FeaturesDocument?
     private var cancellables = Set<AnyCancellable>()
     private var selectedNodeId: UUID?
@@ -119,3 +121,4 @@ class AppState: ObservableObject {
            return undoManager
        }
 }
+
