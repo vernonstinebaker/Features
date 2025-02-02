@@ -1,6 +1,6 @@
 import Foundation
-import Combine
 import SwiftUI
+import Combine
 
 @propertyWrapper
 public class UndoablePublished<Value>: ObservableObject {
@@ -10,7 +10,7 @@ public class UndoablePublished<Value>: ObservableObject {
         get { value }
         set {
             objectWillChange.send()
-            guard let undoManager = UndoManagerSingleton.shared.undoManager else {
+             guard let undoManager = UndoManagerSingleton.shared.undoManager else {
                 value = newValue
                 return
             }
@@ -19,6 +19,7 @@ public class UndoablePublished<Value>: ObservableObject {
                 target.wrappedValue = oldValue
             }
             value = newValue
+            DocumentDirtyTracker.shared.setDirty()
         }
     }
     
@@ -36,4 +37,3 @@ extension UndoablePublished where Value: ExpressibleByNilLiteral {
         self.init(wrappedValue: nil)
     }
 }
-

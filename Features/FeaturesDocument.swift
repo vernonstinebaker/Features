@@ -84,7 +84,7 @@ class FeaturesDocument: ReferenceFileDocument {
         appState.rootNode = rootNode
         appState.selectedNode = rootNode
         
-        self.setUndoManager(for: rootNode)
+        setUndoManager(for: rootNode)
         
         undoManager?.registerUndo(withTarget: self) { target in
             target.appState.rootNode = nil
@@ -110,7 +110,6 @@ class FeaturesDocument: ReferenceFileDocument {
     }
     
     private func setUndoManager(for node: FDDNode) {
-        
         for child in node.children {
             setUndoManager(for: child)
         }
@@ -172,18 +171,14 @@ class FeaturesDocument: ReferenceFileDocument {
     }
     
     private func setUpAutosave() {
-        $appState
-            .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-            .sink { [weak self] _ in
-                 self?.hasUnsavedChanges = true
-            }
-            .store(in: &cancellables)
-        
-        $unassignedFeatures
-            .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.hasUnsavedChanges = true
-            }
+        DocumentDirtyTracker.shared.$isDirty
+//            .dropFirst()
+            .sink { [weak self] isDirty in
+                if isDirty {
+                    self?.hasUnsavedChanges = true
+                    // NSDocumentController.shared.currentDocument?.save(self)
+                }
+             }
             .store(in: &cancellables)
     }
 }
