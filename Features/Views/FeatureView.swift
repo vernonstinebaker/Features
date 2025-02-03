@@ -3,21 +3,23 @@ import SwiftUI
 struct FeatureView: View {
     @ObservedObject var feature: Feature
     @State private var isEditingMilestones: Bool = false
-
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 generalInformationSection
                 workPackageSection
-                milestonesSection
+                if let aspect = feature.findParentAspect(),
+                   let definitions = aspect.info?.milestoneDefinitions,
+                   !definitions.isEmpty {
+                    milestonesSection
+                }
             }
             .padding()
         }
-        .onAppear {
-            feature.updateMilestones()
-        }
+        
     }
-
+    
     private var generalInformationSection: some View {
         GroupBox {
             VStack(alignment: .leading, spacing: 12) {
@@ -39,7 +41,7 @@ struct FeatureView: View {
                 .foregroundStyle(.secondary)
         }
     }
-
+    
     private var workPackageSection: some View {
         Group {
             if let project = feature.findParentProject(),
@@ -48,7 +50,19 @@ struct FeatureView: View {
                     Picker("Work Package", selection: Binding(
                         get: { feature.workPackageId },
                         set: { newValue in
+                            let oldValue = feature.workPackageId
+                            
                             updateWorkPackageSelection(newValue, in: project)
+                            
+                            if let undoManager = UndoManagerSingleton.shared.undoManager {
+                                undoManager.registerUndo(withTarget: feature) { target in
+                                    // Restore the old value and update relationships
+                                    target.workPackageId = oldValue
+                                    if let project = target.findParentProject() {
+                                        updateWorkPackageSelection(oldValue, in: project)
+                                    }
+                                }
+                            }
                         }
                     )) {
                         Text("None").tag(nil as UUID?)
@@ -65,7 +79,7 @@ struct FeatureView: View {
             }
         }
     }
-
+    
     private var milestonesSection: some View {
         GroupBox {
             VStack(spacing: 0) {
@@ -76,7 +90,7 @@ struct FeatureView: View {
                     Spacer()
                 }
                 .padding(.bottom, 8)
-
+                
                 // Column Headers
                 HStack {
                     Text("Name")
@@ -99,7 +113,7 @@ struct FeatureView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
                 .background(Color(.separatorColor).opacity(0.1))
-
+                
                 // Milestone Rows
                 ScrollView {
                     VStack(spacing: 0) {
@@ -123,39 +137,33 @@ struct FeatureView: View {
                 .foregroundStyle(.secondary)
         }
     }
-
+    
     private func milestoneRow(for index: Int, definitions: [MilestoneDefinition]) -> some View {
-         
-         let milestone =  {
-             if let milestones = feature.milestones, index < milestones.count {
-                 return milestones[index]
-             } else {
-                 return Milestone(definition: definitions[index])
-             }
-         }()
-         
-        
-        return MilestoneRow(feature: feature, milestone: milestone, definition: definitions[index])
+        MilestoneRow(
+            feature: feature,
+            definition: definitions[index],
+            index: index
+        )
     }
-
-    // MARK: - Helper Functions
+    
     private func updateWorkPackageSelection(_ newValue: UUID?, in project: Project) {
-        if let oldId = feature.workPackageId,
-           let oldIndex = project.workPackages?.firstIndex(where: { $0.id == oldId }) {
-            let updatedWorkPackages = project.workPackages ?? []
-            
-            // Remove the feature ID from the old work package
-            updatedWorkPackages[oldIndex].featureSeqs.removeAll { $0 == feature.id }
-            project.workPackages = updatedWorkPackages
+        if let oldId = feature.workPackageId {
+            if let oldPackage = project.workPackages?.first(where: { $0.id == oldId }) {
+                oldPackage.featureSeqs.removeAll { $0 == feature.id }
+            }
         }
-        if let newId = newValue,
-           let newIndex = project.workPackages?.firstIndex(where: { $0.id == newId }) {
-            let updatedWorkPackages = project.workPackages ?? []
-            
-            // Append the feature ID to the new work package
-            updatedWorkPackages[newIndex].featureSeqs.append(feature.id)
-            project.workPackages = updatedWorkPackages
+        
+        // Add to new work package
+        if let newId = newValue {
+            if let newPackage = project.workPackages?.first(where: { $0.id == newId }) {
+                if !newPackage.featureSeqs.contains(feature.id) {
+                    newPackage.featureSeqs.append(feature.id)
+                }
+            }
         }
+        
+        // Update the feature's work package ID
         feature.workPackageId = newValue
+        feature.objectWillChange.send()
     }
 }

@@ -1,21 +1,26 @@
 import SwiftUI
 
 struct MilestoneToggle: View {
-    @Binding var milestone: Milestone
     @ObservedObject var feature: Feature
+    let index: Int
+    let definition: MilestoneDefinition  // Add this parameter
 
     var body: some View {
         Toggle(isOn: Binding(
-            get: { milestone.status == .complete },
-            set: { isComplete in
-                 
-                guard let milestones = feature.milestones else { return }
-                if let index = milestones.firstIndex(where: { $0.id == milestone.id }) {
-                   milestones[index].status = isComplete ? .complete : .notStarted
-                     feature.milestones = milestones
-                    feature.objectWillChange.send()
+            get: {
+                guard let milestones = feature.milestones,
+                      milestones.count > index else {
+                    return false
                 }
-                
+                return milestones[index].status == .complete
+            },
+            set: { isComplete in
+                var milestones = feature.milestones ?? []
+                while milestones.count <= index {
+                    milestones.append(Milestone(planned: Date(), definition: definition))
+                }
+                milestones[index].status = isComplete ? .complete : .notStarted
+                feature.milestones = milestones
             }
         )) {
             // Empty label to align the toggle properly

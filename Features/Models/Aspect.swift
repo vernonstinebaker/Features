@@ -2,7 +2,14 @@ import Foundation
 import Combine
 
 class Aspect: FDDNode {
-    @UndoablePublished var info: AspectInfo?
+    @UndoablePublished var info: AspectInfo? {
+        didSet {
+            if let definitions = info?.milestoneDefinitions {
+                updateFeatureMilestones(with: definitions)
+            }
+        }
+    }
+    
     @Published var subjects: [Subject] = []
 
     enum CodingKeys: String, CodingKey {
@@ -61,4 +68,29 @@ class Aspect: FDDNode {
         hasher.combine(info)
         hasher.combine(subjects)
     }
+    
+    private func updateFeatureMilestones(with definitions: [MilestoneDefinition]) {
+            let features = queryNodes(ofType: .feature) as? [Feature] ?? []
+            for feature in features {
+                if feature.milestones == nil {
+                    feature.milestones = definitions.map { definition in
+                        Milestone(planned: Date(), definition: definition)
+                    }
+                } else {
+                    var updatedMilestones = feature.milestones ?? []
+                    
+                    for definition in definitions {
+                        if !updatedMilestones.contains(where: { $0.definition?.id == definition.id }) {
+                            updatedMilestones.append(Milestone(planned: Date(), definition: definition))
+                        }
+                    }
+                    
+                    updatedMilestones.removeAll { milestone in
+                        !definitions.contains(where: { $0.id == milestone.definition?.id })
+                    }
+                    
+                    feature.milestones = updatedMilestones
+                }
+            }
+        }
 }

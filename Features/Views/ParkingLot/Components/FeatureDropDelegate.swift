@@ -11,7 +11,7 @@ struct FeatureDropDelegate: DropDelegate {
         self.feature = feature
         self._draggedFeature = draggedFeature
         self._items = items
-         self.getUndoManager = getUndoManager
+        self.getUndoManager = getUndoManager
     }
     
     func performDrop(info: DropInfo) -> Bool {
@@ -32,15 +32,35 @@ struct FeatureDropDelegate: DropDelegate {
         withAnimation {
             features.move(fromOffsets: IndexSet(integer: fromIndex),
                        toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
+            
+            for (index, feature) in features.enumerated() {
+                feature.displayOrder = index
+            }
+            
             activity.features = features
+            activity.objectWillChange.send()
+            
+            var currentNode: FDDNode? = activity
+            while let node = currentNode {
+                node.objectWillChange.send()
+                currentNode = node.parent
+            }
+            
             items = features
         }
         
         if let undoManager = getUndoManager?() {
-             undoManager.registerUndo(withTarget: activity) { target in
+            undoManager.registerUndo(withTarget: activity) { target in
                 target.features = oldFeatures
                 target.renumberFeatures()
-             }
+                target.objectWillChange.send()
+                
+                var currentNode: FDDNode? = target
+                while let node = currentNode {
+                    node.objectWillChange.send()
+                    currentNode = node.parent
+                }
+            }
         }
     }
     

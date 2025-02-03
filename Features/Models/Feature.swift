@@ -85,21 +85,6 @@ class Feature: FDDNode {
         hasher.combine(workPackageId)
         hasher.combine(milestones)
     }
-
-    func updateMilestones() {
-        guard let aspect = findParentAspect(),
-              let definitions = aspect.info?.milestoneDefinitions else {
-           milestones = nil
-           return
-        }
-
-        let updatedMilestones = definitions.compactMap { definition in
-            milestones?.first(where: { $0.definition?.id == definition.id }) ?? Milestone(definition: definition, status: .notStarted)
-        }
-        DispatchQueue.main.async {
-            self.milestones = updatedMilestones
-        }
-    }
     
     var dueDate: Date {
         get {
@@ -158,8 +143,7 @@ class Feature: FDDNode {
              return total
          }
         
-          progress = Progress(completed: completedEffort, milestones: milestones)
-//        objectWillChange.send()
+        progress = Progress(completed: completedEffort, milestones: milestones)
         propagateProgress()
     }
 }

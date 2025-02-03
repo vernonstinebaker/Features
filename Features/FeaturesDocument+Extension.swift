@@ -17,10 +17,8 @@ extension FeaturesDocument {
         case .activity: newNode = Activity(name: "New Activity")
         case .feature:
             let feature = Feature(name: "New Feature")
-            feature.parent = parent
-            if let aspect = feature.findParentAspect(),
+            if let aspect = parent.findParentAspect(),
                let definitions = aspect.info?.milestoneDefinitions {
-                feature.milestones = []
                 feature.milestones = definitions.map { definition in
                     Milestone(planned: Date(), definition: definition)
                 }
@@ -29,6 +27,7 @@ extension FeaturesDocument {
                let firstWorkPackage = project.workPackages?.first {
                 feature.workPackageId = firstWorkPackage.id
             }
+            feature.parent = parent
             newNode = feature
         }
         
