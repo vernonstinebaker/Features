@@ -48,7 +48,7 @@ class FeaturesDocumentTests: XCTestCase {
     }
     
     func testCreateFeature() {
-        let feature = document.createFeature()
+        let feature = document.createUnassignedFeature()
         
         XCTAssertEqual(document.unassignedFeatures.count, 1)
         XCTAssertEqual(feature.name, "New Feature")
@@ -56,8 +56,8 @@ class FeaturesDocumentTests: XCTestCase {
     }
     
     func testDeleteFeature() {
-        let feature = document.createFeature()
-        document.deleteFeature(feature: feature)
+        let feature = document.createUnassignedFeature()
+        document.deleteUnassignedFeature(feature: feature)
         
         XCTAssertEqual(document.unassignedFeatures.count, 0)
         XCTAssertFalse(document.unassignedFeatures.contains(where: { $0.id == feature.id }))
@@ -156,7 +156,7 @@ class FeaturesDocumentTests: XCTestCase {
     
     func testSnapshotCreation() throws {
         document.createRootNode(rootNodeType: .program)
-        let feature = document.createFeature()
+        let feature = document.createUnassignedFeature()
         
         let snapshot = try document.snapshot(contentType: UTType.featuresDocument)
         

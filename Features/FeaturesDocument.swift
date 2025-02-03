@@ -6,7 +6,6 @@ import Combine
 class FeaturesDocument: ReferenceFileDocument {
     @Published var appState: AppState
     @Published var unassignedFeatures: [Feature] = []
-    @Published var hasUnsavedChanges: Bool = false
     
     var undoManager: UndoManager?
     
@@ -20,7 +19,6 @@ class FeaturesDocument: ReferenceFileDocument {
         self.undoManager = UndoManager()
         self.appState.setDocument(self)
         UndoManagerSingleton.shared.setUndoManager(self.undoManager)
-        setUpAutosave()
     }
     
     struct DocumentSnapshot: Codable {
@@ -67,8 +65,6 @@ class FeaturesDocument: ReferenceFileDocument {
         if let rootNode = appState.rootNode {
              setUndoManager(for: rootNode)
         }
-        
-        setUpAutosave()
     }
     
     func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
@@ -92,7 +88,7 @@ class FeaturesDocument: ReferenceFileDocument {
         }
     }
     
-    func createFeature() -> Feature {
+    func createUnassignedFeature() -> Feature {
         let newFeature = Feature(name: "New Feature")
         unassignedFeatures.append(newFeature)
         undoManager?.registerUndo(withTarget: self) { target in
@@ -101,7 +97,7 @@ class FeaturesDocument: ReferenceFileDocument {
         return newFeature
     }
     
-    func deleteFeature(feature: Feature) {
+    func deleteUnassignedFeature(feature: Feature) {
         guard let index = unassignedFeatures.firstIndex(where: { $0.id == feature.id }) else { return }
         let deletedFeature = unassignedFeatures.remove(at: index)
         undoManager?.registerUndo(withTarget: self) { target in
@@ -169,28 +165,12 @@ class FeaturesDocument: ReferenceFileDocument {
             }
          }
     }
-    
-    private func setUpAutosave() {
-        DocumentDirtyTracker.shared.$isDirty
-//            .dropFirst()
-            .sink { [weak self] isDirty in
-                if isDirty {
-                    self?.hasUnsavedChanges = true
-                    // NSDocumentController.shared.currentDocument?.save(self)
-                }
-             }
-            .store(in: &cancellables)
-    }
 }
 
 extension FeaturesDocument {
-    func handleUnsavedChanges() -> Bool {
-        return hasUnsavedChanges
-    }
     
     func save(_ sender: Any?) throws {
         NSDocumentController.shared.currentDocument?.save(sender)
-        hasUnsavedChanges = false
         DocumentDirtyTracker.shared.reset()
     }
 }

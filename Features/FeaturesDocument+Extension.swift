@@ -17,8 +17,10 @@ extension FeaturesDocument {
         case .activity: newNode = Activity(name: "New Activity")
         case .feature:
             let feature = Feature(name: "New Feature")
+            feature.parent = parent
             if let aspect = feature.findParentAspect(),
                let definitions = aspect.info?.milestoneDefinitions {
+                feature.milestones = []
                 feature.milestones = definitions.map { definition in
                     Milestone(planned: Date(), definition: definition)
                 }
@@ -37,11 +39,11 @@ extension FeaturesDocument {
         
         parent.addChild(newNode)
         
-         if let feature = newNode as? Feature {
-             if feature.findParentAspect() != nil {
-               feature.updateMilestones()
-             }
-        }
+//         if let feature = newNode as? Feature {
+//             if feature.findParentAspect() != nil {
+//               feature.updateMilestones()
+//             }
+//        }
         
         return newNode
     }

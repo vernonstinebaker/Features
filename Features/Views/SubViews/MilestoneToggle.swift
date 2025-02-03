@@ -11,7 +11,7 @@ struct MilestoneToggle: View {
                  
                 guard let milestones = feature.milestones else { return }
                 if let index = milestones.firstIndex(where: { $0.id == milestone.id }) {
-                   milestones[index].status = isComplete ? .complete : .notstarted
+                   milestones[index].status = isComplete ? .complete : .notStarted
                      feature.milestones = milestones
                     feature.objectWillChange.send()
                 }

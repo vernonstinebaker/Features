@@ -1,21 +1,24 @@
 import Foundation
 import Combine
 
-class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject {
+class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject, Identifiable {
     @UndoablePublished var name: String
     @UndoablePublished var effort: Int
     @UndoablePublished var description: String?
+    let id: UUID
 
-    init(name: String, effort: Int, description: String? = nil) {
+    init(name: String, effort: Int, description: String? = nil, id: UUID = UUID()) {
         self.name = name
         self.effort = effort
         self.description = description
+        self.id = id
     }
     
     enum CodingKeys: String, CodingKey {
         case name
         case effort
         case description
+        case id
     }
     
     required init(from decoder: Decoder) throws {
@@ -23,6 +26,7 @@ class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject {
         name = try container.decode(String.self, forKey: .name)
         effort = try container.decode(Int.self, forKey: .effort)
         description = try container.decodeIfPresent(String.self, forKey: .description)
+        id = try container.decode(UUID.self, forKey: .id)
     }
     
     func encode(to encoder: Encoder) throws {
@@ -30,18 +34,15 @@ class MilestoneDefinition: Codable, Equatable, Hashable, ObservableObject {
         try container.encode(name, forKey: .name)
         try container.encode(effort, forKey: .effort)
         try container.encodeIfPresent(description, forKey: .description)
+        try container.encode(id, forKey: .id)
     }
     
     static func == (lhs: MilestoneDefinition, rhs: MilestoneDefinition) -> Bool {
-        return lhs.name == rhs.name &&
-        lhs.effort == rhs.effort &&
-        lhs.description == rhs.description
+        return lhs.id == rhs.id
     }
 
     func hash(into hasher: inout Hasher) {
-        hasher.combine(name)
-        hasher.combine(effort)
-        hasher.combine(description)
+        hasher.combine(id)
     }
     
     static let defaultMilestones = [

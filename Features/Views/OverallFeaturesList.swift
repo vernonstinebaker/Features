@@ -19,7 +19,7 @@ struct OverallFeaturesList: View {
             Text("Overall Features").font(.headline)
             Spacer()
             Button {
-                 let newFeature = document.createFeature()
+                 let newFeature = document.createUnassignedFeature()
                  newFeature.displayOrder = appState.unassignedFeatures.count
             } label: {
                 HStack {
@@ -61,7 +61,7 @@ struct OverallFeaturesList: View {
                 }
                 .swipeActions {
                     Button(role: .destructive) {
-                        document.deleteFeature(feature: feature)
+                        document.deleteUnassignedFeature(feature: feature)
                     } label: {
                         Label("Delete", systemImage: "trash")
                     }

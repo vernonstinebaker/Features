@@ -89,11 +89,11 @@ final class FeatureTests: XCTestCase {
         feature.milestones = [milestone]
         
         if let index = feature.milestones?.firstIndex(where: { $0.id == milestone.id }) {
-           feature.milestones?[index].status = .notstarted
+            feature.milestones?[index].status = .notStarted
        }
         
         DispatchQueue.main.async {
-           XCTAssertEqual(self.feature.milestones?.first?.status, .notstarted)
+            XCTAssertEqual(self.feature.milestones?.first?.status, .notStarted)
            expectation.fulfill()
         }
          wait(for: [expectation], timeout: 1.0)
@@ -138,7 +138,7 @@ final class FeatureTests: XCTestCase {
          
         
          DispatchQueue.main.async {
-            XCTAssertEqual(self.feature.milestones?.first?.status, .notstarted)
+             XCTAssertEqual(self.feature.milestones?.first?.status, .notStarted)
              expectation.fulfill()
          }
         wait(for: [expectation], timeout: 1.0)
@@ -163,7 +163,7 @@ final class FeatureTests: XCTestCase {
            // Test: progress is calculated correctly with multiple milestones
           let milestone1 = Milestone(definition: milestoneDefinition, status: .complete)
          let milestone2 = Milestone(definition: milestoneDefinition2, status: .complete)
-        let milestone3 = Milestone(definition: milestoneDefinition3, status: .notstarted)
+         let milestone3 = Milestone(definition: milestoneDefinition3, status: .notStarted)
         
           feature.milestones = [milestone1, milestone2, milestone3]
          feature.updateMilestones()

@@ -94,7 +94,7 @@ class Feature: FDDNode {
         }
 
         let updatedMilestones = definitions.compactMap { definition in
-            milestones?.first(where: { $0.definition?.name == definition.name }) ?? Milestone(definition: definition)
+            milestones?.first(where: { $0.definition?.id == definition.id }) ?? Milestone(definition: definition, status: .notStarted)
         }
         DispatchQueue.main.async {
             self.milestones = updatedMilestones
@@ -143,23 +143,23 @@ class Feature: FDDNode {
         return parent as? Activity
     }
     
-   override func calculateProgress() {
-         guard let aspect = findParentAspect(),
-                let definitions = aspect.info?.milestoneDefinitions else {
-             progress = nil
-                return
-          }
+    override func calculateProgress() {
+        guard let aspect = findParentAspect(),
+              let definitions = aspect.info?.milestoneDefinitions else {
+            progress = nil
+               return
+         }
 
-          let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-              if milestone.status == .complete,
-                 let definition = definitions.first(where: { $0.name == milestone.definition?.name }) {
-                  return total + definition.effort
-              }
-              return total
-          }
-         
-           progress = Progress(completed: completedEffort, milestones: milestones)
-         objectWillChange.send()
-         propagateProgress()
-        }
+         let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
+             if milestone.status == .complete,
+                let definition = definitions.first(where: { $0.id == milestone.definition?.id }) {
+                 return total + definition.effort
+             }
+             return total
+         }
+        
+          progress = Progress(completed: completedEffort, milestones: milestones)
+//        objectWillChange.send()
+        propagateProgress()
+    }
 }

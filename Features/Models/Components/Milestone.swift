@@ -5,14 +5,14 @@ class Milestone: Codable, Equatable, Hashable, ObservableObject {
     let id: UUID
     @UndoablePublished var planned: Date?
     @UndoablePublished var actual: Date?
-    @UndoablePublished var status: StatusEnum?
+    @UndoablePublished var status: FeatureStatus?
     let definition: MilestoneDefinition?
     
     init(
         id: UUID = UUID(),
         planned: Date? = nil,
         definition: MilestoneDefinition,
-        status: StatusEnum = .notstarted,
+        status: FeatureStatus = .notStarted,
         actual: Date? = nil
     ) {
         self.id = id
@@ -35,7 +35,7 @@ class Milestone: Codable, Equatable, Hashable, ObservableObject {
         id = try container.decode(UUID.self, forKey: .id)
         planned = try container.decodeIfPresent(Date.self, forKey: .planned)
         actual = try container.decodeIfPresent(Date.self, forKey: .actual)
-        status = try container.decodeIfPresent(StatusEnum.self, forKey: .status)
+        status = try container.decodeIfPresent(FeatureStatus.self, forKey: .status)
         definition = try container.decodeIfPresent(MilestoneDefinition.self, forKey: .definition)
     }
     
@@ -59,7 +59,7 @@ class Milestone: Codable, Equatable, Hashable, ObservableObject {
                lhs.planned == rhs.planned &&
                lhs.actual == rhs.actual &&
                lhs.status == rhs.status &&
-               lhs.definition == rhs.definition 
+               lhs.definition == rhs.definition
     }
 
     func hash(into hasher: inout Hasher) {
@@ -69,13 +69,4 @@ class Milestone: Codable, Equatable, Hashable, ObservableObject {
         hasher.combine(status)
         hasher.combine(definition)
     }
-}
-
-enum StatusEnum: String, Codable, Equatable, Hashable {
-    case notstarted = "Not Started"
-    case inprogress = "In Progress"
-    case complete = "Complete"
-    case blocked = "Blocked"
-    case deferred = "Deferred"
-    case inactive = "Inactive"
 }

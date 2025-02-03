@@ -32,7 +32,7 @@ struct MilestoneDefinitionList: View {
         .onAppear {
             loadDefinitions()
         }
-        .onChange(of: aspect.info?.milestoneDefinitions) { 
+        .onChange(of: aspect.info?.milestoneDefinitions) {
             loadDefinitions()
         }
     }

@@ -21,7 +21,7 @@ final class SupportingTypeTests: XCTestCase {
         let definition = MilestoneDefinition(name: "Test Milestone", effort: 10)
          let milestone = Milestone(definition: definition)
         XCTAssertEqual(milestone.definition, definition)
-        XCTAssertEqual(milestone.status, .notstarted)
+        XCTAssertEqual(milestone.status, .notStarted)
     }
     
     func testMilestoneStatus() {

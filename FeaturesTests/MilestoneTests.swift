@@ -22,7 +22,7 @@ final class MilestoneTests: XCTestCase {
 
     func testMilestoneInitialization() {
         XCTAssertEqual(milestone.definition?.name, "Test Milestone")
-        XCTAssertEqual(milestone.status, .notstarted)
+        XCTAssertEqual(milestone.status, .notStarted)
     }
 
     // MARK: - Status Tests
