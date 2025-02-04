@@ -7,7 +7,9 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
     @UndoablePublished var isExpanded: Bool = true
     @UndoablePublished var progress: Progress? {
         didSet {
-             objectWillChange.send()
+            DispatchQueue.main.async {
+                self.objectWillChange.send()
+            }
         }
     }
     @UndoablePublished var name: String {
