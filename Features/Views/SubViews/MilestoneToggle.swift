@@ -2,28 +2,22 @@ import SwiftUI
 
 struct MilestoneToggle: View {
     @ObservedObject var feature: Feature
-    let index: Int
-    let definition: MilestoneDefinition  // Add this parameter
+    let definition: MilestoneDefinition
 
     var body: some View {
         Toggle(isOn: Binding(
             get: {
-                guard let milestones = feature.milestones,
-                      milestones.count > index else {
-                    return false
-                }
-                return milestones[index].status == .complete
+                feature.milestones?.first(where: { $0.definition?.id == definition.id })?.status == .complete
             },
             set: { isComplete in
-                var milestones = feature.milestones ?? []
-                while milestones.count <= index {
-                    milestones.append(Milestone(planned: Date(), definition: definition))
+                if let milestones = feature.milestones {
+                    if let index = milestones.firstIndex(where: { $0.definition?.id == definition.id }) {
+                        milestones[index].status = isComplete ? .complete : .notStarted
+                        feature.milestones = milestones
+                    }
                 }
-                milestones[index].status = isComplete ? .complete : .notStarted
-                feature.milestones = milestones
             }
         )) {
-            // Empty label to align the toggle properly
         }
         .frame(width: 80)
     }

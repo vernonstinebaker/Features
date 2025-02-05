@@ -10,74 +10,64 @@ struct MilestoneRow: View {
             Text(definition.name)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            // Ensure milestones array exists and has enough elements
-            Group {
-                if feature.milestones == nil || feature.milestones!.count <= index {
-                    // Initialize milestones if needed
-                    let _ = initializeMilestones()
+            DatePicker("", selection: Binding(
+                get: {
+                    guard let milestones = feature.milestones, milestones.count > index else {
+                        return Date()
+                    }
+                    return milestones[index].planned ?? Date()
+                },
+                set: { newDate in
+                    updateMilestone(at: index, planned: newDate)
                 }
-                
-                DatePicker("", selection: Binding(
-                    get: {
-                        guard let milestones = feature.milestones,
-                              milestones.count > index else {
-                            return Date()
-                        }
-                        return milestones[index].planned ?? Date()
-                    },
-                    set: { newDate in
-                        var milestones = feature.milestones ?? []
-                        while milestones.count <= index {
-                            milestones.append(Milestone(planned: Date(), definition: definition))
-                        }
-                        milestones[index].planned = newDate
-                        feature.milestones = milestones
-                    }
-                ), displayedComponents: .date)
-                .datePickerStyle(.compact)
-                .frame(width: 120)
-                .labelsHidden()
+            ), displayedComponents: .date)
+            .datePickerStyle(.compact)
+            .frame(width: 120)
+            .labelsHidden()
 
-                DatePicker("", selection: Binding(
-                    get: {
-                        guard let milestones = feature.milestones,
-                              milestones.count > index else {
-                            return Date()
-                        }
-                        return milestones[index].actual ?? milestones[index].planned ?? Date()
-                    },
-                    set: { newDate in
-                        var milestones = feature.milestones ?? []
-                        while milestones.count <= index {
-                            milestones.append(Milestone(planned: Date(), definition: definition))
-                        }
-                        milestones[index].actual = newDate
-                        feature.milestones = milestones
+            DatePicker("", selection: Binding(
+                get: {
+                    guard let milestones = feature.milestones, milestones.count > index else {
+                        return Date()
                     }
-                ), displayedComponents: .date)
-                .datePickerStyle(.compact)
-                .frame(width: 120)
-                .labelsHidden()
+                    return milestones[index].actual ?? milestones[index].planned ?? Date()
+                },
+                set: { newDate in
+                    updateMilestone(at: index, actual: newDate)
+                }
+            ), displayedComponents: .date)
+            .datePickerStyle(.compact)
+            .frame(width: 120)
+            .labelsHidden()
 
-                MilestoneToggle(feature: feature, index: index, definition: definition)
-            }
+            MilestoneToggle(feature: feature, definition: definition)
         }
         .padding(.vertical, 8)
         .onAppear {
             initializeMilestones()
         }
     }
-    
+
     private func initializeMilestones() {
         if feature.milestones == nil {
             feature.milestones = []
         }
-        
-        var milestones = feature.milestones!
+        while feature.milestones!.count <= index {
+            feature.milestones!.append(Milestone(planned: Date(), definition: definition))
+        }
+    }
+
+    private func updateMilestone(at index: Int, planned: Date? = nil, actual: Date? = nil) {
+        var milestones = feature.milestones ?? []
         while milestones.count <= index {
             milestones.append(Milestone(planned: Date(), definition: definition))
+        }
+        if let planned = planned {
+            milestones[index].planned = planned
+        }
+        if let actual = actual {
+            milestones[index].actual = actual
         }
         feature.milestones = milestones
     }
 }
-

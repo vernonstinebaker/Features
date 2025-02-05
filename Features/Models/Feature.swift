@@ -129,20 +129,18 @@ class Feature: FDDNode {
     }
     
     override func calculateProgress() {
-        guard let aspect = getParent(ofType: Aspect.self),
-              let definitions = aspect.info?.milestoneDefinitions else {
+        guard let milestones = self.milestones else {
             progress = nil
-               return
-         }
+            return
+        }
 
-         let completedEffort = (milestones ?? []).reduce(0) { total, milestone in
-             if milestone.status == .complete,
-                let definition = definitions.first(where: { $0.id == milestone.definition?.id }) {
-                 return total + definition.effort
-             }
-             return total
-         }
-        
+        let completedEffort = milestones.reduce(0) { total, milestone in
+            if milestone.status == .complete {
+                return total + (milestone.definition?.effort ?? 0)
+            }
+            return total
+        }
+
         progress = Progress(completed: completedEffort, milestones: milestones)
         propagateProgress()
     }

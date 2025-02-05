@@ -12,8 +12,8 @@ struct MilestoneDefinitionList: View {
     }
 
     private var canAddMilestone: Bool {
-         totalEffort < 100
-     }
+        totalEffort < 100
+    }
 
     var body: some View {
         GroupBox {
@@ -47,7 +47,7 @@ struct MilestoneDefinitionList: View {
         .padding(.bottom, 8)
     }
 
-     private var addNewMilestoneButton: some View {
+    private var addNewMilestoneButton: some View {
         Button(action: {
             addNewMilestone()
         }) {
@@ -90,7 +90,7 @@ struct MilestoneDefinitionList: View {
                 )
                 MilestoneDefinitionRow(definition: definitionBinding)
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                        deleteMilestoneAction(at: index)
+                        deleteMilestone(at: index)
                     }
             }
         }
@@ -128,8 +128,6 @@ struct MilestoneDefinitionList: View {
          .disabled(!canAddMilestone)
      }
 
-    // MARK: - Helper functions
-
     private func loadDefinitions() {
          editedDefinitions = aspect.info?.milestoneDefinitions ?? []
     }
@@ -142,7 +140,7 @@ struct MilestoneDefinitionList: View {
        }
    }
 
-    private func deleteMilestoneAction(at index: Int) -> some View {
+    private func deleteMilestone(at index: Int) -> some View {
         Button(role: .destructive) {
            deleteMilestoneDefinition(at: index)
         } label: {
