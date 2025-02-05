@@ -124,35 +124,24 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
-    func findParentProject() -> Project? {
+    func getParent<T: FDDNode>(ofType type: T.Type) -> T? {
         var currentNode: FDDNode? = self
         while let parent = currentNode?.parent {
-            if let project = parent as? Project {
-                return project
+            if let typedParent = parent as? T {
+                return typedParent
             }
             currentNode = parent
         }
         return nil
     }
-    
-    func findParentAspect() -> Aspect? {
-        var currentNode: FDDNode? = self
-        while let parent = currentNode?.parent {
-            if let aspect = parent as? Aspect {
-                return aspect
+
+    func getChildren<T: FDDNode>(ofType type: NodeType) -> [T] {
+        children.flatMap { child -> [T] in
+            var matches = [T]()
+            if child.type == type, let match = child as? T {
+                matches.append(match)
             }
-            currentNode = parent
-        }
-        return nil
-    }
-    
-    func queryFeatures() -> [Feature] {
-        children.flatMap { child in
-            if let feature = child as? Feature {
-                return [feature]
-            } else {
-                return child.queryFeatures()
-            }
+            return matches + child.getChildren(ofType: type)
         }
     }
     

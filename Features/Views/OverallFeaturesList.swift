@@ -39,7 +39,7 @@ struct OverallFeaturesList: View {
     }
     
     private var featureList: some View {
-        let activities = appState.rootNode?.queryNodes(ofType: .activity) as? [Activity] ?? []
+        let activities = appState.rootNode?.getChildren(ofType: .activity) as? [Activity] ?? []
         
         return List {
             ForEach(appState.unassignedFeatures.sorted(by: { ($0.displayOrder ?? 0) < ($1.displayOrder ?? 0) })) { feature in

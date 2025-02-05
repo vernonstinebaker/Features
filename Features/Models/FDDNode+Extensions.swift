@@ -18,7 +18,6 @@ extension FDDNode {
             )
         }
         
-        // Use the appropriate subclass decoder based on the `type`
         do {
             switch type {
             case .program:
@@ -50,15 +49,5 @@ extension FDDNode {
             currentNode = node.parent
         }
         return pathComponents.reversed().joined(separator: " → ")
-    }
-    
-    func queryNodes<T: FDDNode>(ofType type: NodeType) -> [T] {
-        children.flatMap { child -> [T] in
-            var matches = [T]()
-            if child.type == type, let match = child as? T {
-                matches.append(match)
-            }
-            return matches + child.queryNodes(ofType: type)
-        }
     }
 }

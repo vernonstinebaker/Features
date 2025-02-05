@@ -129,7 +129,7 @@ class Feature: FDDNode {
     }
     
     override func calculateProgress() {
-        guard let aspect = findParentAspect(),
+        guard let aspect = getParent(ofType: Aspect.self),
               let definitions = aspect.info?.milestoneDefinitions else {
             progress = nil
                return

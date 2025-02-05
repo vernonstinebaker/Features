@@ -9,7 +9,7 @@ struct FeatureView: View {
             VStack(alignment: .leading, spacing: 20) {
                 generalInformationSection
                 workPackageSection
-                if let aspect = feature.findParentAspect(),
+                if let aspect = feature.getParent(ofType: Aspect.self),
                    let definitions = aspect.info?.milestoneDefinitions,
                    !definitions.isEmpty {
                     milestonesSection
@@ -44,7 +44,7 @@ struct FeatureView: View {
     
     private var workPackageSection: some View {
         Group {
-            if let project = feature.findParentProject(),
+            if let project = feature.getParent(ofType: Project.self),
                let workPackages = project.workPackages {
                 GroupBox {
                     Picker("Work Package", selection: Binding(
@@ -58,7 +58,7 @@ struct FeatureView: View {
                                 undoManager.registerUndo(withTarget: feature) { target in
                                     // Restore the old value and update relationships
                                     target.workPackageId = oldValue
-                                    if let project = target.findParentProject() {
+                                    if let project = target.getParent(ofType: Project.self) {
                                         updateWorkPackageSelection(oldValue, in: project)
                                     }
                                 }
@@ -117,7 +117,7 @@ struct FeatureView: View {
                 // Milestone Rows
                 ScrollView {
                     VStack(spacing: 0) {
-                        if let aspect = feature.findParentAspect(),
+                        if let aspect = feature.getParent(ofType: Aspect.self),
                            let definitions = aspect.info?.milestoneDefinitions {
                             ForEach(definitions.indices, id: \.self) { index in
                                 milestoneRow(for: index, definitions: definitions)

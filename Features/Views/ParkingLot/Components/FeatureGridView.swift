@@ -3,16 +3,16 @@ import UniformTypeIdentifiers
 
 struct FeatureGridView: View {
     @EnvironmentObject private var document: FeaturesDocument
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject var appState: AppState
     @Binding var draggedFeature: Feature?
     @Binding var isDragging: Bool
     @State private var features: [Feature] = []
-    
+
     init(draggedFeature: Binding<Feature?>, isDragging: Binding<Bool>) {
         _draggedFeature = draggedFeature
         _isDragging = isDragging
     }
-    
+
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
@@ -22,41 +22,28 @@ struct FeatureGridView: View {
             }
         }
         .onAppear {
-             if let selectedNode = appState.selectedNode {
-                 features = selectedNode.queryFeatures()
-             }
-         }
+            if let selectedNode = appState.selectedNode {
+                features = selectedNode.getChildren(ofType: .feature)
+            }
+        }
         .onChange(of: appState.selectedNode) {
             if let selectedNode = appState.selectedNode {
-                 features = selectedNode.queryFeatures()
-             }
+                features = selectedNode.getChildren(ofType: .feature)
+            }
         }
     }
-    
+
     private func renderActivityGroups(from node: FDDNode, availableWidth: CGFloat) -> some View {
         FlowLayout(spacing: 20) {
-            let allFeatures = node.queryFeatures()
+            let allFeatures = node.getChildren(ofType: .feature)
             let activityOrder = getActivityOrder(from: node)
             let groupedFeatures = Dictionary(grouping: allFeatures) { ($0.parent as? Activity)?.id }
-            
+
             ForEach(activityOrder, id: \.id) { activity in
-                if groupedFeatures[activity.id] != nil {
+                if let featuresForActivity = groupedFeatures[activity.id] {
                     GridGroupView(
                         title: activity.name,
-                        items: Binding(
-                            get: { features.filter { $0.parentActivity?.id == activity.id } },
-                            set: { newFeatures in
-                                if let selectedNode = appState.selectedNode {
-                                    var allFeatures = selectedNode.queryFeatures()
-                                    for feature in newFeatures {
-                                        if let index = allFeatures.firstIndex(where: { $0.id == feature.id }) {
-                                          allFeatures[index] = feature
-                                        }
-                                    }
-                                    self.features = allFeatures
-                                }
-                            }
-                         ),
+                        items: itemBinding(for: activity),
                         groupId: 0,
                         availableWidth: availableWidth,
                         draggedItem: $draggedFeature,
@@ -66,7 +53,28 @@ struct FeatureGridView: View {
             }
         }
     }
-    
+
+    private func itemBinding(for activity: Activity) -> Binding<[Feature]> {
+        Binding<[Feature]>(
+            get: {
+                features.filter { $0.parentActivity?.id == activity.id }
+            },
+            set: { newFeatures in
+                if let selectedNode = appState.selectedNode {
+                    let allFeatures = selectedNode.getChildren(ofType: .feature).compactMap { $0 as? Feature }
+                    var mutableFeatures = allFeatures
+                    for feature in newFeatures {
+                        if let index = mutableFeatures.firstIndex(where: { $0.id == feature.id }) {
+                            mutableFeatures[index] = feature
+                        }
+                    }
+                    self.features = mutableFeatures
+                }
+            }
+        )
+    }
+
+
     private func getActivityOrder(from node: FDDNode) -> [Activity] {
         var activities: [Activity] = []
         func traverse(_ currentNode: FDDNode) {

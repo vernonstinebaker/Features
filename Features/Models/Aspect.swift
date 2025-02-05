@@ -70,7 +70,7 @@ class Aspect: FDDNode {
     }
     
     private func updateFeatureMilestones(with definitions: [MilestoneDefinition]) {
-            let features = queryNodes(ofType: .feature) as? [Feature] ?? []
+            let features = getChildren(ofType: .feature) as? [Feature] ?? []
             for feature in features {
                 if feature.milestones == nil {
                     feature.milestones = definitions.map { definition in

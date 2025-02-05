@@ -10,11 +10,13 @@ class FeaturesDocument: ReferenceFileDocument {
     var undoManager: UndoManager?
     
     private var cancellables = Set<AnyCancellable>()
+    internal let nodeFactory: FDDNodeFactory
     
     static var readableContentTypes: [UTType] { [.featuresDocument] }
     static var writableContentTypes: [UTType] { [.featuresDocument] }
     
-    init() {
+    init(nodeFactory: FDDNodeFactory = ConcreteFDDNodeFactory()) {
+        self.nodeFactory = nodeFactory
         self.appState = AppState()
         self.undoManager = UndoManager()
         self.appState.setDocument(self)
@@ -39,6 +41,7 @@ class FeaturesDocument: ReferenceFileDocument {
     }
     
     required init(configuration: ReadConfiguration) throws {
+        self.nodeFactory = ConcreteFDDNodeFactory()
         self.appState = AppState()
         guard let data = configuration.file.regularFileContents else { return }
         let decoder = JSONDecoder()
