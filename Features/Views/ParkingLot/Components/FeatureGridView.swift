@@ -40,7 +40,7 @@ struct FeatureGridView: View {
             let groupedFeatures = Dictionary(grouping: allFeatures) { ($0.parent as? Activity)?.id }
 
             ForEach(activityOrder, id: \.id) { activity in
-                if let featuresForActivity = groupedFeatures[activity.id] {
+                if groupedFeatures[activity.id] != nil {
                     GridGroupView(
                         title: activity.name,
                         items: itemBinding(for: activity),

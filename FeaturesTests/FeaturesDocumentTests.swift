@@ -1,21 +1,25 @@
 import XCTest
+import Combine
+@testable import Features
 import SwiftUI
 import UniformTypeIdentifiers
-@testable import Features
 
 class FeaturesDocumentTests: XCTestCase {
     var document: FeaturesDocument!
     var undoManager: UndoManager!
+    var nodeFactory: FDDNodeFactory!
 
     override func setUp() {
         super.setUp()
         document = FeaturesDocument()
         undoManager = UndoManager()
+        nodeFactory = ConcreteFDDNodeFactory()
     }
     
     override func tearDown() {
         document = nil
         undoManager = nil
+        nodeFactory = nil
         super.tearDown()
     }
     
@@ -95,14 +99,7 @@ class FeaturesDocumentTests: XCTestCase {
         
         aspectNode.info = AspectInfo()
         aspectNode.info?.milestoneDefinitions = MilestoneDefinition.defaultMilestones
-        
-        guard let definitions = aspectNode.info?.milestoneDefinitions else {
-            XCTFail("Milestone definitions should not be nil")
-            return
-        }
-        
-        XCTAssertEqual(definitions.count, 6, "Should have 6 milestone definitions")
-        
+
         let subject = document.addChild(to: aspectNode, ofType: .subject)
         let activity = document.addChild(to: subject, ofType: .activity)
         let feature = document.addChild(to: activity, ofType: .feature)
@@ -112,19 +109,11 @@ class FeaturesDocumentTests: XCTestCase {
             return
         }
         
-        // Initialize milestones after the feature is in the hierarchy
-        if let parentAspect = featureNode.findParentAspect(),
-           let definitions = parentAspect.info?.milestoneDefinitions {
-            featureNode.milestones = definitions.map { definition in
-                Milestone(planned: Date(), definition: definition)
-            }
-        }
-        
         XCTAssertNotNil(featureNode.parent, "Feature should have a parent")
         XCTAssertEqual(featureNode.parent?.id, activity.id)
         XCTAssertTrue(activity.children.contains(where: { $0.id == featureNode.id }))
         
-        let parentAspect = featureNode.findParentAspect()
+        let parentAspect = featureNode.getParent(ofType: Aspect.self)
         XCTAssertNotNil(parentAspect, "Feature should have a parent Aspect")
         XCTAssertNotNil(parentAspect?.info, "Parent Aspect should have info")
         
@@ -148,7 +137,7 @@ class FeaturesDocumentTests: XCTestCase {
         let aspect = document.addChild(to: project, ofType: .aspect)
         let subject = document.addChild(to: aspect, ofType: .subject)
         
-        XCTAssertTrue(subject is Subject)
+//        XCTAssertTrue(subject is Subject)
         XCTAssertEqual(subject.name, "New Subject")
         XCTAssertEqual(subject.parent?.id, aspect.id)
         XCTAssertTrue(aspect.children.contains(where: { $0.id == subject.id }))

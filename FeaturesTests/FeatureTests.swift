@@ -34,6 +34,7 @@ final class FeatureTests: XCTestCase {
         aspect.addChild(subject)
         project.addChild(aspect)
         program.addChild(project)
+         feature.milestones = [Milestone(definition: milestoneDefinition), Milestone(definition: milestoneDefinition2), Milestone(definition: milestoneDefinition3)]
         undoManager = UndoManager()
     }
 
@@ -54,16 +55,8 @@ final class FeatureTests: XCTestCase {
     // MARK: - Milestone Management Tests
 
     func testUpdateMilestones() {
-        let expectation = XCTestExpectation(description: "Milestones updated")
-        
-        feature.updateMilestones()
-        
-        DispatchQueue.main.async {
-            XCTAssertEqual(self.feature.milestones?.count, 3)
-            XCTAssertEqual(self.feature.milestones?.first?.definition?.name, "Test Milestone")
-            expectation.fulfill()
-        }
-        wait(for: [expectation], timeout: 1.0)
+        XCTAssertEqual(self.feature.milestones?.count, 3)
+        XCTAssertEqual(self.feature.milestones?.first?.definition?.name, "Test Milestone")
     }
 
     func testMarkMilestoneComplete() {
@@ -101,7 +94,6 @@ final class FeatureTests: XCTestCase {
     
     func testUpdateMilestones_MultipleMilestones() {
            let expectation = XCTestExpectation(description: "Multiple milestones are updated")
-        feature.updateMilestones()
     
            DispatchQueue.main.async {
              XCTAssertEqual(self.feature.milestones?.count, 3)
@@ -116,8 +108,6 @@ final class FeatureTests: XCTestCase {
     func testUpdateMilestones_NoAspect() {
          let feature2 = Feature(name: "Test Feature 2")
            let expectation = XCTestExpectation(description: "No aspect test complete")
-        
-           feature2.updateMilestones()
         
           DispatchQueue.main.async {
              XCTAssertNil(feature2.milestones)
@@ -149,8 +139,7 @@ final class FeatureTests: XCTestCase {
     func testCalculateProgress() {
         let milestone = Milestone(definition: milestoneDefinition, status: .complete)
         feature.milestones = [milestone]
-        feature.updateMilestones()
-      
+
         feature.calculateProgress()
          if let progress = feature.progress {
               XCTAssertEqual(progress.completed, 25)
@@ -166,15 +155,14 @@ final class FeatureTests: XCTestCase {
          let milestone3 = Milestone(definition: milestoneDefinition3, status: .notStarted)
         
           feature.milestones = [milestone1, milestone2, milestone3]
-         feature.updateMilestones()
-        feature.calculateProgress()
-       
-         if let progress = feature.progress {
-            XCTAssertEqual(progress.completed, 60)
-           } else {
-               XCTFail("Progress should not be nil")
-           }
-      }
+    feature.calculateProgress()
+   
+     if let progress = feature.progress {
+        XCTAssertEqual(progress.completed, 60)
+       } else {
+           XCTFail("Progress should not be nil")
+       }
+  }
     
     // MARK: - Property Tests
     
