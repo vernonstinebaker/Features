@@ -141,12 +141,28 @@ class FeaturesDocument: ReferenceFileDocument {
             oldIndex = index
          }
          
-        let featureCopy = feature
+         feature.milestones = nil
+
+         var milestoneDefinitions: [MilestoneDefinition] = []
+         if let aspect = activity.getParent(ofType: Aspect.self), let definitions = aspect.info?.milestoneDefinitions {
+             milestoneDefinitions = definitions
+         }
+
+         let featureCopy = Feature(
+             id: feature.id,
+             name: feature.name,
+             status: feature.status,
+             displayOrder: feature.displayOrder,
+             initials: feature.initials,
+             workPackageId: feature.workPackageId,
+             milestones: milestoneDefinitions.map { Milestone(id: UUID(), planned: Date(), definition: $0, status: .notStarted, actual: nil) }
+         )
          
          unassignedFeatures.removeAll { $0.id == feature.id }
          
          feature.displayOrder = (activity.features?.count ?? 0)
          activity.addChild(feature)
+         feature.milestones = featureCopy.milestones
          
          undoManager.registerUndo(withTarget: self) { target in
             if let activity = activity.parent?.children.first(where: { $0.id == activity.id }) as? Activity,
@@ -157,8 +173,8 @@ class FeaturesDocument: ReferenceFileDocument {
             }
              
              if let oldIndex = oldIndex {
-                featureCopy.milestones = nil
-                target.unassignedFeatures.insert(featureCopy, at: oldIndex)
+                 featureCopy.milestones = nil 
+                 target.unassignedFeatures.insert(featureCopy, at: oldIndex)
                  for (index, feature) in target.unassignedFeatures.enumerated() {
                      feature.displayOrder = index
                  }
