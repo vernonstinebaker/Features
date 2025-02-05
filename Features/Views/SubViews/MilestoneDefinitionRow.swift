@@ -3,6 +3,7 @@ import SwiftUI
 struct MilestoneDefinitionRow: View {
     @Binding var definition: MilestoneDefinition
     @FocusState private var focusedField: Field?
+    @ObservedObject var aspect: Aspect
     
     enum Field: Hashable {
         case name
@@ -24,14 +25,26 @@ struct MilestoneDefinitionRow: View {
                     }
                 }
             
-            TextField("", value: $definition.effort, format: .number)
-                .textFieldStyle(.plain)
-                .frame(width: 80)
-                .multilineTextAlignment(.trailing)
-                .focused($focusedField, equals: .effort)
-                .onSubmit {
-                    focusedField = nil
-                }
+            LimitedNumericTextField(
+                value: $definition.effort,
+                range: getValidRange()
+            )
+            .textFieldStyle(.plain)
+            .frame(width: 80)
+            .multilineTextAlignment(.trailing)
+            .focused($focusedField, equals: .effort)
+            .onSubmit {
+                focusedField = nil
+            }
         }
+    }
+    
+    private func getValidRange() -> ClosedRange<Int> {
+        if let milestoneDefinitions = aspect.info?.milestoneDefinitions {
+            let currentEffort = milestoneDefinitions.reduce(0) { $0 + ($1.id == definition.id ? 0 : $1.effort) }
+            let remainingEffort = max(0, 100 - currentEffort)
+            return 0...remainingEffort
+        }
+        return 0...100
     }
 }

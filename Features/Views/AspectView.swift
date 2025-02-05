@@ -9,19 +9,15 @@ struct AspectView: View {
             VStack(alignment: .leading, spacing: 20) {
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        FormField(title: "Name", text: $aspect.name)
+                        TextField("Name", text: $aspect.name)
                             .focused($nameFieldIsFocused)
                     }
                     .padding(.vertical, 8)
-                } label: {
-                    Text("General Information")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
                 }
-
+                
                 GroupBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        FormField(title: "Subject", text: .init(
+                        TextField("Subject", text: .init(
                             get: { aspect.info?.subjectName ?? "Subject Area" },
                             set: { newValue in
                                 if aspect.info == nil {
@@ -30,8 +26,8 @@ struct AspectView: View {
                                 aspect.info?.subjectName = newValue
                             }
                         ))
-
-                        FormField(title: "Activity", text: .init(
+                        
+                        TextField("Activity", text: .init(
                             get: { aspect.info?.activityName ?? "Business Activity" },
                             set: { newValue in
                                 if aspect.info == nil {
@@ -40,8 +36,8 @@ struct AspectView: View {
                                 aspect.info?.activityName = newValue
                             }
                         ))
-
-                        FormField(title: "Feature", text: .init(
+                        
+                        TextField("Feature", text: .init(
                             get: { aspect.info?.featureName ?? "Feature" },
                             set: { newValue in
                                 if aspect.info == nil {
@@ -50,8 +46,8 @@ struct AspectView: View {
                                 aspect.info?.featureName = newValue
                             }
                         ))
-
-                        FormField(title: "Milestone", text: .init(
+                        
+                        TextField("Milestone", text: .init(
                             get: { aspect.info?.milestoneName ?? "Milestone" },
                             set: { newValue in
                                 if aspect.info == nil {
@@ -62,14 +58,10 @@ struct AspectView: View {
                         ))
                     }
                     .padding(.vertical, 8)
-                } label: {
-                    Text("Aspect Information")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
                 }
-
+                
                 MilestoneDefinitionList(aspect: aspect)
-
+                
                 Spacer()
             }
             .padding()
@@ -80,7 +72,6 @@ struct AspectView: View {
             if aspect.info == nil {
                 aspect.info = AspectInfo()
             }
-            // Set focus to the Name field on appear
             DispatchQueue.main.async {
                 nameFieldIsFocused = true
             }
