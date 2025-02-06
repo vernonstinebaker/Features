@@ -7,13 +7,6 @@ struct FeatureDropDelegate: DropDelegate {
     @Binding var items: [Feature]?
     var getUndoManager: (() -> UndoManager?)?
     
-    init(feature: Feature, draggedFeature: Binding<Feature?>, items: Binding<[Feature]?>, getUndoManager: (() -> UndoManager?)? = nil) {
-        self.feature = feature
-        self._draggedFeature = draggedFeature
-        self._items = items
-        self.getUndoManager = getUndoManager
-    }
-    
     func performDrop(info: DropInfo) -> Bool {
         draggedFeature = nil
         return true
@@ -22,44 +15,37 @@ struct FeatureDropDelegate: DropDelegate {
     func dropEntered(info: DropInfo) {
         guard let draggedFeature = draggedFeature,
               let activity = feature.parentActivity,
-              var features = items,
+              let features = items,
               let fromIndex = features.firstIndex(where: { $0.id == draggedFeature.id }),
               let toIndex = features.firstIndex(where: { $0.id == feature.id }),
               fromIndex != toIndex else { return }
         
+        var newFeatures = features
         let oldFeatures = features
         
-        withAnimation {
-            features.move(fromOffsets: IndexSet(integer: fromIndex),
-                       toOffset: toIndex > fromIndex ? toIndex + 1 : toIndex)
-            
-            for (index, feature) in features.enumerated() {
-                feature.displayOrder = index
-            }
-            
-            activity.features = features
-            activity.objectWillChange.send()
-            
-            var currentNode: FDDNode? = activity
-            while let node = currentNode {
-                node.objectWillChange.send()
-                currentNode = node.parent
-            }
-            
-            items = features
+        let movedFeature = newFeatures.remove(at: fromIndex)
+        
+        let insertionIndex = toIndex > fromIndex ? toIndex : toIndex
+        newFeatures.insert(movedFeature, at: insertionIndex)
+        
+        for (index, feature) in newFeatures.enumerated() {
+            feature.displayOrder = index
         }
+        
+        activity.features = newFeatures
+        items = newFeatures
+        
+        activity.objectWillChange.send()
+        feature.parent?.objectWillChange.send()
         
         if let undoManager = getUndoManager?() {
             undoManager.registerUndo(withTarget: activity) { target in
                 target.features = oldFeatures
                 target.renumberFeatures()
                 target.objectWillChange.send()
+                target.parent?.objectWillChange.send()
                 
-                var currentNode: FDDNode? = target
-                while let node = currentNode {
-                    node.objectWillChange.send()
-                    currentNode = node.parent
-                }
+                self.items = oldFeatures
             }
         }
     }
