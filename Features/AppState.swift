@@ -6,8 +6,7 @@ class AppState: ObservableObject {
     @Published var rootNode: FDDNode?
     @Published var selectedNode: FDDNode?
     @Published var selectedTab: Int = 0
-    @Published var unassignedFeatures: [Feature] = []
-    
+   
     var undoManager: UndoManager?
     private var documentManager: DocumentManager?
     weak var document: FeaturesDocument?
@@ -34,10 +33,10 @@ class AppState: ObservableObject {
             }
             .store(in: &cancellables)
 
-        document?.$unassignedFeatures
+       document?.unassignedFeatureManager.objectWillChange
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] updatedFeatures in
-                self?.unassignedFeatures = updatedFeatures
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
             }
             .store(in: &cancellables)
     }
@@ -47,7 +46,6 @@ class AppState: ObservableObject {
         rootNode = document?.appState.rootNode
         selectedNodeId = document?.appState.selectedNode?.id
         updateSelectedNode()
-        unassignedFeatures = document?.unassignedFeatures ?? []
     }
 
     func updateSelectedNode() {
@@ -97,4 +95,8 @@ class AppState: ObservableObject {
     func getUndoManager() -> UndoManager? {
            return undoManager
        }
+    
+    var unassignedFeatures: [Feature] {
+        return document?.unassignedFeatureManager.features ?? []
+    }
 }
