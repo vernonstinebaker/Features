@@ -173,7 +173,7 @@ class FeaturesDocument: ReferenceFileDocument {
             }
              
              if let oldIndex = oldIndex {
-                 featureCopy.milestones = nil 
+                 featureCopy.milestones = nil
                  target.unassignedFeatures.insert(featureCopy, at: oldIndex)
                  for (index, feature) in target.unassignedFeatures.enumerated() {
                      feature.displayOrder = index
@@ -184,12 +184,46 @@ class FeaturesDocument: ReferenceFileDocument {
             }
          }
     }
-}
 
-extension FeaturesDocument {
-    
-    func save(_ sender: Any?) throws {
-        NSDocumentController.shared.currentDocument?.save(sender)
-        DocumentDirtyTracker.shared.reset()
+    func deleteNode(node: FDDNode, appState: AppState) {
+         guard let parent = node.parent ?? appState.rootNode else { return }
+        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
+        let oldNode = parent.children[index]
+        let oldSelectedNodeId = appState.selectedNodeId
+        
+        parent.removeChild(node)
+        
+        // if the node being deleted was selected, clear it
+        if appState.selectedNodeId == node.id {
+            appState.selectedNodeId = parent.id
+        }
+       
+        appState.updateSelectedNode()
+
+        undoManager?.registerUndo(withTarget: self) { target in
+            parent.addChild(oldNode)
+            target.appState.selectedNodeId = oldSelectedNodeId
+            target.appState.updateSelectedNode()
+        }
+    }
+
+    func addChild(to parent: FDDNode, ofType childType: NodeType, appState: AppState) {
+          let newNode = nodeFactory.createNode(ofType: childType, parent: parent)
+          
+          undoManager?.registerUndo(withTarget: self) { target in
+              parent.removeChild(newNode)
+              target.appState.selectedNode = parent
+          }
+          
+          parent.addChild(newNode)
+          appState.selectedNodeId = newNode.id
+          appState.updateSelectedNode()
+      }
+
+    func loadAppState() {
+        appState.rootNode = appState.document?.appState.rootNode
+        appState.selectedNodeId = appState.document?.appState.selectedNode?.id
+        appState.updateSelectedNode()
+        appState.unassignedFeatures = appState.document?.unassignedFeatures ?? []
     }
 }

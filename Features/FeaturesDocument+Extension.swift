@@ -1,5 +1,6 @@
 import Foundation
 import UniformTypeIdentifiers
+import AppKit
 
 extension FeaturesDocument {
     func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
@@ -13,6 +14,11 @@ extension FeaturesDocument {
         parent.addChild(newNode)
         
         return newNode
+    }
+    
+    func save(_ sender: Any?) throws {
+        NSDocumentController.shared.currentDocument?.save(sender)
+        DocumentDirtyTracker.shared.reset()
     }
 }
 

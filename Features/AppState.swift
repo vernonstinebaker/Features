@@ -9,15 +9,16 @@ class AppState: ObservableObject {
     @Published var unassignedFeatures: [Feature] = []
     
     var undoManager: UndoManager?
-    
-    private var document: FeaturesDocument?
+    private var documentManager: DocumentManager?
+    weak var document: FeaturesDocument?
     private var cancellables = Set<AnyCancellable>()
-    private var selectedNodeId: UUID?
+    var selectedNodeId: UUID?
 
     init() { }
 
     func setDocument(_ document: FeaturesDocument) {
         self.document = document
+        self.documentManager = DocumentManager(document: document)
         self.undoManager = document.undoManager
         setupSubscribers()
         load()
@@ -42,13 +43,14 @@ class AppState: ObservableObject {
     }
 
     internal func load() {
+        documentManager?.loadAppState()
         rootNode = document?.appState.rootNode
         selectedNodeId = document?.appState.selectedNode?.id
         updateSelectedNode()
         unassignedFeatures = document?.unassignedFeatures ?? []
     }
 
-    private func updateSelectedNode() {
+    func updateSelectedNode() {
         if let rootNode = rootNode, let selectedNodeId = selectedNodeId {
             selectedNode = findNode(with: selectedNodeId, in: rootNode)
         } else {
@@ -69,7 +71,7 @@ class AppState: ObservableObject {
     }
 
     func createRootNode(rootNodeType: NodeType) {
-        document?.createRootNode(rootNodeType: rootNodeType)
+        documentManager?.createRootNode(rootNodeType: rootNodeType)
          selectedNodeId = document?.appState.rootNode?.id
         updateSelectedNode()
     }
@@ -80,37 +82,12 @@ class AppState: ObservableObject {
     }
 
     func addChild(to parent: FDDNode, ofType childType: NodeType) {
-        guard let document = document else { return }
-        let newNode = document.addChild(to: parent, ofType: childType)
-        document.undoManager?.registerUndo(withTarget: self) { target in
-            parent.removeChild(newNode)
-            target.selectedNodeId = parent.id
-            target.updateSelectedNode()
-        }
-        selectedNodeId = newNode.id
+        documentManager?.addChild(to: parent, ofType: childType, appState: self)
         updateSelectedNode()
     }
 
     func deleteNode(node: FDDNode) {
-         guard let parent = node.parent ?? rootNode else { return }
-        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
-        let oldNode = parent.children[index]
-        let oldSelectedNodeId = selectedNodeId
-        
-        parent.removeChild(node)
-        
-        // if the node being deleted was selected, clear it
-        if selectedNodeId == node.id {
-            selectedNodeId = parent.id
-        }
-       
-        updateSelectedNode()
-
-        document?.undoManager?.registerUndo(withTarget: self) { target in
-            parent.addChild(oldNode)
-            target.selectedNodeId = oldSelectedNodeId
-            target.updateSelectedNode()
-        }
+         documentManager?.deleteNode(node: node, appState: self)
     }
 
     func setTab(_ tab: Int) {
@@ -121,4 +98,3 @@ class AppState: ObservableObject {
            return undoManager
        }
 }
-
