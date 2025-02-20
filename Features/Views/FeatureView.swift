@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FeatureView: View {
     @ObservedObject var feature: Feature
+    @EnvironmentObject var document: FeaturesDocument
     @State private var isEditingMilestones: Bool = false
     
     var body: some View {
@@ -17,7 +18,6 @@ struct FeatureView: View {
             }
             .padding()
         }
-        
     }
     
     private var generalInformationSection: some View {
@@ -51,12 +51,9 @@ struct FeatureView: View {
                         get: { feature.workPackageId },
                         set: { newValue in
                             let oldValue = feature.workPackageId
-                            
                             updateWorkPackageSelection(newValue, in: project)
-                            
-                            if let undoManager = UndoManagerSingleton.shared.undoManager {
+                            if let undoManager = document.undoManager {
                                 undoManager.registerUndo(withTarget: feature) { target in
-                                    // Restore the old value and update relationships
                                     target.workPackageId = oldValue
                                     if let project = target.getParent(ofType: Project.self) {
                                         updateWorkPackageSelection(oldValue, in: project)
@@ -70,7 +67,6 @@ struct FeatureView: View {
                             Text(workPackage.name).tag(workPackage.id as UUID?)
                         }
                     }
-                    .padding(.vertical, 8)
                 } label: {
                     Text("Work Package")
                         .font(.headline)
@@ -83,7 +79,6 @@ struct FeatureView: View {
     private var milestonesSection: some View {
         GroupBox {
             VStack(spacing: 0) {
-                // Header with "Milestones" title
                 HStack {
                     Text("Milestones")
                         .font(.headline)
@@ -91,7 +86,6 @@ struct FeatureView: View {
                 }
                 .padding(.bottom, 8)
                 
-                // Column Headers
                 HStack {
                     Text("Name")
                         .font(.subheadline)
@@ -114,7 +108,6 @@ struct FeatureView: View {
                 .padding(.vertical, 6)
                 .background(Color(.separatorColor).opacity(0.1))
                 
-                // Milestone Rows
                 ScrollView {
                     VStack(spacing: 0) {
                         if let aspect = feature.getParent(ofType: Aspect.self),
@@ -126,7 +119,7 @@ struct FeatureView: View {
                         }
                     }
                 }
-                .frame(maxHeight: .infinity) // Take up available space
+                .frame(maxHeight: .infinity)
                 .background(RoundedRectangle(cornerRadius: 8)
                     .stroke(Color(.separatorColor), lineWidth: 1))
             }
@@ -153,7 +146,6 @@ struct FeatureView: View {
             }
         }
         
-        // Add to new work package
         if let newId = newValue {
             if let newPackage = project.workPackages?.first(where: { $0.id == newId }) {
                 if !newPackage.featureSeqs.contains(feature.id) {
@@ -162,7 +154,6 @@ struct FeatureView: View {
             }
         }
         
-        // Update the feature's work package ID
         feature.workPackageId = newValue
         feature.objectWillChange.send()
     }

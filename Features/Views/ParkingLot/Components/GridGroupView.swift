@@ -8,6 +8,7 @@ struct GridGroupView: View {
     let availableWidth: CGFloat
     @Binding var draggedItem: Feature?
     var getUndoManager: (() -> UndoManager?)?
+    @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -51,10 +52,10 @@ struct GridGroupView: View {
             featureName: Binding(
                 get: { item.name },
                 set: { newValue in
-                     item.name = newValue
+                    item.name = newValue
                 }
             ),
-             feature: item)
+            feature: item)
             .overlay(draggedItem == item ? Color.blue.opacity(0.2) : Color.clear)
             .onDrag {
                 draggedItem = item
@@ -66,12 +67,12 @@ struct GridGroupView: View {
                 items: Binding(
                     get: { items },
                     set: { newItems in
-                       if let newItems = newItems {
-                          items = newItems
-                       }
+                        if let newItems = newItems {
+                            items = newItems
+                        }
                     }
                 ),
-                getUndoManager: getUndoManager
+                getUndoManager: { document.undoManager }
             ))
     }
 }

@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 struct ParkingLotView: View {
     @EnvironmentObject var document: FeaturesDocument
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @State private var showError = false
     @State private var errorMessage = ""
     @State private var draggedFeature: Feature?
@@ -11,11 +11,10 @@ struct ParkingLotView: View {
 
     var body: some View {
         VStack {
-            if let selectedNode = appState.selectedNode {
+            if let selectedNode = uiState.selectedNode {
                 DetailTitleBar(node: selectedNode)
                 
                 if selectedNode.type == .feature {
-                    // Render FeatureBoxView directly
                     if let feature = selectedNode as? Feature {
                         ScrollView {
                             HStack {
@@ -45,6 +44,6 @@ struct ParkingLotView: View {
                     .foregroundColor(.gray)
             }
         }
-        .environmentObject(appState)
+        .environmentObject(uiState)
     }
 }

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TreeView: View {
     @ObservedObject var node: FDDNode
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @ObservedObject var document: FeaturesDocument
     
     var body: some View {
@@ -18,15 +18,16 @@ struct TreeView: View {
                 .padding(.leading, 8)
             }
 
-            // Add the toolbar at the bottom
-            TreeViewToolbar(selectedNode: appState.selectedNode, onAdd: {
-                if let selectedNode = appState.selectedNode, !selectedNode.allowedChildTypes.isEmpty {
+            TreeViewToolbar(selectedNode: uiState.selectedNode, onAdd: {
+                if let selectedNode = uiState.selectedNode, !selectedNode.allowedChildTypes.isEmpty {
                     let childType = selectedNode.allowedChildTypes[0]
-                    appState.addChild(to: selectedNode, ofType: childType)
+                    let newNode = document.addChild(to: selectedNode, ofType: childType)
+                    uiState.selectNode(newNode)
                 }
             }, onDelete: {
-                if let selectedNode = appState.selectedNode {
-                    appState.deleteNode(node: selectedNode)
+                if let selectedNode = uiState.selectedNode {
+                    document.deleteNode(node: selectedNode)
+                    uiState.selectNode(selectedNode.parent ?? document.rootNode)
                 }
             })
         }

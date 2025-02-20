@@ -3,35 +3,34 @@ import XCTest
 import SwiftUI
 
 final class ContentViewTests: XCTestCase {
-
     var document: FeaturesDocument!
-    var appState: AppState!
+    var uiState: UIState!
     var contentView: ContentView!
 
     override func setUp() {
         super.setUp()
-        document = FeaturesDocument()
-        appState = document.appState
+        document = FeaturesDocument(nodeFactory: ConcreteFDDNodeFactory())
+        uiState = UIState()
         contentView = ContentView(document: document)
-         appState.setDocument(document)
+        uiState.setupSubscriber(document: document)
     }
 
     override func tearDown() {
         document = nil
-        appState = nil
+        uiState = nil
         contentView = nil
         super.tearDown()
     }
 
-    // MARK: - Root Node Creation Tests
-
     func testCreateProgramRootNode() {
-        appState.createRootNode(rootNodeType: .program)
-        XCTAssertEqual(appState.rootNode?.type, .program)
+        document.createRootNode(rootNodeType: .program)
+        XCTAssertEqual(document.rootNode?.type, .program)
+        XCTAssertEqual(document.rootNode?.name, "New Program")
     }
 
     func testCreateProjectRootNode() {
-        appState.createRootNode(rootNodeType: .project)
-        XCTAssertEqual(appState.rootNode?.type, .project)
+        document.createRootNode(rootNodeType: .project)
+        XCTAssertEqual(document.rootNode?.type, .project)
+        XCTAssertEqual(document.rootNode?.name, "New Project")
     }
 }

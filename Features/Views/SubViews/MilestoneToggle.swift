@@ -3,6 +3,7 @@ import SwiftUI
 struct MilestoneToggle: View {
     @ObservedObject var feature: Feature
     let definition: MilestoneDefinition
+    @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         Toggle(isOn: Binding(

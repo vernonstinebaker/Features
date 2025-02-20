@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FeatureProgressView: View {
     let progress: Progress?
+    @EnvironmentObject var document: FeaturesDocument
     
     private var percentageText: String {
         guard let progress = progress, let milestones = progress.milestones, !milestones.isEmpty else {
@@ -13,7 +14,6 @@ struct FeatureProgressView: View {
             return "0%"
         }
         return "\(Int((Double(progress.completed) / Double(totalEffort)) * 100))%"
-
     }
 
     var body: some View {

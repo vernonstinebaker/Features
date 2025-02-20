@@ -2,42 +2,39 @@ import SwiftUI
 import Combine
 
 struct ViewManager: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         VStack(spacing: 0) {
-            // Title bar at the top
-            if appState.selectedTab == 0 {
-                if let selectedNode = appState.selectedNode {
-                     DetailTitleBar(node: selectedNode)
-                 }
-            } else if appState.selectedTab == 1 {
-                 if let selectedNode = appState.selectedNode {
-                     DetailTitleBar(node: selectedNode)
-                 }
+            if uiState.selectedTab == 0 {
+                if let selectedNode = uiState.selectedNode {
+                    DetailTitleBar(node: selectedNode)
+                }
+            } else if uiState.selectedTab == 1 {
+                if let selectedNode = uiState.selectedNode {
+                    DetailTitleBar(node: selectedNode)
+                }
             }
             
-            // Main content
-            TabView(selection: $appState.selectedTab) {
-                if let selectedNode = appState.selectedNode {
+            TabView(selection: $uiState.selectedTab) {
+                if let selectedNode = uiState.selectedNode {
                     viewForNode(selectedNode)
                         .tabItem {
                             Label("Details", systemImage: "list.bullet.rectangle")
                         }
                         .tag(0)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .environmentObject(appState)
+                        .environmentObject(uiState)
                 }
                 
                 ParkingLotView()
-                   .tabItem {
-                       Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
-                   }
-                   .tag(2)
-                   .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .tabItem {
+                        Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
+                    }
+                    .tag(2)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
-                
                 OverallFeaturesList()
                     .tabItem {
                         Label("Overall Feature List", systemImage: "list.bullet")
@@ -45,13 +42,12 @@ struct ViewManager: View {
                     .tag(1)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure TabView fills the available space
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            // Breadcrumb at the bottom
             BreadcrumbView()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity) // Ensure the entire ViewManager fills the available space
-         .environmentObject(appState)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .environmentObject(uiState)
     }
 
     @ViewBuilder

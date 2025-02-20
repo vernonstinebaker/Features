@@ -4,6 +4,8 @@ struct TreeViewToolbar: View {
     let selectedNode: FDDNode?
     let onAdd: () -> Void
     let onDelete: () -> Void
+    @EnvironmentObject var uiState: UIState
+    @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         HStack(spacing: 20) {
@@ -17,7 +19,7 @@ struct TreeViewToolbar: View {
 
             Button(action: {
                 if selectedNode != nil {
-                  onDelete()
+                    onDelete()
                 }
             }) {
                 Image(systemName: "minus.square")

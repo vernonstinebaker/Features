@@ -1,6 +1,6 @@
 import Foundation
+import SwiftUI
 import UniformTypeIdentifiers
-import AppKit
 
 extension FeaturesDocument {
     func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
@@ -8,10 +8,11 @@ extension FeaturesDocument {
         
         undoManager?.registerUndo(withTarget: self) { target in
             parent.removeChild(newNode)
-            target.appState.selectedNode = parent
+            target.rootNode = target.rootNode // Trigger update if needed
         }
         
         parent.addChild(newNode)
+        objectWillChange.send()
         
         return newNode
     }

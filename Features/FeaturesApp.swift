@@ -4,12 +4,12 @@ import SwiftUI
 struct Features: App {
     @State private var showingSaveDialog = false
     @State private var shouldCloseAfterDismiss = false
-    @State private var isQuitting = false  // New state to track quit vs close
+    @State private var isQuitting = false
     
     var body: some Scene {
         DocumentGroup(newDocument: { FeaturesDocument() }) { file in
             ContentView(document: file.document)
-                .environmentObject(file.document.appState)
+                .environmentObject(UIState())
                 .sheet(isPresented: $showingSaveDialog) {
                     if shouldCloseAfterDismiss {
                         shouldCloseAfterDismiss = false
@@ -23,13 +23,11 @@ struct Features: App {
                     }
                 } content: {
                     SaveDialog(document: file.document) {
-                        // Save action
                         try? file.document.save(nil)
                         DocumentDirtyTracker.shared.reset()
                         shouldCloseAfterDismiss = true
                         showingSaveDialog = false
                     } onDiscard: {
-                        // Discard action
                         DocumentDirtyTracker.shared.reset()
                         shouldCloseAfterDismiss = true
                         showingSaveDialog = false

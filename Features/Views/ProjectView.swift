@@ -28,9 +28,9 @@ struct ProjectView: View {
         }
         .background(Color(.windowBackgroundColor))
         .onAppear {
-             DispatchQueue.main.async {
-                 nameFieldIsFocused = true
-             }
-         }
+            DispatchQueue.main.async {
+                nameFieldIsFocused = true
+            }
+        }
     }
 }

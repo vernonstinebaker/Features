@@ -4,6 +4,7 @@ struct MilestoneDefinitionRow: View {
     @Binding var definition: MilestoneDefinition
     @FocusState private var focusedField: Field?
     @ObservedObject var aspect: Aspect
+    @EnvironmentObject var document: FeaturesDocument
     
     enum Field: Hashable {
         case name

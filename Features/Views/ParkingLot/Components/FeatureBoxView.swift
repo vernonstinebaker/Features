@@ -2,8 +2,7 @@ import SwiftUI
 
 struct FeatureBoxView: View {
     @Binding var featureName: String
-    @EnvironmentObject var appState: AppState
-
+    @EnvironmentObject var uiState: UIState
     @ObservedObject var feature: Feature
 
     private var currentProgress: Progress? {
@@ -50,7 +49,6 @@ struct FeatureBoxView: View {
             return Color(red: 0.68, green: 0.85, blue: 0.90) // Default blue
         }
 
-        // Priority order matters here
         if progress.milestones != nil && (progress.completed == progress.milestones!.reduce(0) { $0 + ($1.definition?.effort ?? 0) }) {
             return Color(red: 0.70, green: 0.90, blue: 0.70) // Green - 100% complete
         } else if feature.isPastDue {

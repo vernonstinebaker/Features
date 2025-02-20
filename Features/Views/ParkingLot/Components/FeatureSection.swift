@@ -6,7 +6,8 @@ struct FeatureSection: View {
     let subject: Subject?
     @Binding var draggedFeature: Feature?
     @Binding var isDragging: Bool
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
+    @EnvironmentObject var document: FeaturesDocument
     
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -37,33 +38,32 @@ struct FeatureSection: View {
     }
     
     private func featureBoxView(for feature: Feature) -> some View {
-          FeatureBoxView(
-               featureName: Binding(
-                    get: { feature.name },
-                    set: { newValue in
-                         feature.name = newValue
-                    }
-               ),
-              feature: feature)
-              .environmentObject(appState)
-              .onDrag {
-                  self.draggedFeature = feature
-                  self.isDragging = true
-                  return NSItemProvider(object: feature.id.uuidString as NSString)
-              }
-              .onDrop(of: [.text], delegate: FeatureDropDelegate(
+        FeatureBoxView(
+            featureName: Binding(
+                get: { feature.name },
+                set: { newValue in
+                    feature.name = newValue
+                }
+            ),
+            feature: feature)
+            .environmentObject(uiState)
+            .onDrag {
+                self.draggedFeature = feature
+                self.isDragging = true
+                return NSItemProvider(object: feature.id.uuidString as NSString)
+            }
+            .onDrop(of: [.text], delegate: FeatureDropDelegate(
                 feature: feature,
                 draggedFeature: $draggedFeature,
                 items: Binding(
                     get: { features },
-                    set: { _ in } // do nothing, the features are set by the FeatureGridView when re-ordering is applied.
+                    set: { _ in } // Do nothing, the features are set by FeatureGridView when re-ordering is applied.
                 ),
-                getUndoManager: { UndoManagerSingleton.shared.undoManager }
-              ))
-              .overlay(
-                  RoundedRectangle(cornerRadius: 5)
-                      .stroke(isDragging ? Color.blue : Color.clear, lineWidth: 2)
-              )
-      }
+                getUndoManager: { document.undoManager }
+            ))
+            .overlay(
+                RoundedRectangle(cornerRadius: 5)
+                    .stroke(isDragging ? Color.blue : Color.clear, lineWidth: 2)
+            )
+    }
 }
-

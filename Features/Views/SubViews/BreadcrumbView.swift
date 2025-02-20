@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct BreadcrumbView: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
 
     var body: some View {
         VStack(spacing: 0) {
@@ -14,7 +14,6 @@ struct BreadcrumbView: View {
                                 .imageScale(.small)
                         }
 
-                        // Use an ObservedObject wrapper to observe changes to the node
                         BreadcrumbNodeView(node: node)
                     }
                 }
@@ -32,7 +31,7 @@ struct BreadcrumbView: View {
     }
 
     private var path: [FDDNode] {
-        guard let selectedNode = appState.selectedNode else {
+        guard let selectedNode = uiState.selectedNode else {
             return []
         }
 

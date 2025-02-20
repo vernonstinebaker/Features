@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 struct FeatureGridView: View {
     @EnvironmentObject private var document: FeaturesDocument
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @Binding var draggedFeature: Feature?
     @Binding var isDragging: Bool
     @State private var features: [Feature] = []
@@ -16,18 +16,18 @@ struct FeatureGridView: View {
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
-                if let selectedNode = appState.selectedNode {
+                if let selectedNode = uiState.selectedNode {
                     renderActivityGroups(from: selectedNode, availableWidth: geometry.size.width - 40)
                 }
             }
         }
         .onAppear {
-            if let selectedNode = appState.selectedNode {
+            if let selectedNode = uiState.selectedNode {
                 features = selectedNode.getChildren(ofType: .feature)
             }
         }
-        .onChange(of: appState.selectedNode) {
-            if let selectedNode = appState.selectedNode {
+        .onChange(of: uiState.selectedNode) {
+            if let selectedNode = uiState.selectedNode {
                 features = selectedNode.getChildren(ofType: .feature)
             }
         }
@@ -47,7 +47,7 @@ struct FeatureGridView: View {
                         groupId: 0,
                         availableWidth: availableWidth,
                         draggedItem: $draggedFeature,
-                        getUndoManager: { appState.getUndoManager() }
+                        getUndoManager: { document.undoManager }
                     )
                 }
             }
@@ -60,7 +60,7 @@ struct FeatureGridView: View {
                 features.filter { $0.parentActivity?.id == activity.id }
             },
             set: { newFeatures in
-                if let selectedNode = appState.selectedNode {
+                if let selectedNode = uiState.selectedNode {
                     let allFeatures = selectedNode.getChildren(ofType: .feature).compactMap { $0 as? Feature }
                     var mutableFeatures = allFeatures
                     for feature in newFeatures {
@@ -73,7 +73,6 @@ struct FeatureGridView: View {
             }
         )
     }
-
 
     private func getActivityOrder(from node: FDDNode) -> [Activity] {
         var activities: [Activity] = []

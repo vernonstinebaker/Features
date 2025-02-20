@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct OverallFeaturesList: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
@@ -40,7 +40,7 @@ struct OverallFeaturesList: View {
     }
 
     private var featureList: some View {
-        let activities = appState.rootNode?.getChildren(ofType: .activity) as? [Activity] ?? []
+        let activities = document.rootNode?.getChildren(ofType: .activity) as? [Activity] ?? []
 
         return List {
             ForEach(sortedUnassignedFeatures) { feature in
@@ -63,20 +63,21 @@ struct OverallFeaturesList: View {
                     }
             }
             .onMove { indices, offset in
-                appState.document?.unassignedFeatureManager.moveFeature(fromOffsets: indices, toOffset: offset)
+                document.moveFeatures(from: indices, to: offset)
             }
         }
     }
 
     private var sortedUnassignedFeatures: [Feature] {
-        return appState.unassignedFeatures.sorted {
-            ( $0.displayOrder ?? 0) < ($1.displayOrder ?? 0)
+        return document.unassignedFeatureManager.features.sorted {
+            ($0.displayOrder ?? 0) < ($1.displayOrder ?? 0)
         }
     }
 }
 
 struct FeatureRowWrapper: View {
     @ObservedObject var feature: Feature
+    @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         FeatureRow(feature: Binding(

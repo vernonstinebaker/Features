@@ -3,6 +3,7 @@ import SwiftUI
 struct WorkPackageRow: View {
     @Binding var workPackage: WorkPackage
     @FocusState private var focusedField: Field?
+    @EnvironmentObject var document: FeaturesDocument
 
     enum Field: Hashable {
         case name
@@ -19,7 +20,6 @@ struct WorkPackageRow: View {
                     focusedField = .initials
                 }
                 .onAppear {
-                    // Set initial focus if needed
                     if focusedField == nil {
                         focusedField = .name
                     }
@@ -33,21 +33,17 @@ struct WorkPackageRow: View {
             .frame(width: 60, alignment: .center)
             .focused($focusedField, equals: .initials)
             .onSubmit {
-                focusedField = nil // Resign focus after editing initials
+                focusedField = nil
             }
 
             Text("\(workPackage.featureSeqs.count)")
                 .frame(width: 60, alignment: .trailing)
         }
-         .onChange(of: focusedField) {
-             // Handle tab key press manually
-             if focusedField == .name {
-                 // Focus is on the name field
-             } else if focusedField == .initials {
-                 // Focus is on the initials field
-             } else {
-                 // Focus is lost
-             }
-         }
+        .onChange(of: focusedField) {
+            if focusedField == .name {
+            } else if focusedField == .initials {
+            } else {
+            }
+        }
     }
 }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AspectView: View {
     @ObservedObject var aspect: Aspect
+    @EnvironmentObject var document: FeaturesDocument
     @FocusState private var nameFieldIsFocused: Bool
 
     var body: some View {

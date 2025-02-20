@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 
 struct TreeNodeView: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject var uiState: UIState
     @ObservedObject var document: FeaturesDocument
     let level: Int
     @State private var isExpanded: Bool = true
@@ -29,7 +29,6 @@ struct TreeNodeView: View {
                 Text(node.name)
                     .foregroundStyle(.primary)
                     .frame(minWidth: 150, alignment: .leading)
-                     
                 
                 Spacer()
                 
@@ -47,20 +46,22 @@ struct TreeNodeView: View {
             .frame(height: 24)
             .contentShape(Rectangle())
             .onTapGesture {
-                appState.selectNode(node: node)
+                uiState.selectNode(node)
             }
             .padding(.leading, CGFloat(level * 20))
             .padding(.trailing, 8)
-            .background(appState.selectedNode?.id == node.id ? Color.accentColor.opacity(0.1) : Color.clear)
+            .background(uiState.selectedNode?.id == node.id ? Color.accentColor.opacity(0.1) : Color.clear)
             .contextMenu {
                 ForEach(node.allowedChildTypes, id: \.self) { childType in
                     Button("Add \(childType.rawValue)") {
-                        appState.addChild(to: node, ofType: childType)
+                        let newNode = document.addChild(to: node, ofType: childType)
+                        uiState.selectNode(newNode)
                     }
                 }
                 
                 Button(role: .destructive) {
-                    appState.deleteNode(node: node)
+                    document.deleteNode(node: node)
+                    uiState.selectNode(node.parent ?? document.rootNode)
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }
@@ -68,11 +69,11 @@ struct TreeNodeView: View {
             
             if isExpanded {
                 ForEach(node.children) { child in
-                   TreeNodeView(
+                    TreeNodeView(
                         document: document,
                         level: level + 1,
                         node: child
-                   )
+                    )
                 }
             }
         }
@@ -86,10 +87,10 @@ struct TreeNodeView: View {
         let totalEffort = milestones.reduce(0) { $0 + ($1.definition?.effort ?? 0) }
             
         guard totalEffort > 0 else {
-             return "0%"
+            return "0%"
         }
         
-        let percentage =  Int((Double(progress.completed) / Double(totalEffort)) * 100)
+        let percentage = Int((Double(progress.completed) / Double(totalEffort)) * 100)
         return "\(percentage)%"
-   }
+    }
 }

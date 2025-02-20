@@ -4,6 +4,7 @@ struct MilestoneRow: View {
     @ObservedObject var feature: Feature
     let definition: MilestoneDefinition
     let index: Int
+    @EnvironmentObject var document: FeaturesDocument
 
     var body: some View {
         HStack {

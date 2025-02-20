@@ -3,39 +3,41 @@ import SwiftUI
 struct ContentView: View {
     @ObservedObject var document: FeaturesDocument
     @Environment(\.undoManager) var undoManager
-    @EnvironmentObject var appState: AppState
+    @StateObject var uiState = UIState()
 
     var body: some View {
         NavigationSplitView {
-            if appState.rootNode == nil {
+            if document.rootNode == nil {
                 List {
                     Section("Create Root Node") {
-                        Button(action: { appState.createRootNode(rootNodeType: .program) }) {
+                        Button(action: { document.createRootNode(rootNodeType: .program) }) {
                             Label("Program", systemImage: "folder.badge.plus")
                         }
-                        Button(action: { appState.createRootNode(rootNodeType: .project) }) {
+                        Button(action: { document.createRootNode(rootNodeType: .project) }) {
                             Label("Project", systemImage: "folder.badge.plus")
                         }
                     }
                 }
                 .listStyle(.sidebar)
             } else {
-                TreeView(node: appState.rootNode!, document: document)
+                TreeView(node: document.rootNode!, document: document)
                     .navigationTitle("FDD Tree")
-                    .onAppear { appState.selectNode(node: appState.rootNode) }
+                    .onAppear { uiState.selectNode(document.rootNode) }
             }
         } detail: {
-            if appState.selectedNode != nil {
+            if uiState.selectedNode != nil {
                 ViewManager()
-                    .environmentObject(appState)
+                    .environmentObject(uiState)
+                    .environmentObject(document)
             } else {
                 Text("Select a node to view details")
             }
         }
+        .environmentObject(uiState)
         .onAppear {
-           appState.undoManager = undoManager
-           document.undoManager = undoManager
-           
+            uiState.setTab(0)
+            document.undoManager = undoManager
+            uiState.setupSubscriber(document: document)
         }
     }
 }
