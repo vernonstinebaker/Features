@@ -81,14 +81,28 @@ class FeaturesDocument: ReferenceFileDocument {
         undoManager?.registerUndo(withTarget: self) { target in
             target.rootNode = nil
         }
+        objectWillChange.send()
     }
 
     func createUnassignedFeature() {
         unassignedFeatureManager.createFeature()
+        objectWillChange.send()
     }
 
     func deleteUnassignedFeature(feature: Feature) {
         unassignedFeatureManager.deleteFeature(feature: feature)
+        objectWillChange.send()
+    }
+
+    func deleteNode(node: FDDNode) {
+        guard let parent = node.parent ?? rootNode else { return }
+        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
+        let oldNode = parent.children[index]
+        parent.removeChild(node)
+        undoManager?.registerUndo(withTarget: self) { target in
+            parent.addChild(oldNode)
+        }
+        objectWillChange.send()
     }
 
     private func setUndoManager(for node: FDDNode) {
@@ -110,16 +124,6 @@ class FeaturesDocument: ReferenceFileDocument {
         feature.displayOrder = (activity.features?.count ?? 0)
         activity.addChild(feature)
         objectWillChange.send()
-    }
-
-    func deleteNode(node: FDDNode) {
-        guard let parent = node.parent ?? rootNode else { return }
-        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
-        let oldNode = parent.children[index]
-        parent.removeChild(node)
-        undoManager?.registerUndo(withTarget: self) { target in
-            parent.addChild(oldNode)
-        }
     }
 
     private func getMilestoneDefinitions(for activity: Activity) -> [MilestoneDefinition] {
