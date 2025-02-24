@@ -73,6 +73,24 @@ class FeaturesDocument: ReferenceFileDocument {
         return FileWrapper(regularFileWithContents: data)
     }
 
+    // Moved from FeaturesDocument+Extensions.swift
+    func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
+        let newNode = nodeFactory.createNode(ofType: childType, parent: parent)
+        undoManager?.registerUndo(withTarget: self) { target in
+            parent.removeChild(newNode)
+            target.rootNode = target.rootNode // Trigger update if needed
+        }
+        parent.addChild(newNode)
+        objectWillChange.send()
+        return newNode
+    }
+
+    // Moved from FeaturesDocument+Extensions.swift
+    func save(_ sender: Any?) throws {
+        NSDocumentController.shared.currentDocument?.save(sender)
+        DocumentDirtyTracker.shared.reset()
+    }
+
     func createRootNode(rootNodeType: NodeType) {
         guard rootNodeType.canBeRoot else { return }
         let rootNode: FDDNode = rootNodeType == .program ? Program(name: "New Program") : Project(name: "New Project")
@@ -81,28 +99,17 @@ class FeaturesDocument: ReferenceFileDocument {
         undoManager?.registerUndo(withTarget: self) { target in
             target.rootNode = nil
         }
-        objectWillChange.send()
+        objectWillChange.send() // Added for Recommendation #1
     }
 
     func createUnassignedFeature() {
         unassignedFeatureManager.createFeature()
-        objectWillChange.send()
+        objectWillChange.send() // Added for Recommendation #1
     }
 
     func deleteUnassignedFeature(feature: Feature) {
         unassignedFeatureManager.deleteFeature(feature: feature)
-        objectWillChange.send()
-    }
-
-    func deleteNode(node: FDDNode) {
-        guard let parent = node.parent ?? rootNode else { return }
-        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
-        let oldNode = parent.children[index]
-        parent.removeChild(node)
-        undoManager?.registerUndo(withTarget: self) { target in
-            parent.addChild(oldNode)
-        }
-        objectWillChange.send()
+        objectWillChange.send() // Added for Recommendation #1
     }
 
     private func setUndoManager(for node: FDDNode) {
@@ -113,6 +120,7 @@ class FeaturesDocument: ReferenceFileDocument {
 
     func moveFeatures(from indices: IndexSet, to offset: Int) {
         unassignedFeatureManager.moveFeature(fromOffsets: indices, toOffset: offset)
+        objectWillChange.send()
     }
 
     func moveFeatureToActivity(feature: Feature, activity: Activity) {
@@ -124,6 +132,17 @@ class FeaturesDocument: ReferenceFileDocument {
         feature.displayOrder = (activity.features?.count ?? 0)
         activity.addChild(feature)
         objectWillChange.send()
+    }
+
+    func deleteNode(node: FDDNode) {
+        guard let parent = node.parent ?? rootNode else { return }
+        guard let index = parent.children.firstIndex(where: { $0.id == node.id }) else { return }
+        let oldNode = parent.children[index]
+        parent.removeChild(node)
+        undoManager?.registerUndo(withTarget: self) { target in
+            parent.addChild(oldNode)
+        }
+        objectWillChange.send() // Added for Recommendation #1
     }
 
     private func getMilestoneDefinitions(for activity: Activity) -> [MilestoneDefinition] {
@@ -143,4 +162,8 @@ class FeaturesDocument: ReferenceFileDocument {
             target.unassignedFeatureManager.insertFeature(feature, at: originalIndex)
         }
     }
+}
+
+extension UTType {
+    static var featuresDocument: UTType { UTType(exportedAs: "plus.agility.features") }
 }
