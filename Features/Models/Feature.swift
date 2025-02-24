@@ -98,10 +98,9 @@ class Feature: FDDNode {
         set {
             if milestones == nil || milestones!.isEmpty {
                 if let activity = parent as? Activity {
-                    activity.target = DateFormatter.iso8601.string(from: newValue)
+                    activity.target = DateUtils.string(from: newValue)
                 }
             } else {
-                // Modify the last milestone directly
                 if let milestones = milestones, !milestones.isEmpty {
                     milestones[milestones.count - 1].planned = newValue
                     self.milestones = milestones
@@ -117,7 +116,7 @@ class Feature: FDDNode {
     private func findActivityTargetDate() -> Date {
         if let activity = parent as? Activity,
            let target = activity.target,
-           let date = DateFormatter.iso8601.date(from: target) {
+           let date = DateUtils.date(from: target) {
             return date
         } else {
             return Date()

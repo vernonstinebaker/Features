@@ -4,10 +4,15 @@ struct ContentView: View {
     @ObservedObject var document: FeaturesDocument
     @Environment(\.undoManager) var undoManager
     @StateObject var uiState = UIState()
+    @State private var errorMessage: ErrorMessage? // Updated to custom type
 
     var body: some View {
         NavigationSplitView {
-            if document.rootNode == nil {
+            if let errorMessage = errorMessage {
+                Text("Error: \(errorMessage.message)")
+                    .foregroundColor(.red)
+                    .padding()
+            } else if document.rootNode == nil {
                 List {
                     Section("Create Root Node") {
                         Button(action: { document.createRootNode(rootNodeType: .program) }) {
@@ -39,5 +44,18 @@ struct ContentView: View {
             document.undoManager = undoManager
             uiState.setupSubscriber(document: document)
         }
+        .alert(item: $errorMessage) { error in
+            Alert(
+                title: Text("Document Error"),
+                message: Text(error.message),
+                dismissButton: .default(Text("OK"))
+            )
+        }
     }
+}
+
+// Custom Identifiable type for errors
+struct ErrorMessage: Identifiable {
+    let id = UUID()
+    let message: String
 }

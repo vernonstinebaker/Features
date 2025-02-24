@@ -1,15 +1,17 @@
 import SwiftUI
 
 @main
-struct Features: App {
+struct Features: App { // Assuming FeaturesApp.swift per your path
     @State private var showingSaveDialog = false
     @State private var shouldCloseAfterDismiss = false
     @State private var isQuitting = false
+    @State private var initialError: ErrorMessage?
     
     var body: some Scene {
-        DocumentGroup(newDocument: { FeaturesDocument() }) { file in
+        DocumentGroup(newDocument: { FeaturesDocument() }) { file in 
             ContentView(document: file.document)
                 .environmentObject(UIState())
+                .environment(\.initialError, initialError)
                 .sheet(isPresented: $showingSaveDialog) {
                     if shouldCloseAfterDismiss {
                         shouldCloseAfterDismiss = false
@@ -41,7 +43,6 @@ struct Features: App {
                 }
                 .keyboardShortcut("s", modifiers: .command)
             }
-            
             CommandGroup(replacing: .windowList) {
                 Button("Close") {
                     if DocumentDirtyTracker.shared.isDirty {
@@ -53,7 +54,6 @@ struct Features: App {
                 }
                 .keyboardShortcut("w", modifiers: .command)
             }
-            
             CommandGroup(replacing: .appTermination) {
                 Button("Quit Features") {
                     if DocumentDirtyTracker.shared.isDirty {
@@ -66,5 +66,16 @@ struct Features: App {
                 .keyboardShortcut("q", modifiers: .command)
             }
         }
+    }
+}
+
+private struct InitialErrorKey: EnvironmentKey {
+    static let defaultValue: ErrorMessage? = nil
+}
+
+extension EnvironmentValues {
+    var initialError: ErrorMessage? {
+        get { self[InitialErrorKey.self] }
+        set { self[InitialErrorKey.self] = newValue }
     }
 }

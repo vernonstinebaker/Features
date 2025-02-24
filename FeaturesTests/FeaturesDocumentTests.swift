@@ -6,12 +6,10 @@ import UniformTypeIdentifiers
 final class FeaturesDocumentTests: XCTestCase {
     var document: FeaturesDocument!
     var undoManager: UndoManager!
-    var nodeFactory: FDDNodeFactory!
 
     override func setUp() {
         super.setUp()
-        nodeFactory = ConcreteFDDNodeFactory()
-        document = FeaturesDocument(nodeFactory: nodeFactory)
+        document = FeaturesDocument() // Updated: No nodeFactory
         undoManager = UndoManager()
         document.undoManager = undoManager
     }
@@ -19,7 +17,6 @@ final class FeaturesDocumentTests: XCTestCase {
     override func tearDown() {
         document = nil
         undoManager = nil
-        nodeFactory = nil
         super.tearDown()
     }
     

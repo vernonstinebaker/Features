@@ -2,7 +2,6 @@ import XCTest
 @testable import Features
 
 final class ActivityTests: XCTestCase {
-
     var activity: Activity!
     var feature: Feature!
     var undoManager: UndoManager!
@@ -19,24 +18,28 @@ final class ActivityTests: XCTestCase {
         undoManager = UndoManager()
         milestoneDefinition = MilestoneDefinition(name: "Milestone", effort: 10)
         aspect = Aspect(name: "Test Aspect")
-         aspect.info = AspectInfo()
-         aspect.info?.milestoneDefinitions = [milestoneDefinition]
-
-         subject = Subject(name: "Test Subject")
-         project = Project(name: "Test Project")
-         program = Program(name: "Test Program")
+        aspect.info = AspectInfo()
+        aspect.info?.milestoneDefinitions = [milestoneDefinition]
+        subject = Subject(name: "Test Subject")
+        project = Project(name: "Test Project")
+        program = Program(name: "Test Program")
         
-         subject.addChild(activity)
-         aspect.addChild(subject)
-         project.addChild(aspect)
-         program.addChild(project)
-         activity.addChild(feature)
+        subject.addChild(activity)
+        aspect.addChild(subject)
+        project.addChild(aspect)
+        program.addChild(project)
+        activity.addChild(feature)
     }
 
     override func tearDown() {
         activity = nil
         feature = nil
         undoManager = nil
+        milestoneDefinition = nil
+        aspect = nil
+        subject = nil
+        project = nil
+        program = nil
         super.tearDown()
     }
 
@@ -61,18 +64,17 @@ final class ActivityTests: XCTestCase {
     // MARK: - Progress Calculation Tests
 
     func testCalculateProgress() {
-         let milestone = Milestone(definition: milestoneDefinition, status: .complete)
+        let milestone = Milestone(definition: milestoneDefinition, status: .complete)
         feature.milestones = [milestone]
         feature.calculateProgress()
-    
         activity.calculateProgress()
         XCTAssertNotNil(activity.progress)
         if let progress = activity.progress {
-           XCTAssertEqual(progress.completed, 10)
+            XCTAssertEqual(progress.completed, 10)
         } else {
-          XCTFail("Progress should not be nil")
-       }
-   }
+            XCTFail("Progress should not be nil")
+        }
+    }
     
     // MARK: - Property Tests
     
@@ -82,9 +84,9 @@ final class ActivityTests: XCTestCase {
     }
     
     func testTarget() {
-          let targetDate =  Calendar.current.date(byAdding: .day, value: 7, to: Date())!
-          activity.target = DateFormatter.iso8601.string(from: targetDate)
-          XCTAssertEqual(DateFormatter.iso8601.string(from: activity.target.flatMap { DateFormatter.iso8601.date(from: $0) } ?? Date()), DateFormatter.iso8601.string(from: targetDate))
+        let targetDate = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
+        activity.target = DateUtils.string(from: targetDate) // Updated
+        XCTAssertEqual(DateUtils.string(from: activity.target.flatMap { DateUtils.date(from: $0) } ?? Date()), DateUtils.string(from: targetDate)) // Updated
     }
     
     func testInitials() {

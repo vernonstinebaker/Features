@@ -8,42 +8,43 @@ class FeaturesDocument: ReferenceFileDocument {
     var undoManager: UndoManager?
     @ObservedObject var unassignedFeatureManager: UnassignedFeatureManager
     private var cancellables = Set<AnyCancellable>()
-    internal let nodeFactory: FDDNodeFactory
 
     static var readableContentTypes: [UTType] { [.featuresDocument] }
     static var writableContentTypes: [UTType] { [.featuresDocument] }
 
-    init(nodeFactory: FDDNodeFactory = ConcreteFDDNodeFactory()) {
-        self.nodeFactory = nodeFactory
-        self.rootNode = nil
-        self.undoManager = UndoManager()
-        self.unassignedFeatureManager = UnassignedFeatureManager(undoManager: undoManager)
-        UndoManagerSingleton.shared.setUndoManager(self.undoManager)
+    enum DocumentError: Error, LocalizedError {
+        case noData
+        case decodingFailed(Error)
+        var errorDescription: String? {
+            switch self {
+            case .noData: return "No data found in the file."
+            case .decodingFailed(let error): return "Failed to decode document: \(error.localizedDescription)"
+            }
+        }
     }
+
+    // Required typealias for ReferenceFileDocument
+    typealias Snapshot = DocumentSnapshot
 
     struct DocumentSnapshot: Codable {
         var rootNode: RootNode?
         var unassignedFeatures: [Feature]
     }
 
-    typealias Snapshot = DocumentSnapshot
-
-    func snapshot(contentType: UTType) throws -> Snapshot {
-        DocumentSnapshot(rootNode: rootNode.map { node in
-            switch node.type {
-            case .program: return .program(node as! Program)
-            case .project: return .project(node as! Project)
-            default: fatalError("Unsupported root node type")
-            }
-        }, unassignedFeatures: unassignedFeatureManager.features)
-    }
-
-    required init(configuration: ReadConfiguration) throws {
-        self.nodeFactory = ConcreteFDDNodeFactory()
+    init() {
         self.rootNode = nil
         self.undoManager = UndoManager()
         self.unassignedFeatureManager = UnassignedFeatureManager(undoManager: undoManager)
-        guard let data = configuration.file.regularFileContents else { return }
+        UndoManagerSingleton.shared.setUndoManager(self.undoManager)
+    }
+
+    required init(configuration: ReadConfiguration) throws {
+        self.rootNode = nil
+        self.undoManager = UndoManager()
+        self.unassignedFeatureManager = UnassignedFeatureManager(undoManager: undoManager)
+        guard let data = configuration.file.regularFileContents else {
+            throw DocumentError.noData
+        }
         let decoder = JSONDecoder()
         do {
             let snapshot = try decoder.decode(DocumentSnapshot.self, from: data)
@@ -57,13 +58,23 @@ class FeaturesDocument: ReferenceFileDocument {
             do {
                 rootNode = try FDDNode.decodePolymorphic(from: data)
             } catch {
-                print("Failed to decode document: \(error)")
+                throw DocumentError.decodingFailed(error)
             }
         }
         if let rootNode = rootNode {
             setUndoManager(for: rootNode)
         }
         UndoManagerSingleton.shared.setUndoManager(self.undoManager)
+    }
+
+    func snapshot(contentType: UTType) throws -> Snapshot {
+        DocumentSnapshot(rootNode: rootNode.map { node in
+            switch node.type {
+            case .program: return .program(node as! Program)
+            case .project: return .project(node as! Project)
+            default: fatalError("Unsupported root node type")
+            }
+        }, unassignedFeatures: unassignedFeatureManager.features)
     }
 
     func fileWrapper(snapshot: Snapshot, configuration: WriteConfiguration) throws -> FileWrapper {
@@ -73,19 +84,47 @@ class FeaturesDocument: ReferenceFileDocument {
         return FileWrapper(regularFileWithContents: data)
     }
 
-    // Moved from FeaturesDocument+Extensions.swift
     func addChild(to parent: FDDNode, ofType childType: NodeType) -> FDDNode {
-        let newNode = nodeFactory.createNode(ofType: childType, parent: parent)
+        let newNode: FDDNode
+        switch childType {
+        case .program:
+            newNode = Program(name: "New Program")
+        case .project:
+            newNode = Project(name: "New Project")
+        case .aspect:
+            let aspect = Aspect(name: "New Aspect")
+            let aspectInfo = AspectInfo()
+            aspectInfo.undoManager = UndoManagerSingleton.shared.undoManager
+            aspect.info = aspectInfo
+            newNode = aspect
+        case .subject:
+            newNode = Subject(name: "New Subject")
+        case .activity:
+            newNode = Activity(name: "New Activity")
+        case .feature:
+            let feature = Feature(name: "New Feature")
+            if let aspect = parent.getParent(ofType: Aspect.self),
+               let definitions = aspect.info?.milestoneDefinitions {
+                feature.milestones = definitions.map { definition in
+                    Milestone(planned: Date(), definition: definition)
+                }
+            }
+            if let project = parent.getParent(ofType: Project.self),
+               let firstWorkPackage = project.workPackages?.first {
+                feature.workPackageId = firstWorkPackage.id
+            }
+            newNode = feature
+        }
+        newNode.parent = parent
         undoManager?.registerUndo(withTarget: self) { target in
             parent.removeChild(newNode)
-            target.rootNode = target.rootNode // Trigger update if needed
+            target.rootNode = target.rootNode
         }
         parent.addChild(newNode)
         objectWillChange.send()
         return newNode
     }
 
-    // Moved from FeaturesDocument+Extensions.swift
     func save(_ sender: Any?) throws {
         NSDocumentController.shared.currentDocument?.save(sender)
         DocumentDirtyTracker.shared.reset()
@@ -99,17 +138,17 @@ class FeaturesDocument: ReferenceFileDocument {
         undoManager?.registerUndo(withTarget: self) { target in
             target.rootNode = nil
         }
-        objectWillChange.send() // Added for Recommendation #1
+        objectWillChange.send()
     }
 
     func createUnassignedFeature() {
         unassignedFeatureManager.createFeature()
-        objectWillChange.send() // Added for Recommendation #1
+        objectWillChange.send()
     }
 
     func deleteUnassignedFeature(feature: Feature) {
         unassignedFeatureManager.deleteFeature(feature: feature)
-        objectWillChange.send() // Added for Recommendation #1
+        objectWillChange.send()
     }
 
     private func setUndoManager(for node: FDDNode) {
@@ -142,7 +181,7 @@ class FeaturesDocument: ReferenceFileDocument {
         undoManager?.registerUndo(withTarget: self) { target in
             parent.addChild(oldNode)
         }
-        objectWillChange.send() // Added for Recommendation #1
+        objectWillChange.send()
     }
 
     private func getMilestoneDefinitions(for activity: Activity) -> [MilestoneDefinition] {
