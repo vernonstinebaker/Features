@@ -1,6 +1,6 @@
 import XCTest
 
-final class UITestOverallFeatureList: XCTestCase {
+final class OverallFeatureListUITests: XCTestCase {
     private var app: XCUIApplication! // Shared instance
     
     override func setUpWithError() throws {
