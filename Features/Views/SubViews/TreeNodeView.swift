@@ -29,7 +29,7 @@ struct TreeNodeView: View {
                 Text(node.name)
                     .foregroundStyle(.primary)
                     .frame(minWidth: 150, alignment: .leading)
-                
+                    .accessibilityIdentifier("TreeNode-\(node.id.uuidString)")
                 Spacer()
                 
                 HStack(spacing: 16) {
@@ -41,6 +41,7 @@ struct TreeNodeView: View {
                     Text(percentageText)
                         .foregroundStyle(.secondary)
                         .frame(width: 50, alignment: .trailing)
+                        .accessibilityIdentifier("TreeNodePercentage-\(node.id.uuidString)")
                 }
             }
             .frame(height: 24)
@@ -48,6 +49,7 @@ struct TreeNodeView: View {
             .onTapGesture {
                 uiState.selectNode(node)
             }
+            .accessibilityIdentifier(level == 0 ? "RootNodeTap" : "TreeNodeTap-\(node.id.uuidString)")
             .padding(.leading, CGFloat(level * 20))
             .padding(.trailing, 8)
             .background(uiState.selectedNode?.id == node.id ? Color.accentColor.opacity(0.1) : Color.clear)

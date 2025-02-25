@@ -18,9 +18,9 @@ struct OverallFeaturesList: View {
         HStack {
             Text("Overall Features").font(.headline)
             Spacer()
-            Button {
+            Button(action: {
                 document.createUnassignedFeature()
-            } label: {
+            }) {
                 HStack {
                     Image(systemName: "plus.circle.fill")
                         .foregroundColor(.accentColor)
@@ -28,6 +28,7 @@ struct OverallFeaturesList: View {
                         .foregroundColor(.accentColor)
                 }
             }
+            .accessibilityIdentifier("NewFeatureButton")
         }
     }
 

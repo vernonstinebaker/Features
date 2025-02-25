@@ -18,6 +18,7 @@ struct ContentView: View {
                         Button(action: { document.createRootNode(rootNodeType: .program) }) {
                             Label("Program", systemImage: "folder.badge.plus")
                         }
+                        .accessibilityIdentifier("ProgramButton")
                         Button(action: { document.createRootNode(rootNodeType: .project) }) {
                             Label("Project", systemImage: "folder.badge.plus")
                         }

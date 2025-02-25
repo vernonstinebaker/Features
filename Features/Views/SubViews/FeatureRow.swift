@@ -14,6 +14,7 @@ struct FeatureRow: View {
             TextField("Name", text: $feature.name)
                 .textFieldStyle(.plain)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("featureNameField-\(feature.id)")
 
             TextField("", text: Binding(
                 get: { feature.initials ?? "" },

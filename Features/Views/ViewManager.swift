@@ -24,6 +24,7 @@ struct ViewManager: View {
                             Label("Details", systemImage: "list.bullet.rectangle")
                         }
                         .tag(0)
+                        .accessibilityIdentifier("DetailsTab")
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .environmentObject(uiState)
                 }
@@ -33,6 +34,7 @@ struct ViewManager: View {
                         Label("Parking Lot Chart", systemImage: "car.top.lane.dashed.badge.steeringwheel")
                     }
                     .tag(2)
+                    .accessibilityIdentifier("ParkingLotTab")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
                 OverallFeaturesList()
@@ -40,6 +42,7 @@ struct ViewManager: View {
                         Label("Overall Feature List", systemImage: "list.bullet")
                     }
                     .tag(1)
+                    .accessibilityIdentifier("FeatureListTab")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
