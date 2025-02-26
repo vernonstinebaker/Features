@@ -27,9 +27,13 @@ final class FeaturesUITests: XCTestCase {
     
     @MainActor
     func testCreateProgramRootNode() throws {
-        let newDocButton = app.buttons["New Document"]
-        XCTAssertTrue(newDocButton.waitForExistence(timeout: 5))
+        // Use the specific identifier instead of the title
+        let newDocButton = app.buttons["NewDocumentButton"]
+        XCTAssertTrue(newDocButton.waitForExistence(timeout: 5), "New Document button should appear")
         newDocButton.tap()
+        
+        let createRootNode = app.staticTexts["Create Root Node"]
+        XCTAssertTrue(createRootNode.waitForExistence(timeout: 5), "Root node creation screen should appear")
         
         let programButton = app.buttons["ProgramButton"]
         XCTAssertTrue(programButton.waitForExistence(timeout: 5))
@@ -41,9 +45,12 @@ final class FeaturesUITests: XCTestCase {
     
     @MainActor
     func testAddProjectToProgram() throws {
-        let newDocButton = app.buttons["New Document"]
-        XCTAssertTrue(newDocButton.waitForExistence(timeout: 5))
+        let newDocButton = app.buttons["NewDocumentButton"]
+        XCTAssertTrue(newDocButton.waitForExistence(timeout: 5), "New Document button should appear")
         newDocButton.tap()
+        
+        let createRootNode = app.staticTexts["Create Root Node"]
+        XCTAssertTrue(createRootNode.waitForExistence(timeout: 5), "Root node creation screen should appear")
         
         let programButton = app.buttons["ProgramButton"]
         XCTAssertTrue(programButton.waitForExistence(timeout: 5))
