@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
     <!-- Declare the document type -->
     <key>CFBundleDocumentTypes</key>
     <array>
@@ -14,38 +16,34 @@
             <string>Owner</string>
             <key>LSItemContentTypes</key>
             <array>
-                <string>plus.agility.features</string> <!-- Match the UTType identifier -->
+                <string>plus.agility.features</string>
             </array>
             <key>CFBundleTypeExtensions</key>
             <array>
-                <string>features</string> <!-- File extension -->
+                <string>features</string>
             </array>
         </dict>
     </array>
-
-    <!-- Declare the exported UTType -->
     <key>UTExportedTypeDeclarations</key>
     <array>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>plus.agility.features</string> <!-- Match the UTType identifier -->
+            <string>plus.agility.features</string>
             <key>UTTypeDescription</key>
             <string>Features Document</string>
             <key>UTTypeConformsTo</key>
             <array>
-                <string>public.data</string> <!-- Conforms to public.data -->
+                <string>public.data</string>
             </array>
             <key>UTTypeTagSpecification</key>
             <dict>
                 <key>public.filename-extension</key>
                 <array>
-                    <string>features</string> <!-- File extension -->
+                    <string>features</string>
                 </array>
             </dict>
         </dict>
     </array>
-
-    <!-- Example imported type (optional) -->
     <key>UTImportedTypeDeclarations</key>
     <array>
         <dict>

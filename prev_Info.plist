@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Declare the document type -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Features Document</string>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>plus.agility.features</string> <!-- Match the UTType identifier -->
+            </array>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>features</string> <!-- File extension -->
+            </array>
+        </dict>
+    </array>
+
+    <!-- Declare the exported UTType -->
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>plus.agility.features</string> <!-- Match the UTType identifier -->
+            <key>UTTypeDescription</key>
+            <string>Features Document</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.data</string> <!-- Conforms to public.data -->
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>features</string> <!-- File extension -->
+                </array>
+            </dict>
+        </dict>
+    </array>
+
+    <!-- Example imported type (optional) -->
+    <key>UTImportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.plain-text</string>
+            </array>
+            <key>UTTypeDescription</key>
+            <string>Example Text</string>
+            <key>UTTypeIdentifier</key>
+            <string>com.example.plain-text</string>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>exampletext</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>
