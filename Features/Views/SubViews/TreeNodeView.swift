@@ -14,6 +14,7 @@ struct TreeNodeView: View {
             HStack(spacing: 8) {
                 if !node.children.isEmpty {
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
+                        .accessibilityIdentifier("chevron-\(node.id.uuidString)")
                         .font(.caption)
                         .onTapGesture {
                             withAnimation {
