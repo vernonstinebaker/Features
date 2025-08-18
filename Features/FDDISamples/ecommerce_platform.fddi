@@ -1,0 +1,2752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fddi:program xmlns:fddi="http://www.nebulon.com/xml/2004/fddi" id="prog1">
+  <name>E-commerce Platform</name>
+  <fddi:project id="proj1">
+    <name>Online Store Development</name>
+    <fddi:aspect id="asp1">
+      <name>User Account Management</name>
+      <info>
+        <subjectName>User</subjectName>
+        <activityName>Account Operations</activityName>
+        <featureName>User Account Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub1">
+        <prefix>USR</prefix>
+        <name>User Profiles and Authentication</name>
+        <activity id="act1">
+          <name>Registration and Login</name>
+          <initials>AA</initials>
+          <feature seq="1">
+            <name>User registration and login</name>
+            <initials>AA</initials>
+            <milestone status="complete" planned="2025-10-01" />
+            <milestone status="complete" planned="2025-10-02" />
+            <milestone status="complete" planned="2025-10-03" />
+            <milestone status="underway" planned="2025-10-04" />
+            <milestone status="notstarted" planned="2025-10-05" />
+            <milestone status="notstarted" planned="2025-10-06" />
+            <fddi:progress completion="90" count="1" status="underway" />
+          </feature>
+          <feature seq="2">
+            <name>Browse product catalog</name>
+            <initials>AA</initials>
+            <milestone status="underway" planned="2025-10-07" />
+            <milestone status="underway" planned="2025-10-08" />
+            <milestone status="notstarted" planned="2025-10-09" />
+            <milestone status="notstarted" planned="2025-10-10" />
+            <milestone status="notstarted" planned="2025-10-11" />
+            <milestone status="notstarted" planned="2025-10-12" />
+            <fddi:progress completion="85" count="1" status="underway" />
+          </feature>
+          <feature seq="3">
+            <name>Search for products by keyword</name>
+            <initials>AA</initials>
+            <milestone status="notstarted" planned="2025-10-13" />
+            <milestone status="notstarted" planned="2025-10-14" />
+            <milestone status="notstarted" planned="2025-10-15" />
+            <milestone status="notstarted" planned="2025-10-16" />
+            <milestone status="notstarted" planned="2025-10-17" />
+            <milestone status="notstarted" planned="2025-10-18" />
+            <fddi:progress completion="80" count="1" status="notstarted" />
+          </feature>
+          <feature seq="4">
+            <name>Filter products by category, price, and brand</name>
+            <initials>AA</initials>
+            <milestone status="complete" planned="2025-10-19" />
+            <milestone status="complete" planned="2025-10-20" />
+            <milestone status="complete" planned="2025-10-21" />
+            <milestone status="underway" planned="2025-10-22" />
+            <milestone status="notstarted" planned="2025-10-23" />
+            <milestone status="notstarted" planned="2025-10-24" />
+            <fddi:progress completion="90" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act2">
+          <name>Profile Management</name>
+          <initials>AA</initials>
+          <feature seq="5">
+            <name>View product details, images, and reviews</name>
+            <initials>AA</initials>
+            <milestone status="underway" planned="2025-10-25" />
+            <milestone status="underway" planned="2025-10-26" />
+            <milestone status="notstarted" planned="2025-10-27" />
+            <milestone status="notstarted" planned="2025-10-28" />
+            <milestone status="notstarted" planned="2025-10-29" />
+            <milestone status="notstarted" planned="2025-10-30" />
+            <fddi:progress completion="85" count="1" status="underway" />
+          </feature>
+          <feature seq="6">
+            <name>Add products to shopping cart</name>
+            <initials>AA</initials>
+            <milestone status="notstarted" planned="2025-10-31" />
+            <milestone status="notstarted" planned="2025-11-01" />
+            <milestone status="notstarted" planned="2025-11-02" />
+            <milestone status="notstarted" planned="2025-11-03" />
+            <milestone status="notstarted" planned="2025-11-04" />
+            <milestone status="notstarted" planned="2025-11-05" />
+            <fddi:progress completion="79" count="1" status="notstarted" />
+          </feature>
+          <feature seq="7">
+            <name>Remove products from shopping cart</name>
+            <initials>AA</initials>
+            <milestone status="complete" planned="2025-11-06" />
+            <milestone status="complete" planned="2025-11-07" />
+            <milestone status="complete" planned="2025-11-08" />
+            <milestone status="underway" planned="2025-11-09" />
+            <milestone status="notstarted" planned="2025-11-10" />
+            <milestone status="notstarted" planned="2025-11-11" />
+            <fddi:progress completion="89" count="1" status="underway" />
+          </feature>
+          <feature seq="8">
+            <name>Update product quantity in shopping cart</name>
+            <initials>AA</initials>
+            <milestone status="underway" planned="2025-11-12" />
+            <milestone status="underway" planned="2025-11-13" />
+            <milestone status="notstarted" planned="2025-11-14" />
+            <milestone status="notstarted" planned="2025-11-15" />
+            <milestone status="notstarted" planned="2025-11-16" />
+            <milestone status="notstarted" planned="2025-11-17" />
+            <fddi:progress completion="84" count="1" status="underway" />
+          </feature>
+          <feature seq="9">
+            <name>Apply discount codes to shopping cart</name>
+            <initials>AA</initials>
+            <milestone status="notstarted" planned="2025-11-18" />
+            <milestone status="notstarted" planned="2025-11-19" />
+            <milestone status="notstarted" planned="2025-11-20" />
+            <milestone status="notstarted" planned="2025-11-21" />
+            <milestone status="notstarted" planned="2025-11-22" />
+            <milestone status="notstarted" planned="2025-11-23" />
+            <fddi:progress completion="79" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp2">
+      <name>Product Catalog</name>
+      <info>
+        <subjectName>Product</subjectName>
+        <activityName>Catalog Management</activityName>
+        <featureName>Product Catalog Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub2">
+        <prefix>PROD</prefix>
+        <name>Product Information</name>
+        <activity id="act3">
+          <name>Product Browsing</name>
+          <initials>BB</initials>
+          <feature seq="10">
+            <name>Calculate shipping costs based on location</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2025-11-24" />
+            <milestone status="complete" planned="2025-11-25" />
+            <milestone status="complete" planned="2025-11-26" />
+            <milestone status="underway" planned="2025-11-27" />
+            <milestone status="notstarted" planned="2025-11-28" />
+            <milestone status="notstarted" planned="2025-11-29" />
+            <fddi:progress completion="89" count="1" status="underway" />
+          </feature>
+          <feature seq="11">
+            <name>Proceed to checkout</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2025-11-30" />
+            <milestone status="underway" planned="2025-12-01" />
+            <milestone status="notstarted" planned="2025-12-02" />
+            <milestone status="notstarted" planned="2025-12-03" />
+            <milestone status="notstarted" planned="2025-12-04" />
+            <milestone status="notstarted" planned="2025-12-05" />
+            <fddi:progress completion="83" count="1" status="underway" />
+          </feature>
+          <feature seq="12">
+            <name>Enter shipping and billing addresses</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2025-12-06" />
+            <milestone status="notstarted" planned="2025-12-07" />
+            <milestone status="notstarted" planned="2025-12-08" />
+            <milestone status="notstarted" planned="2025-12-09" />
+            <milestone status="notstarted" planned="2025-12-10" />
+            <milestone status="notstarted" planned="2025-12-11" />
+            <fddi:progress completion="78" count="1" status="notstarted" />
+          </feature>
+          <feature seq="13">
+            <name>Select payment method (credit card, PayPal, etc.)</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2025-12-12" />
+            <milestone status="complete" planned="2025-12-13" />
+            <milestone status="complete" planned="2025-12-14" />
+            <milestone status="underway" planned="2025-12-15" />
+            <milestone status="notstarted" planned="2025-12-16" />
+            <milestone status="notstarted" planned="2025-12-17" />
+            <fddi:progress completion="88" count="1" status="underway" />
+          </feature>
+          <feature seq="14">
+            <name>Place an order</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2025-12-18" />
+            <milestone status="underway" planned="2025-12-19" />
+            <milestone status="notstarted" planned="2025-12-20" />
+            <milestone status="notstarted" planned="2025-12-21" />
+            <milestone status="notstarted" planned="2025-12-22" />
+            <milestone status="notstarted" planned="2025-12-23" />
+            <fddi:progress completion="83" count="1" status="underway" />
+          </feature>
+          <feature seq="15">
+            <name>Receive order confirmation email</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2025-12-24" />
+            <milestone status="notstarted" planned="2025-12-25" />
+            <milestone status="notstarted" planned="2025-12-26" />
+            <milestone status="notstarted" planned="2025-12-27" />
+            <milestone status="notstarted" planned="2025-12-28" />
+            <milestone status="notstarted" planned="2025-12-29" />
+            <fddi:progress completion="78" count="1" status="notstarted" />
+          </feature>
+          <feature seq="16">
+            <name>View order history</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2025-12-30" />
+            <milestone status="complete" planned="2025-12-31" />
+            <milestone status="complete" planned="2026-01-01" />
+            <milestone status="underway" planned="2026-01-02" />
+            <milestone status="notstarted" planned="2026-01-03" />
+            <milestone status="notstarted" planned="2026-01-04" />
+            <fddi:progress completion="87" count="1" status="underway" />
+          </feature>
+          <feature seq="17">
+            <name>Track order shipment status</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2026-01-05" />
+            <milestone status="underway" planned="2026-01-06" />
+            <milestone status="notstarted" planned="2026-01-07" />
+            <milestone status="notstarted" planned="2026-01-08" />
+            <milestone status="notstarted" planned="2026-01-09" />
+            <milestone status="notstarted" planned="2026-01-10" />
+            <fddi:progress completion="82" count="1" status="underway" />
+          </feature>
+          <feature seq="18">
+            <name>Cancel an order</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2026-01-11" />
+            <milestone status="notstarted" planned="2026-01-12" />
+            <milestone status="notstarted" planned="2026-01-13" />
+            <milestone status="notstarted" planned="2026-01-14" />
+            <milestone status="notstarted" planned="2026-01-15" />
+            <milestone status="notstarted" planned="2026-01-16" />
+            <fddi:progress completion="77" count="1" status="notstarted" />
+          </feature>
+          <feature seq="19">
+            <name>Return a product</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2026-01-17" />
+            <milestone status="complete" planned="2026-01-18" />
+            <milestone status="complete" planned="2026-01-19" />
+            <milestone status="underway" planned="2026-01-20" />
+            <milestone status="notstarted" planned="2026-01-21" />
+            <milestone status="notstarted" planned="2026-01-22" />
+            <fddi:progress completion="87" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act4">
+          <name>Product Search and Filtering</name>
+          <initials>BB</initials>
+          <feature seq="20">
+            <name>Write a product review</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2026-01-23" />
+            <milestone status="underway" planned="2026-01-24" />
+            <milestone status="notstarted" planned="2026-01-25" />
+            <milestone status="notstarted" planned="2026-01-26" />
+            <milestone status="notstarted" planned="2026-01-27" />
+            <milestone status="notstarted" planned="2026-01-28" />
+            <fddi:progress completion="82" count="1" status="underway" />
+          </feature>
+          <feature seq="21">
+            <name>Rate a product</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2026-01-29" />
+            <milestone status="notstarted" planned="2026-01-30" />
+            <milestone status="notstarted" planned="2026-01-31" />
+            <milestone status="notstarted" planned="2026-02-01" />
+            <milestone status="notstarted" planned="2026-02-02" />
+            <milestone status="notstarted" planned="2026-02-03" />
+            <fddi:progress completion="76" count="1" status="notstarted" />
+          </feature>
+          <feature seq="22">
+            <name>Manage user profile and settings</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2026-02-04" />
+            <milestone status="complete" planned="2026-02-05" />
+            <milestone status="complete" planned="2026-02-06" />
+            <milestone status="underway" planned="2026-02-07" />
+            <milestone status="notstarted" planned="2026-02-08" />
+            <milestone status="notstarted" planned="2026-02-09" />
+            <fddi:progress completion="86" count="1" status="underway" />
+          </feature>
+          <feature seq="23">
+            <name>Reset password</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2026-02-10" />
+            <milestone status="underway" planned="2026-02-11" />
+            <milestone status="notstarted" planned="2026-02-12" />
+            <milestone status="notstarted" planned="2026-02-13" />
+            <milestone status="notstarted" planned="2026-02-14" />
+            <milestone status="notstarted" planned="2026-02-15" />
+            <fddi:progress completion="81" count="1" status="underway" />
+          </feature>
+          <feature seq="24">
+            <name>Subscribe to newsletter</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2026-02-16" />
+            <milestone status="notstarted" planned="2026-02-17" />
+            <milestone status="notstarted" planned="2026-02-18" />
+            <milestone status="notstarted" planned="2026-02-19" />
+            <milestone status="notstarted" planned="2026-02-20" />
+            <milestone status="notstarted" planned="2026-02-21" />
+            <fddi:progress completion="76" count="1" status="notstarted" />
+          </feature>
+          <feature seq="25">
+            <name>View personalized product recommendations</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2026-02-22" />
+            <milestone status="complete" planned="2026-02-23" />
+            <milestone status="complete" planned="2026-02-24" />
+            <milestone status="underway" planned="2026-02-25" />
+            <milestone status="notstarted" planned="2026-02-26" />
+            <milestone status="notstarted" planned="2026-02-27" />
+            <fddi:progress completion="86" count="1" status="underway" />
+          </feature>
+          <feature seq="26">
+            <name>Create and manage wishlists</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2026-02-28" />
+            <milestone status="underway" planned="2026-03-01" />
+            <milestone status="notstarted" planned="2026-03-02" />
+            <milestone status="notstarted" planned="2026-03-03" />
+            <milestone status="notstarted" planned="2026-03-04" />
+            <milestone status="notstarted" planned="2026-03-05" />
+            <fddi:progress completion="80" count="1" status="underway" />
+          </feature>
+          <feature seq="27">
+            <name>Share products on social media</name>
+            <initials>BB</initials>
+            <milestone status="notstarted" planned="2026-03-06" />
+            <milestone status="notstarted" planned="2026-03-07" />
+            <milestone status="notstarted" planned="2026-03-08" />
+            <milestone status="notstarted" planned="2026-03-09" />
+            <milestone status="notstarted" planned="2026-03-10" />
+            <milestone status="notstarted" planned="2026-03-11" />
+            <fddi:progress completion="75" count="1" status="notstarted" />
+          </feature>
+          <feature seq="28">
+            <name>Contact customer support</name>
+            <initials>BB</initials>
+            <milestone status="complete" planned="2026-03-12" />
+            <milestone status="complete" planned="2026-03-13" />
+            <milestone status="complete" planned="2026-03-14" />
+            <milestone status="underway" planned="2026-03-15" />
+            <milestone status="notstarted" planned="2026-03-16" />
+            <milestone status="notstarted" planned="2026-03-17" />
+            <fddi:progress completion="85" count="1" status="underway" />
+          </feature>
+          <feature seq="29">
+            <name>View frequently asked questions (FAQ)</name>
+            <initials>BB</initials>
+            <milestone status="underway" planned="2026-03-18" />
+            <milestone status="underway" planned="2026-03-19" />
+            <milestone status="notstarted" planned="2026-03-20" />
+            <milestone status="notstarted" planned="2026-03-21" />
+            <milestone status="notstarted" planned="2026-03-22" />
+            <milestone status="notstarted" planned="2026-03-23" />
+            <fddi:progress completion="80" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp3">
+      <name>Shopping Cart and Checkout</name>
+      <info>
+        <subjectName>Order</subjectName>
+        <activityName>Purchase Operations</activityName>
+        <featureName>Checkout Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub3">
+        <prefix>ORD</prefix>
+        <name>Order Placement</name>
+        <activity id="act5">
+          <name>Shopping Cart</name>
+          <initials>CC</initials>
+          <feature seq="30">
+            <name>Admin dashboard for managing products</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-03-24" />
+            <milestone status="notstarted" planned="2026-03-25" />
+            <milestone status="notstarted" planned="2026-03-26" />
+            <milestone status="notstarted" planned="2026-03-27" />
+            <milestone status="notstarted" planned="2026-03-28" />
+            <milestone status="notstarted" planned="2026-03-29" />
+            <fddi:progress completion="75" count="1" status="notstarted" />
+          </feature>
+          <feature seq="31">
+            <name>Admin: Add a new product</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-03-30" />
+            <milestone status="complete" planned="2026-03-31" />
+            <milestone status="complete" planned="2026-04-01" />
+            <milestone status="underway" planned="2026-04-02" />
+            <milestone status="notstarted" planned="2026-04-03" />
+            <milestone status="notstarted" planned="2026-04-04" />
+            <fddi:progress completion="84" count="1" status="underway" />
+          </feature>
+          <feature seq="32">
+            <name>Admin: Edit an existing product</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-04-05" />
+            <milestone status="underway" planned="2026-04-06" />
+            <milestone status="notstarted" planned="2026-04-07" />
+            <milestone status="notstarted" planned="2026-04-08" />
+            <milestone status="notstarted" planned="2026-04-09" />
+            <milestone status="notstarted" planned="2026-04-10" />
+            <fddi:progress completion="79" count="1" status="underway" />
+          </feature>
+          <feature seq="33">
+            <name>Admin: Delete a product</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-04-11" />
+            <milestone status="notstarted" planned="2026-04-12" />
+            <milestone status="notstarted" planned="2026-04-13" />
+            <milestone status="notstarted" planned="2026-04-14" />
+            <milestone status="notstarted" planned="2026-04-15" />
+            <milestone status="notstarted" planned="2026-04-16" />
+            <fddi:progress completion="74" count="1" status="notstarted" />
+          </feature>
+          <feature seq="34">
+            <name>Admin: Manage product categories</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-04-17" />
+            <milestone status="complete" planned="2026-04-18" />
+            <milestone status="complete" planned="2026-04-19" />
+            <milestone status="underway" planned="2026-04-20" />
+            <milestone status="notstarted" planned="2026-04-21" />
+            <milestone status="notstarted" planned="2026-04-22" />
+            <fddi:progress completion="84" count="1" status="underway" />
+          </feature>
+          <feature seq="35">
+            <name>Admin: Manage product inventory</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-04-23" />
+            <milestone status="underway" planned="2026-04-24" />
+            <milestone status="notstarted" planned="2026-04-25" />
+            <milestone status="notstarted" planned="2026-04-26" />
+            <milestone status="notstarted" planned="2026-04-27" />
+            <milestone status="notstarted" planned="2026-04-28" />
+            <fddi:progress completion="79" count="1" status="underway" />
+          </feature>
+          <feature seq="36">
+            <name>Admin: View and process orders</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-04-29" />
+            <milestone status="notstarted" planned="2026-04-30" />
+            <milestone status="notstarted" planned="2026-05-01" />
+            <milestone status="notstarted" planned="2026-05-02" />
+            <milestone status="notstarted" planned="2026-05-03" />
+            <milestone status="notstarted" planned="2026-05-04" />
+            <fddi:progress completion="73" count="1" status="notstarted" />
+          </feature>
+          <feature seq="37">
+            <name>Admin: Manage customer accounts</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-05-05" />
+            <milestone status="complete" planned="2026-05-06" />
+            <milestone status="complete" planned="2026-05-07" />
+            <milestone status="underway" planned="2026-05-08" />
+            <milestone status="notstarted" planned="2026-05-09" />
+            <milestone status="notstarted" planned="2026-05-10" />
+            <fddi:progress completion="83" count="1" status="underway" />
+          </feature>
+          <feature seq="38">
+            <name>Admin: Generate sales reports</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-05-11" />
+            <milestone status="underway" planned="2026-05-12" />
+            <milestone status="notstarted" planned="2026-05-13" />
+            <milestone status="notstarted" planned="2026-05-14" />
+            <milestone status="notstarted" planned="2026-05-15" />
+            <milestone status="notstarted" planned="2026-05-16" />
+            <fddi:progress completion="78" count="1" status="underway" />
+          </feature>
+          <feature seq="39">
+            <name>Admin: Configure shipping and tax settings</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-05-17" />
+            <milestone status="notstarted" planned="2026-05-18" />
+            <milestone status="notstarted" planned="2026-05-19" />
+            <milestone status="notstarted" planned="2026-05-20" />
+            <milestone status="notstarted" planned="2026-05-21" />
+            <milestone status="notstarted" planned="2026-05-22" />
+            <fddi:progress completion="73" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act6">
+          <name>Checkout Process</name>
+          <initials>CC</initials>
+          <feature seq="40">
+            <name>Admin: Manage discount codes and promotions</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-05-23" />
+            <milestone status="complete" planned="2026-05-24" />
+            <milestone status="complete" planned="2026-05-25" />
+            <milestone status="underway" planned="2026-05-26" />
+            <milestone status="notstarted" planned="2026-05-27" />
+            <milestone status="notstarted" planned="2026-05-28" />
+            <fddi:progress completion="83" count="1" status="underway" />
+          </feature>
+          <feature seq="41">
+            <name>User authentication with OAuth (Google, Facebook)</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-05-29" />
+            <milestone status="underway" planned="2026-05-30" />
+            <milestone status="notstarted" planned="2026-05-31" />
+            <milestone status="notstarted" planned="2026-06-01" />
+            <milestone status="notstarted" planned="2026-06-02" />
+            <milestone status="notstarted" planned="2026-06-03" />
+            <fddi:progress completion="77" count="1" status="underway" />
+          </feature>
+          <feature seq="42">
+            <name>Two-factor authentication for user accounts</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-06-04" />
+            <milestone status="notstarted" planned="2026-06-05" />
+            <milestone status="notstarted" planned="2026-06-06" />
+            <milestone status="notstarted" planned="2026-06-07" />
+            <milestone status="notstarted" planned="2026-06-08" />
+            <milestone status="notstarted" planned="2026-06-09" />
+            <fddi:progress completion="72" count="1" status="notstarted" />
+          </feature>
+          <feature seq="43">
+            <name>Guest checkout option</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-06-10" />
+            <milestone status="complete" planned="2026-06-11" />
+            <milestone status="complete" planned="2026-06-12" />
+            <milestone status="underway" planned="2026-06-13" />
+            <milestone status="notstarted" planned="2026-06-14" />
+            <milestone status="notstarted" planned="2026-06-15" />
+            <fddi:progress completion="82" count="1" status="underway" />
+          </feature>
+          <feature seq="44">
+            <name>Real-time inventory updates</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-06-16" />
+            <milestone status="underway" planned="2026-06-17" />
+            <milestone status="notstarted" planned="2026-06-18" />
+            <milestone status="notstarted" planned="2026-06-19" />
+            <milestone status="notstarted" planned="2026-06-20" />
+            <milestone status="notstarted" planned="2026-06-21" />
+            <fddi:progress completion="77" count="1" status="underway" />
+          </feature>
+          <feature seq="45">
+            <name>Automated tax calculation</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-06-22" />
+            <milestone status="notstarted" planned="2026-06-23" />
+            <milestone status="notstarted" planned="2026-06-24" />
+            <milestone status="notstarted" planned="2026-06-25" />
+            <milestone status="notstarted" planned="2026-06-26" />
+            <milestone status="notstarted" planned="2026-06-27" />
+            <fddi:progress completion="72" count="1" status="notstarted" />
+          </feature>
+          <feature seq="46">
+            <name>Integration with shipping carriers (UPS, FedEx)</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-06-28" />
+            <milestone status="complete" planned="2026-06-29" />
+            <milestone status="complete" planned="2026-06-30" />
+            <milestone status="underway" planned="2026-07-01" />
+            <milestone status="notstarted" planned="2026-07-02" />
+            <milestone status="notstarted" planned="2026-07-03" />
+            <fddi:progress completion="81" count="1" status="underway" />
+          </feature>
+          <feature seq="47">
+            <name>Integration with payment gateways (Stripe, Braintree)</name>
+            <initials>CC</initials>
+            <milestone status="underway" planned="2026-07-04" />
+            <milestone status="underway" planned="2026-07-05" />
+            <milestone status="notstarted" planned="2026-07-06" />
+            <milestone status="notstarted" planned="2026-07-07" />
+            <milestone status="notstarted" planned="2026-07-08" />
+            <milestone status="notstarted" planned="2026-07-09" />
+            <fddi:progress completion="76" count="1" status="underway" />
+          </feature>
+          <feature seq="48">
+            <name>Customer support live chat</name>
+            <initials>CC</initials>
+            <milestone status="notstarted" planned="2026-07-10" />
+            <milestone status="notstarted" planned="2026-07-11" />
+            <milestone status="notstarted" planned="2026-07-12" />
+            <milestone status="notstarted" planned="2026-07-13" />
+            <milestone status="notstarted" planned="2026-07-14" />
+            <milestone status="notstarted" planned="2026-07-15" />
+            <fddi:progress completion="71" count="1" status="notstarted" />
+          </feature>
+          <feature seq="49">
+            <name>Product comparison feature</name>
+            <initials>CC</initials>
+            <milestone status="complete" planned="2026-07-16" />
+            <milestone status="complete" planned="2026-07-17" />
+            <milestone status="complete" planned="2026-07-18" />
+            <milestone status="underway" planned="2026-07-19" />
+            <milestone status="notstarted" planned="2026-07-20" />
+            <milestone status="notstarted" planned="2026-07-21" />
+            <fddi:progress completion="81" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp4">
+      <name>Order Management</name>
+      <info>
+        <subjectName>Order</subjectName>
+        <activityName>Order Fulfillment</activityName>
+        <featureName>Order Management Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub4">
+        <prefix>ORD</prefix>
+        <name>Order Tracking and History</name>
+        <activity id="act7">
+          <name>Order History and Tracking</name>
+          <initials>DD</initials>
+          <feature seq="50">
+            <name>Save shopping cart for later</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-07-22" />
+            <milestone status="underway" planned="2026-07-23" />
+            <milestone status="notstarted" planned="2026-07-24" />
+            <milestone status="notstarted" planned="2026-07-25" />
+            <milestone status="notstarted" planned="2026-07-26" />
+            <milestone status="notstarted" planned="2026-07-27" />
+            <fddi:progress completion="76" count="1" status="underway" />
+          </feature>
+          <feature seq="51">
+            <name>Email notifications for order status changes</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-07-28" />
+            <milestone status="notstarted" planned="2026-07-29" />
+            <milestone status="notstarted" planned="2026-07-30" />
+            <milestone status="notstarted" planned="2026-07-31" />
+            <milestone status="notstarted" planned="2026-08-01" />
+            <milestone status="notstarted" planned="2026-08-02" />
+            <fddi:progress completion="70" count="1" status="notstarted" />
+          </feature>
+          <feature seq="52">
+            <name>Mobile-responsive design</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-08-03" />
+            <milestone status="complete" planned="2026-08-04" />
+            <milestone status="complete" planned="2026-08-05" />
+            <milestone status="underway" planned="2026-08-06" />
+            <milestone status="notstarted" planned="2026-08-07" />
+            <milestone status="notstarted" planned="2026-08-08" />
+            <fddi:progress completion="80" count="1" status="underway" />
+          </feature>
+          <feature seq="53">
+            <name>Product image zoom and gallery</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-08-09" />
+            <milestone status="underway" planned="2026-08-10" />
+            <milestone status="notstarted" planned="2026-08-11" />
+            <milestone status="notstarted" planned="2026-08-12" />
+            <milestone status="notstarted" planned="2026-08-13" />
+            <milestone status="notstarted" planned="2026-08-14" />
+            <fddi:progress completion="75" count="1" status="underway" />
+          </feature>
+          <feature seq="54">
+            <name>Related products section</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-08-15" />
+            <milestone status="notstarted" planned="2026-08-16" />
+            <milestone status="notstarted" planned="2026-08-17" />
+            <milestone status="notstarted" planned="2026-08-18" />
+            <milestone status="notstarted" planned="2026-08-19" />
+            <milestone status="notstarted" planned="2026-08-20" />
+            <fddi:progress completion="70" count="1" status="notstarted" />
+          </feature>
+          <feature seq="55">
+            <name>Customer reviews with moderation</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-08-21" />
+            <milestone status="complete" planned="2026-08-22" />
+            <milestone status="complete" planned="2026-08-23" />
+            <milestone status="underway" planned="2026-08-24" />
+            <milestone status="notstarted" planned="2026-08-25" />
+            <milestone status="notstarted" planned="2026-08-26" />
+            <fddi:progress completion="80" count="1" status="underway" />
+          </feature>
+          <feature seq="56">
+            <name>Advanced search with auto-suggestions</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-08-27" />
+            <milestone status="underway" planned="2026-08-28" />
+            <milestone status="notstarted" planned="2026-08-29" />
+            <milestone status="notstarted" planned="2026-08-30" />
+            <milestone status="notstarted" planned="2026-08-31" />
+            <milestone status="notstarted" planned="2026-09-01" />
+            <fddi:progress completion="74" count="1" status="underway" />
+          </feature>
+          <feature seq="57">
+            <name>Secure checkout process (SSL encryption)</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-09-02" />
+            <milestone status="notstarted" planned="2026-09-03" />
+            <milestone status="notstarted" planned="2026-09-04" />
+            <milestone status="notstarted" planned="2026-09-05" />
+            <milestone status="notstarted" planned="2026-09-06" />
+            <milestone status="notstarted" planned="2026-09-07" />
+            <fddi:progress completion="69" count="1" status="notstarted" />
+          </feature>
+          <feature seq="58">
+            <name>User data privacy and GDPR compliance</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-09-08" />
+            <milestone status="complete" planned="2026-09-09" />
+            <milestone status="complete" planned="2026-09-10" />
+            <milestone status="underway" planned="2026-09-11" />
+            <milestone status="notstarted" planned="2026-09-12" />
+            <milestone status="notstarted" planned="2026-09-13" />
+            <fddi:progress completion="79" count="1" status="underway" />
+          </feature>
+          <feature seq="59">
+            <name>Admin role-based access control</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-09-14" />
+            <milestone status="underway" planned="2026-09-15" />
+            <milestone status="notstarted" planned="2026-09-16" />
+            <milestone status="notstarted" planned="2026-09-17" />
+            <milestone status="notstarted" planned="2026-09-18" />
+            <milestone status="notstarted" planned="2026-09-19" />
+            <fddi:progress completion="74" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act8">
+          <name>Returns and Cancellations</name>
+          <initials>DD</initials>
+          <feature seq="60">
+            <name>Product import/export via CSV</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-09-20" />
+            <milestone status="notstarted" planned="2026-09-21" />
+            <milestone status="notstarted" planned="2026-09-22" />
+            <milestone status="notstarted" planned="2026-09-23" />
+            <milestone status="notstarted" planned="2026-09-24" />
+            <milestone status="notstarted" planned="2026-09-25" />
+            <fddi:progress completion="69" count="1" status="notstarted" />
+          </feature>
+          <feature seq="61">
+            <name>Customer data export</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-09-26" />
+            <milestone status="complete" planned="2026-09-27" />
+            <milestone status="complete" planned="2026-09-28" />
+            <milestone status="underway" planned="2026-09-29" />
+            <milestone status="notstarted" planned="2026-09-30" />
+            <milestone status="notstarted" planned="2026-10-01" />
+            <fddi:progress completion="78" count="1" status="underway" />
+          </feature>
+          <feature seq="62">
+            <name>Integration with analytics services (Google Analytics)</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-10-02" />
+            <milestone status="underway" planned="2026-10-03" />
+            <milestone status="notstarted" planned="2026-10-04" />
+            <milestone status="notstarted" planned="2026-10-05" />
+            <milestone status="notstarted" planned="2026-10-06" />
+            <milestone status="notstarted" planned="2026-10-07" />
+            <fddi:progress completion="73" count="1" status="underway" />
+          </feature>
+          <feature seq="63">
+            <name>User can view their loyalty points balance</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-10-08" />
+            <milestone status="notstarted" planned="2026-10-09" />
+            <milestone status="notstarted" planned="2026-10-10" />
+            <milestone status="notstarted" planned="2026-10-11" />
+            <milestone status="notstarted" planned="2026-10-12" />
+            <milestone status="notstarted" planned="2026-10-13" />
+            <fddi:progress completion="68" count="1" status="notstarted" />
+          </feature>
+          <feature seq="64">
+            <name>User can redeem loyalty points for discounts</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-10-14" />
+            <milestone status="complete" planned="2026-10-15" />
+            <milestone status="complete" planned="2026-10-16" />
+            <milestone status="underway" planned="2026-10-17" />
+            <milestone status="notstarted" planned="2026-10-18" />
+            <milestone status="notstarted" planned="2026-10-19" />
+            <fddi:progress completion="78" count="1" status="underway" />
+          </feature>
+          <feature seq="65">
+            <name>User can earn loyalty points for purchases and reviews</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-10-20" />
+            <milestone status="underway" planned="2026-10-21" />
+            <milestone status="notstarted" planned="2026-10-22" />
+            <milestone status="notstarted" planned="2026-10-23" />
+            <milestone status="notstarted" planned="2026-10-24" />
+            <milestone status="notstarted" planned="2026-10-25" />
+            <fddi:progress completion="73" count="1" status="underway" />
+          </feature>
+          <feature seq="66">
+            <name>Admin can configure loyalty point rules</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-10-26" />
+            <milestone status="notstarted" planned="2026-10-27" />
+            <milestone status="notstarted" planned="2026-10-28" />
+            <milestone status="notstarted" planned="2026-10-29" />
+            <milestone status="notstarted" planned="2026-10-30" />
+            <milestone status="notstarted" planned="2026-10-31" />
+            <fddi:progress completion="67" count="1" status="notstarted" />
+          </feature>
+          <feature seq="67">
+            <name>User can refer a friend to earn rewards</name>
+            <initials>DD</initials>
+            <milestone status="complete" planned="2026-11-01" />
+            <milestone status="complete" planned="2026-11-02" />
+            <milestone status="complete" planned="2026-11-03" />
+            <milestone status="underway" planned="2026-11-04" />
+            <milestone status="notstarted" planned="2026-11-05" />
+            <milestone status="notstarted" planned="2026-11-06" />
+            <fddi:progress completion="77" count="1" status="underway" />
+          </feature>
+          <feature seq="68">
+            <name>User can track their referral history</name>
+            <initials>DD</initials>
+            <milestone status="underway" planned="2026-11-07" />
+            <milestone status="underway" planned="2026-11-08" />
+            <milestone status="notstarted" planned="2026-11-09" />
+            <milestone status="notstarted" planned="2026-11-10" />
+            <milestone status="notstarted" planned="2026-11-11" />
+            <milestone status="notstarted" planned="2026-11-12" />
+            <fddi:progress completion="72" count="1" status="underway" />
+          </feature>
+          <feature seq="69">
+            <name>Admin can manage the referral program</name>
+            <initials>DD</initials>
+            <milestone status="notstarted" planned="2026-11-13" />
+            <milestone status="notstarted" planned="2026-11-14" />
+            <milestone status="notstarted" planned="2026-11-15" />
+            <milestone status="notstarted" planned="2026-11-16" />
+            <milestone status="notstarted" planned="2026-11-17" />
+            <milestone status="notstarted" planned="2026-11-18" />
+            <fddi:progress completion="67" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp5">
+      <name>Customer Engagement</name>
+      <info>
+        <subjectName>Customer</subjectName>
+        <activityName>Engagement Features</activityName>
+        <featureName>Customer Engagement Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub5">
+        <prefix>CUST</prefix>
+        <name>Reviews and Wishlists</name>
+        <activity id="act9">
+          <name>Product Reviews and Ratings</name>
+          <initials>EE</initials>
+          <feature seq="70">
+            <name>User can purchase and redeem gift cards</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2026-11-19" />
+            <milestone status="complete" planned="2026-11-20" />
+            <milestone status="complete" planned="2026-11-21" />
+            <milestone status="underway" planned="2026-11-22" />
+            <milestone status="notstarted" planned="2026-11-23" />
+            <milestone status="notstarted" planned="2026-11-24" />
+            <fddi:progress completion="77" count="1" status="underway" />
+          </feature>
+          <feature seq="71">
+            <name>Admin can manage gift card balances</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2026-11-25" />
+            <milestone status="underway" planned="2026-11-26" />
+            <milestone status="notstarted" planned="2026-11-27" />
+            <milestone status="notstarted" planned="2026-11-28" />
+            <milestone status="notstarted" planned="2026-11-29" />
+            <milestone status="notstarted" planned="2026-11-30" />
+            <fddi:progress completion="71" count="1" status="underway" />
+          </feature>
+          <feature seq="72">
+            <name>User can subscribe to product back-in-stock notifications</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2026-12-01" />
+            <milestone status="notstarted" planned="2026-12-02" />
+            <milestone status="notstarted" planned="2026-12-03" />
+            <milestone status="notstarted" planned="2026-12-04" />
+            <milestone status="notstarted" planned="2026-12-05" />
+            <milestone status="notstarted" planned="2026-12-06" />
+            <fddi:progress completion="66" count="1" status="notstarted" />
+          </feature>
+          <feature seq="73">
+            <name>User can save multiple shipping addresses</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2026-12-07" />
+            <milestone status="complete" planned="2026-12-08" />
+            <milestone status="complete" planned="2026-12-09" />
+            <milestone status="underway" planned="2026-12-10" />
+            <milestone status="notstarted" planned="2026-12-11" />
+            <milestone status="notstarted" planned="2026-12-12" />
+            <fddi:progress completion="76" count="1" status="underway" />
+          </feature>
+          <feature seq="74">
+            <name>User can view recently viewed products</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2026-12-13" />
+            <milestone status="underway" planned="2026-12-14" />
+            <milestone status="notstarted" planned="2026-12-15" />
+            <milestone status="notstarted" planned="2026-12-16" />
+            <milestone status="notstarted" planned="2026-12-17" />
+            <milestone status="notstarted" planned="2026-12-18" />
+            <fddi:progress completion="71" count="1" status="underway" />
+          </feature>
+          <feature seq="75">
+            <name>User can leave seller feedback</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2026-12-19" />
+            <milestone status="notstarted" planned="2026-12-20" />
+            <milestone status="notstarted" planned="2026-12-21" />
+            <milestone status="notstarted" planned="2026-12-22" />
+            <milestone status="notstarted" planned="2026-12-23" />
+            <milestone status="notstarted" planned="2026-12-24" />
+            <fddi:progress completion="66" count="1" status="notstarted" />
+          </feature>
+          <feature seq="76">
+            <name>Admin can manage and respond to seller feedback</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2026-12-25" />
+            <milestone status="complete" planned="2026-12-26" />
+            <milestone status="complete" planned="2026-12-27" />
+            <milestone status="underway" planned="2026-12-28" />
+            <milestone status="notstarted" planned="2026-12-29" />
+            <milestone status="notstarted" planned="2026-12-30" />
+            <fddi:progress completion="75" count="1" status="underway" />
+          </feature>
+          <feature seq="77">
+            <name>User can ask questions on product pages</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2026-12-31" />
+            <milestone status="underway" planned="2027-01-01" />
+            <milestone status="notstarted" planned="2027-01-02" />
+            <milestone status="notstarted" planned="2027-01-03" />
+            <milestone status="notstarted" planned="2027-01-04" />
+            <milestone status="notstarted" planned="2027-01-05" />
+            <fddi:progress completion="70" count="1" status="underway" />
+          </feature>
+          <feature seq="78">
+            <name>Other users and admins can answer product questions</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2027-01-06" />
+            <milestone status="notstarted" planned="2027-01-07" />
+            <milestone status="notstarted" planned="2027-01-08" />
+            <milestone status="notstarted" planned="2027-01-09" />
+            <milestone status="notstarted" planned="2027-01-10" />
+            <milestone status="notstarted" planned="2027-01-11" />
+            <fddi:progress completion="65" count="1" status="notstarted" />
+          </feature>
+          <feature seq="79">
+            <name>User can filter reviews by rating</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2027-01-12" />
+            <milestone status="complete" planned="2027-01-13" />
+            <milestone status="complete" planned="2027-01-14" />
+            <milestone status="underway" planned="2027-01-15" />
+            <milestone status="notstarted" planned="2027-01-16" />
+            <milestone status="notstarted" planned="2027-01-17" />
+            <fddi:progress completion="75" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act10">
+          <name>Wishlists and Recommendations</name>
+          <initials>EE</initials>
+          <feature seq="80">
+            <name>User can sort products by newness, price, and popularity</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2027-01-18" />
+            <milestone status="underway" planned="2027-01-19" />
+            <milestone status="notstarted" planned="2027-01-20" />
+            <milestone status="notstarted" planned="2027-01-21" />
+            <milestone status="notstarted" planned="2027-01-22" />
+            <milestone status="notstarted" planned="2027-01-23" />
+            <fddi:progress completion="70" count="1" status="underway" />
+          </feature>
+          <feature seq="81">
+            <name>User can see estimated delivery dates</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2027-01-24" />
+            <milestone status="notstarted" planned="2027-01-25" />
+            <milestone status="notstarted" planned="2027-01-26" />
+            <milestone status="notstarted" planned="2027-01-27" />
+            <milestone status="notstarted" planned="2027-01-28" />
+            <milestone status="notstarted" planned="2027-01-29" />
+            <fddi:progress completion="64" count="1" status="notstarted" />
+          </feature>
+          <feature seq="82">
+            <name>User can choose a delivery time slot</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2027-01-30" />
+            <milestone status="complete" planned="2027-01-31" />
+            <milestone status="complete" planned="2027-02-01" />
+            <milestone status="underway" planned="2027-02-02" />
+            <milestone status="notstarted" planned="2027-02-03" />
+            <milestone status="notstarted" planned="2027-02-04" />
+            <fddi:progress completion="74" count="1" status="underway" />
+          </feature>
+          <feature seq="83">
+            <name>User can track their delivery on a map in real-time</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2027-02-05" />
+            <milestone status="underway" planned="2027-02-06" />
+            <milestone status="notstarted" planned="2027-02-07" />
+            <milestone status="notstarted" planned="2027-02-08" />
+            <milestone status="notstarted" planned="2027-02-09" />
+            <milestone status="notstarted" planned="2027-02-10" />
+            <fddi:progress completion="69" count="1" status="underway" />
+          </feature>
+          <feature seq="84">
+            <name>User can receive SMS notifications for their order</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2027-02-11" />
+            <milestone status="notstarted" planned="2027-02-12" />
+            <milestone status="notstarted" planned="2027-02-13" />
+            <milestone status="notstarted" planned="2027-02-14" />
+            <milestone status="notstarted" planned="2027-02-15" />
+            <milestone status="notstarted" planned="2027-02-16" />
+            <fddi:progress completion="64" count="1" status="notstarted" />
+          </feature>
+          <feature seq="85">
+            <name>User can reorder a previous order with one click</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2027-02-17" />
+            <milestone status="complete" planned="2027-02-18" />
+            <milestone status="complete" planned="2027-02-19" />
+            <milestone status="underway" planned="2027-02-20" />
+            <milestone status="notstarted" planned="2027-02-21" />
+            <milestone status="notstarted" planned="2027-02-22" />
+            <fddi:progress completion="74" count="1" status="underway" />
+          </feature>
+          <feature seq="86">
+            <name>User can save their payment information for future use</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2027-02-23" />
+            <milestone status="underway" planned="2027-02-24" />
+            <milestone status="notstarted" planned="2027-02-25" />
+            <milestone status="notstarted" planned="2027-02-26" />
+            <milestone status="notstarted" planned="2027-02-27" />
+            <milestone status="notstarted" planned="2027-02-28" />
+            <fddi:progress completion="68" count="1" status="underway" />
+          </feature>
+          <feature seq="87">
+            <name>User can split a payment between multiple methods</name>
+            <initials>EE</initials>
+            <milestone status="notstarted" planned="2027-03-01" />
+            <milestone status="notstarted" planned="2027-03-02" />
+            <milestone status="notstarted" planned="2027-03-03" />
+            <milestone status="notstarted" planned="2027-03-04" />
+            <milestone status="notstarted" planned="2027-03-05" />
+            <milestone status="notstarted" planned="2027-03-06" />
+            <fddi:progress completion="63" count="1" status="notstarted" />
+          </feature>
+          <feature seq="88">
+            <name>User can pay in installments</name>
+            <initials>EE</initials>
+            <milestone status="complete" planned="2027-03-07" />
+            <milestone status="complete" planned="2027-03-08" />
+            <milestone status="complete" planned="2027-03-09" />
+            <milestone status="underway" planned="2027-03-10" />
+            <milestone status="notstarted" planned="2027-03-11" />
+            <milestone status="notstarted" planned="2027-03-12" />
+            <fddi:progress completion="73" count="1" status="underway" />
+          </feature>
+          <feature seq="89">
+            <name>Admin can create and manage product bundles</name>
+            <initials>EE</initials>
+            <milestone status="underway" planned="2027-03-13" />
+            <milestone status="underway" planned="2027-03-14" />
+            <milestone status="notstarted" planned="2027-03-15" />
+            <milestone status="notstarted" planned="2027-03-16" />
+            <milestone status="notstarted" planned="2027-03-17" />
+            <milestone status="notstarted" planned="2027-03-18" />
+            <fddi:progress completion="68" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp6">
+      <name>Admin and Back-Office</name>
+      <info>
+        <subjectName>Admin</subjectName>
+        <activityName>Platform Management</activityName>
+        <featureName>Admin Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub6">
+        <prefix>ADM</prefix>
+        <name>System Administration</name>
+        <activity id="act11">
+          <name>Product Management</name>
+          <initials>FF</initials>
+          <feature seq="90">
+            <name>Admin can set up recurring subscriptions for products</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-03-19" />
+            <milestone status="notstarted" planned="2027-03-20" />
+            <milestone status="notstarted" planned="2027-03-21" />
+            <milestone status="notstarted" planned="2027-03-22" />
+            <milestone status="notstarted" planned="2027-03-23" />
+            <milestone status="notstarted" planned="2027-03-24" />
+            <fddi:progress completion="63" count="1" status="notstarted" />
+          </feature>
+          <feature seq="91">
+            <name>User can manage their product subscriptions</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-03-25" />
+            <milestone status="complete" planned="2027-03-26" />
+            <milestone status="complete" planned="2027-03-27" />
+            <milestone status="underway" planned="2027-03-28" />
+            <milestone status="notstarted" planned="2027-03-29" />
+            <milestone status="notstarted" planned="2027-03-30" />
+            <fddi:progress completion="72" count="1" status="underway" />
+          </feature>
+          <feature seq="92">
+            <name>Admin can offer personalized discounts based on user behavior</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-03-31" />
+            <milestone status="underway" planned="2027-04-01" />
+            <milestone status="notstarted" planned="2027-04-02" />
+            <milestone status="notstarted" planned="2027-04-03" />
+            <milestone status="notstarted" planned="2027-04-04" />
+            <milestone status="notstarted" planned="2027-04-05" />
+            <fddi:progress completion="67" count="1" status="underway" />
+          </feature>
+          <feature seq="93">
+            <name>User can see a 'deal of the day' on the homepage</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-04-06" />
+            <milestone status="notstarted" planned="2027-04-07" />
+            <milestone status="notstarted" planned="2027-04-08" />
+            <milestone status="notstarted" planned="2027-04-09" />
+            <milestone status="notstarted" planned="2027-04-10" />
+            <milestone status="notstarted" planned="2027-04-11" />
+            <fddi:progress completion="62" count="1" status="notstarted" />
+          </feature>
+          <feature seq="94">
+            <name>User can participate in flash sales</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-04-12" />
+            <milestone status="complete" planned="2027-04-13" />
+            <milestone status="complete" planned="2027-04-14" />
+            <milestone status="underway" planned="2027-04-15" />
+            <milestone status="notstarted" planned="2027-04-16" />
+            <milestone status="notstarted" planned="2027-04-17" />
+            <fddi:progress completion="72" count="1" status="underway" />
+          </feature>
+          <feature seq="95">
+            <name>User can see how many items are left in stock</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-04-18" />
+            <milestone status="underway" planned="2027-04-19" />
+            <milestone status="notstarted" planned="2027-04-20" />
+            <milestone status="notstarted" planned="2027-04-21" />
+            <milestone status="notstarted" planned="2027-04-22" />
+            <milestone status="notstarted" planned="2027-04-23" />
+            <fddi:progress completion="67" count="1" status="underway" />
+          </feature>
+          <feature seq="96">
+            <name>User can see how many people are currently viewing a product</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-04-24" />
+            <milestone status="notstarted" planned="2027-04-25" />
+            <milestone status="notstarted" planned="2027-04-26" />
+            <milestone status="notstarted" planned="2027-04-27" />
+            <milestone status="notstarted" planned="2027-04-28" />
+            <milestone status="notstarted" planned="2027-04-29" />
+            <fddi:progress completion="61" count="1" status="notstarted" />
+          </feature>
+          <feature seq="97">
+            <name>User can see social proof notifications ('John from New York just bought...')</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-04-30" />
+            <milestone status="complete" planned="2027-05-01" />
+            <milestone status="complete" planned="2027-05-02" />
+            <milestone status="underway" planned="2027-05-03" />
+            <milestone status="notstarted" planned="2027-05-04" />
+            <milestone status="notstarted" planned="2027-05-05" />
+            <fddi:progress completion="71" count="1" status="underway" />
+          </feature>
+          <feature seq="98">
+            <name>User can use an augmented reality feature to view products in their home</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-05-06" />
+            <milestone status="underway" planned="2027-05-07" />
+            <milestone status="notstarted" planned="2027-05-08" />
+            <milestone status="notstarted" planned="2027-05-09" />
+            <milestone status="notstarted" planned="2027-05-10" />
+            <milestone status="notstarted" planned="2027-05-11" />
+            <fddi:progress completion="66" count="1" status="underway" />
+          </feature>
+          <feature seq="99">
+            <name>User can use a virtual try-on feature for clothing</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-05-12" />
+            <milestone status="notstarted" planned="2027-05-13" />
+            <milestone status="notstarted" planned="2027-05-14" />
+            <milestone status="notstarted" planned="2027-05-15" />
+            <milestone status="notstarted" planned="2027-05-16" />
+            <milestone status="notstarted" planned="2027-05-17" />
+            <fddi:progress completion="61" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act12">
+          <name>Order and Customer Management</name>
+          <initials>FF</initials>
+          <feature seq="100">
+            <name>User can build a custom product from a set of options</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-05-18" />
+            <milestone status="complete" planned="2027-05-19" />
+            <milestone status="complete" planned="2027-05-20" />
+            <milestone status="underway" planned="2027-05-21" />
+            <milestone status="notstarted" planned="2027-05-22" />
+            <milestone status="notstarted" planned="2027-05-23" />
+            <fddi:progress completion="71" count="1" status="underway" />
+          </feature>
+          <feature seq="101">
+            <name>User can get a price quote for a custom product</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-05-24" />
+            <milestone status="underway" planned="2027-05-25" />
+            <milestone status="notstarted" planned="2027-05-26" />
+            <milestone status="notstarted" planned="2027-05-27" />
+            <milestone status="notstarted" planned="2027-05-28" />
+            <milestone status="notstarted" planned="2027-05-29" />
+            <fddi:progress completion="65" count="1" status="underway" />
+          </feature>
+          <feature seq="102">
+            <name>User can upload images to personalize a product</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-05-30" />
+            <milestone status="notstarted" planned="2027-05-31" />
+            <milestone status="notstarted" planned="2027-06-01" />
+            <milestone status="notstarted" planned="2027-06-02" />
+            <milestone status="notstarted" planned="2027-06-03" />
+            <milestone status="notstarted" planned="2027-06-04" />
+            <fddi:progress completion="60" count="1" status="notstarted" />
+          </feature>
+          <feature seq="103">
+            <name>Admin can manage product personalization options</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-06-05" />
+            <milestone status="complete" planned="2027-06-06" />
+            <milestone status="complete" planned="2027-06-07" />
+            <milestone status="underway" planned="2027-06-08" />
+            <milestone status="notstarted" planned="2027-06-09" />
+            <milestone status="notstarted" planned="2027-06-10" />
+            <fddi:progress completion="70" count="1" status="underway" />
+          </feature>
+          <feature seq="104">
+            <name>User can chat with a sales assistant bot</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-06-11" />
+            <milestone status="underway" planned="2027-06-12" />
+            <milestone status="notstarted" planned="2027-06-13" />
+            <milestone status="notstarted" planned="2027-06-14" />
+            <milestone status="notstarted" planned="2027-06-15" />
+            <milestone status="notstarted" planned="2027-06-16" />
+            <fddi:progress completion="65" count="1" status="underway" />
+          </feature>
+          <feature seq="105">
+            <name>The chatbot can answer common questions and provide recommendations</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-06-17" />
+            <milestone status="notstarted" planned="2027-06-18" />
+            <milestone status="notstarted" planned="2027-06-19" />
+            <milestone status="notstarted" planned="2027-06-20" />
+            <milestone status="notstarted" planned="2027-06-21" />
+            <milestone status="notstarted" planned="2027-06-22" />
+            <fddi:progress completion="60" count="1" status="notstarted" />
+          </feature>
+          <feature seq="106">
+            <name>User can start a return process online</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-06-23" />
+            <milestone status="complete" planned="2027-06-24" />
+            <milestone status="complete" planned="2027-06-25" />
+            <milestone status="underway" planned="2027-06-26" />
+            <milestone status="notstarted" planned="2027-06-27" />
+            <milestone status="notstarted" planned="2027-06-28" />
+            <fddi:progress completion="69" count="1" status="underway" />
+          </feature>
+          <feature seq="107">
+            <name>User can print a return shipping label</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-06-29" />
+            <milestone status="underway" planned="2027-06-30" />
+            <milestone status="notstarted" planned="2027-07-01" />
+            <milestone status="notstarted" planned="2027-07-02" />
+            <milestone status="notstarted" planned="2027-07-03" />
+            <milestone status="notstarted" planned="2027-07-04" />
+            <fddi:progress completion="64" count="1" status="underway" />
+          </feature>
+          <feature seq="108">
+            <name>Admin can manage the returns and refund process</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-07-05" />
+            <milestone status="notstarted" planned="2027-07-06" />
+            <milestone status="notstarted" planned="2027-07-07" />
+            <milestone status="notstarted" planned="2027-07-08" />
+            <milestone status="notstarted" planned="2027-07-09" />
+            <milestone status="notstarted" planned="2027-07-10" />
+            <fddi:progress completion="59" count="1" status="notstarted" />
+          </feature>
+          <feature seq="109">
+            <name>User can exchange a product for a different size or color</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-07-11" />
+            <milestone status="complete" planned="2027-07-12" />
+            <milestone status="complete" planned="2027-07-13" />
+            <milestone status="underway" planned="2027-07-14" />
+            <milestone status="notstarted" planned="2027-07-15" />
+            <milestone status="notstarted" planned="2027-07-16" />
+            <fddi:progress completion="69" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act13">
+          <name>Reporting and Analytics</name>
+          <initials>FF</initials>
+          <feature seq="110">
+            <name>Admin can manage product exchanges</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-07-17" />
+            <milestone status="underway" planned="2027-07-18" />
+            <milestone status="notstarted" planned="2027-07-19" />
+            <milestone status="notstarted" planned="2027-07-20" />
+            <milestone status="notstarted" planned="2027-07-21" />
+            <milestone status="notstarted" planned="2027-07-22" />
+            <fddi:progress completion="64" count="1" status="underway" />
+          </feature>
+          <feature seq="111">
+            <name>User can see a size guide for clothing items</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-07-23" />
+            <milestone status="notstarted" planned="2027-07-24" />
+            <milestone status="notstarted" planned="2027-07-25" />
+            <milestone status="notstarted" planned="2027-07-26" />
+            <milestone status="notstarted" planned="2027-07-27" />
+            <milestone status="notstarted" planned="2027-07-28" />
+            <fddi:progress completion="58" count="1" status="notstarted" />
+          </feature>
+          <feature seq="112">
+            <name>User can see a 'complete the look' section with related items</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-07-29" />
+            <milestone status="complete" planned="2027-07-30" />
+            <milestone status="complete" planned="2027-07-31" />
+            <milestone status="underway" planned="2027-08-01" />
+            <milestone status="notstarted" planned="2027-08-02" />
+            <milestone status="notstarted" planned="2027-08-03" />
+            <fddi:progress completion="68" count="1" status="underway" />
+          </feature>
+          <feature seq="113">
+            <name>User can create a public profile to share their style and purchases</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-08-04" />
+            <milestone status="underway" planned="2027-08-05" />
+            <milestone status="notstarted" planned="2027-08-06" />
+            <milestone status="notstarted" planned="2027-08-07" />
+            <milestone status="notstarted" planned="2027-08-08" />
+            <milestone status="notstarted" planned="2027-08-09" />
+            <fddi:progress completion="63" count="1" status="underway" />
+          </feature>
+          <feature seq="114">
+            <name>User can follow other users and see their public profiles</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-08-10" />
+            <milestone status="notstarted" planned="2027-08-11" />
+            <milestone status="notstarted" planned="2027-08-12" />
+            <milestone status="notstarted" planned="2027-08-13" />
+            <milestone status="notstarted" planned="2027-08-14" />
+            <milestone status="notstarted" planned="2027-08-15" />
+            <fddi:progress completion="58" count="1" status="notstarted" />
+          </feature>
+          <feature seq="115">
+            <name>User can create and share 'shoppable' posts or collections</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-08-16" />
+            <milestone status="complete" planned="2027-08-17" />
+            <milestone status="complete" planned="2027-08-18" />
+            <milestone status="underway" planned="2027-08-19" />
+            <milestone status="notstarted" planned="2027-08-20" />
+            <milestone status="notstarted" planned="2027-08-21" />
+            <fddi:progress completion="68" count="1" status="underway" />
+          </feature>
+          <feature seq="116">
+            <name>Admin can feature user-generated content on product pages</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-08-22" />
+            <milestone status="underway" planned="2027-08-23" />
+            <milestone status="notstarted" planned="2027-08-24" />
+            <milestone status="notstarted" planned="2027-08-25" />
+            <milestone status="notstarted" planned="2027-08-26" />
+            <milestone status="notstarted" planned="2027-08-27" />
+            <fddi:progress completion="62" count="1" status="underway" />
+          </feature>
+          <feature seq="117">
+            <name>User can join a VIP membership program for exclusive benefits</name>
+            <initials>FF</initials>
+            <milestone status="notstarted" planned="2027-08-28" />
+            <milestone status="notstarted" planned="2027-08-29" />
+            <milestone status="notstarted" planned="2027-08-30" />
+            <milestone status="notstarted" planned="2027-08-31" />
+            <milestone status="notstarted" planned="2027-09-01" />
+            <milestone status="notstarted" planned="2027-09-02" />
+            <fddi:progress completion="57" count="1" status="notstarted" />
+          </feature>
+          <feature seq="118">
+            <name>Admin can manage the VIP membership program</name>
+            <initials>FF</initials>
+            <milestone status="complete" planned="2027-09-03" />
+            <milestone status="complete" planned="2027-09-04" />
+            <milestone status="complete" planned="2027-09-05" />
+            <milestone status="underway" planned="2027-09-06" />
+            <milestone status="notstarted" planned="2027-09-07" />
+            <milestone status="notstarted" planned="2027-09-08" />
+            <fddi:progress completion="67" count="1" status="underway" />
+          </feature>
+          <feature seq="119">
+            <name>User can purchase products directly from social media posts (social commerce)</name>
+            <initials>FF</initials>
+            <milestone status="underway" planned="2027-09-09" />
+            <milestone status="underway" planned="2027-09-10" />
+            <milestone status="notstarted" planned="2027-09-11" />
+            <milestone status="notstarted" planned="2027-09-12" />
+            <milestone status="notstarted" planned="2027-09-13" />
+            <milestone status="notstarted" planned="2027-09-14" />
+            <fddi:progress completion="62" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp7">
+      <name>Integrations</name>
+      <info>
+        <subjectName>System</subjectName>
+        <activityName>Third-Party Integrations</activityName>
+        <featureName>Integration Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub7">
+        <prefix>INT</prefix>
+        <name>External System Connectivity</name>
+        <activity id="act14">
+          <name>Payment and Shipping</name>
+          <initials>GG</initials>
+          <feature seq="120">
+            <name>User can use voice commands to search for products and place orders</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-09-15" />
+            <milestone status="notstarted" planned="2027-09-16" />
+            <milestone status="notstarted" planned="2027-09-17" />
+            <milestone status="notstarted" planned="2027-09-18" />
+            <milestone status="notstarted" planned="2027-09-19" />
+            <milestone status="notstarted" planned="2027-09-20" />
+            <fddi:progress completion="57" count="1" status="notstarted" />
+          </feature>
+          <feature seq="121">
+            <name>The website is accessible to users with disabilities (WCAG compliance)</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-09-21" />
+            <milestone status="complete" planned="2027-09-22" />
+            <milestone status="complete" planned="2027-09-23" />
+            <milestone status="underway" planned="2027-09-24" />
+            <milestone status="notstarted" planned="2027-09-25" />
+            <milestone status="notstarted" planned="2027-09-26" />
+            <fddi:progress completion="66" count="1" status="underway" />
+          </feature>
+          <feature seq="122">
+            <name>The platform can be localized to different languages and currencies</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-09-27" />
+            <milestone status="underway" planned="2027-09-28" />
+            <milestone status="notstarted" planned="2027-09-29" />
+            <milestone status="notstarted" planned="2027-09-30" />
+            <milestone status="notstarted" planned="2027-10-01" />
+            <milestone status="notstarted" planned="2027-10-02" />
+            <fddi:progress completion="61" count="1" status="underway" />
+          </feature>
+          <feature seq="123">
+            <name>Admin can manage localizations</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-10-03" />
+            <milestone status="notstarted" planned="2027-10-04" />
+            <milestone status="notstarted" planned="2027-10-05" />
+            <milestone status="notstarted" planned="2027-10-06" />
+            <milestone status="notstarted" planned="2027-10-07" />
+            <milestone status="notstarted" planned="2027-10-08" />
+            <fddi:progress completion="56" count="1" status="notstarted" />
+          </feature>
+          <feature seq="124">
+            <name>The platform can handle high traffic loads (performance and scalability)</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-10-09" />
+            <milestone status="complete" planned="2027-10-10" />
+            <milestone status="complete" planned="2027-10-11" />
+            <milestone status="underway" planned="2027-10-12" />
+            <milestone status="notstarted" planned="2027-10-13" />
+            <milestone status="notstarted" planned="2027-10-14" />
+            <fddi:progress completion="66" count="1" status="underway" />
+          </feature>
+          <feature seq="125">
+            <name>The platform is secure against common web vulnerabilities (OWASP Top 10)</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-10-15" />
+            <milestone status="underway" planned="2027-10-16" />
+            <milestone status="notstarted" planned="2027-10-17" />
+            <milestone status="notstarted" planned="2027-10-18" />
+            <milestone status="notstarted" planned="2027-10-19" />
+            <milestone status="notstarted" planned="2027-10-20" />
+            <fddi:progress completion="61" count="1" status="underway" />
+          </feature>
+          <feature seq="126">
+            <name>The platform has a robust data backup and recovery plan</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-10-21" />
+            <milestone status="notstarted" planned="2027-10-22" />
+            <milestone status="notstarted" planned="2027-10-23" />
+            <milestone status="notstarted" planned="2027-10-24" />
+            <milestone status="notstarted" planned="2027-10-25" />
+            <milestone status="notstarted" planned="2027-10-26" />
+            <fddi:progress completion="55" count="1" status="notstarted" />
+          </feature>
+          <feature seq="127">
+            <name>Admin can see a dashboard with key performance indicators (KPIs)</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-10-27" />
+            <milestone status="complete" planned="2027-10-28" />
+            <milestone status="complete" planned="2027-10-29" />
+            <milestone status="underway" planned="2027-10-30" />
+            <milestone status="notstarted" planned="2027-10-31" />
+            <milestone status="notstarted" planned="2027-11-01" />
+            <fddi:progress completion="65" count="1" status="underway" />
+          </feature>
+          <feature seq="128">
+            <name>Admin can manage content pages (About Us, Contact Us, etc.)</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-11-02" />
+            <milestone status="underway" planned="2027-11-03" />
+            <milestone status="notstarted" planned="2027-11-04" />
+            <milestone status="notstarted" planned="2027-11-05" />
+            <milestone status="notstarted" planned="2027-11-06" />
+            <milestone status="notstarted" planned="2027-11-07" />
+            <fddi:progress completion="60" count="1" status="underway" />
+          </feature>
+          <feature seq="129">
+            <name>Admin can manage the navigation menus</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-11-08" />
+            <milestone status="notstarted" planned="2027-11-09" />
+            <milestone status="notstarted" planned="2027-11-10" />
+            <milestone status="notstarted" planned="2027-11-11" />
+            <milestone status="notstarted" planned="2027-11-12" />
+            <milestone status="notstarted" planned="2027-11-13" />
+            <fddi:progress completion="55" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act15">
+          <name>Analytics and Marketing</name>
+          <initials>GG</initials>
+          <feature seq="130">
+            <name>Admin can manage the homepage layout</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-11-14" />
+            <milestone status="complete" planned="2027-11-15" />
+            <milestone status="complete" planned="2027-11-16" />
+            <milestone status="underway" planned="2027-11-17" />
+            <milestone status="notstarted" planned="2027-11-18" />
+            <milestone status="notstarted" planned="2027-11-19" />
+            <fddi:progress completion="65" count="1" status="underway" />
+          </feature>
+          <feature seq="131">
+            <name>User can sign up for an affiliate program</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-11-20" />
+            <milestone status="underway" planned="2027-11-21" />
+            <milestone status="notstarted" planned="2027-11-22" />
+            <milestone status="notstarted" planned="2027-11-23" />
+            <milestone status="notstarted" planned="2027-11-24" />
+            <milestone status="notstarted" planned="2027-11-25" />
+            <fddi:progress completion="59" count="1" status="underway" />
+          </feature>
+          <feature seq="132">
+            <name>User can get a unique referral link and track their commissions</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-11-26" />
+            <milestone status="notstarted" planned="2027-11-27" />
+            <milestone status="notstarted" planned="2027-11-28" />
+            <milestone status="notstarted" planned="2027-11-29" />
+            <milestone status="notstarted" planned="2027-11-30" />
+            <milestone status="notstarted" planned="2027-12-01" />
+            <fddi:progress completion="54" count="1" status="notstarted" />
+          </feature>
+          <feature seq="133">
+            <name>Admin can manage the affiliate program and payouts</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-12-02" />
+            <milestone status="complete" planned="2027-12-03" />
+            <milestone status="complete" planned="2027-12-04" />
+            <milestone status="underway" planned="2027-12-05" />
+            <milestone status="notstarted" planned="2027-12-06" />
+            <milestone status="notstarted" planned="2027-12-07" />
+            <fddi:progress completion="64" count="1" status="underway" />
+          </feature>
+          <feature seq="134">
+            <name>User can see the carbon footprint of their order</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-12-08" />
+            <milestone status="underway" planned="2027-12-09" />
+            <milestone status="notstarted" planned="2027-12-10" />
+            <milestone status="notstarted" planned="2027-12-11" />
+            <milestone status="notstarted" planned="2027-12-12" />
+            <milestone status="notstarted" planned="2027-12-13" />
+            <fddi:progress completion="59" count="1" status="underway" />
+          </feature>
+          <feature seq="135">
+            <name>User can opt for carbon-neutral shipping</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2027-12-14" />
+            <milestone status="notstarted" planned="2027-12-15" />
+            <milestone status="notstarted" planned="2027-12-16" />
+            <milestone status="notstarted" planned="2027-12-17" />
+            <milestone status="notstarted" planned="2027-12-18" />
+            <milestone status="notstarted" planned="2027-12-19" />
+            <fddi:progress completion="54" count="1" status="notstarted" />
+          </feature>
+          <feature seq="136">
+            <name>The platform uses sustainable and ethical sourcing information for products</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2027-12-20" />
+            <milestone status="complete" planned="2027-12-21" />
+            <milestone status="complete" planned="2027-12-22" />
+            <milestone status="underway" planned="2027-12-23" />
+            <milestone status="notstarted" planned="2027-12-24" />
+            <milestone status="notstarted" planned="2027-12-25" />
+            <fddi:progress completion="63" count="1" status="underway" />
+          </feature>
+          <feature seq="137">
+            <name>User can filter products by sustainability attributes</name>
+            <initials>GG</initials>
+            <milestone status="underway" planned="2027-12-26" />
+            <milestone status="underway" planned="2027-12-27" />
+            <milestone status="notstarted" planned="2027-12-28" />
+            <milestone status="notstarted" planned="2027-12-29" />
+            <milestone status="notstarted" planned="2027-12-30" />
+            <milestone status="notstarted" planned="2027-12-31" />
+            <fddi:progress completion="58" count="1" status="underway" />
+          </feature>
+          <feature seq="138">
+            <name>User can trade in old products for store credit</name>
+            <initials>GG</initials>
+            <milestone status="notstarted" planned="2028-01-01" />
+            <milestone status="notstarted" planned="2028-01-02" />
+            <milestone status="notstarted" planned="2028-01-03" />
+            <milestone status="notstarted" planned="2028-01-04" />
+            <milestone status="notstarted" planned="2028-01-05" />
+            <milestone status="notstarted" planned="2028-01-06" />
+            <fddi:progress completion="53" count="1" status="notstarted" />
+          </feature>
+          <feature seq="139">
+            <name>Admin can manage the trade-in program</name>
+            <initials>GG</initials>
+            <milestone status="complete" planned="2028-01-07" />
+            <milestone status="complete" planned="2028-01-08" />
+            <milestone status="complete" planned="2028-01-09" />
+            <milestone status="underway" planned="2028-01-10" />
+            <milestone status="notstarted" planned="2028-01-11" />
+            <milestone status="notstarted" planned="2028-01-12" />
+            <fddi:progress completion="63" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp8">
+      <name>Advanced Features</name>
+      <info>
+        <subjectName>Feature</subjectName>
+        <activityName>Advanced User Features</activityName>
+        <featureName>Advanced Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub8">
+        <prefix>ADV</prefix>
+        <name>Enhanced User Experience</name>
+        <activity id="act16">
+          <name>Personalization</name>
+          <initials>HH</initials>
+          <feature seq="140">
+            <name>User can create a business account with multiple users</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-01-13" />
+            <milestone status="underway" planned="2028-01-14" />
+            <milestone status="notstarted" planned="2028-01-15" />
+            <milestone status="notstarted" planned="2028-01-16" />
+            <milestone status="notstarted" planned="2028-01-17" />
+            <milestone status="notstarted" planned="2028-01-18" />
+            <fddi:progress completion="58" count="1" status="underway" />
+          </feature>
+          <feature seq="141">
+            <name>Business accounts have different pricing and payment options</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-01-19" />
+            <milestone status="notstarted" planned="2028-01-20" />
+            <milestone status="notstarted" planned="2028-01-21" />
+            <milestone status="notstarted" planned="2028-01-22" />
+            <milestone status="notstarted" planned="2028-01-23" />
+            <milestone status="notstarted" planned="2028-01-24" />
+            <fddi:progress completion="52" count="1" status="notstarted" />
+          </feature>
+          <feature seq="142">
+            <name>Admin can manage business accounts and their users</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-01-25" />
+            <milestone status="complete" planned="2028-01-26" />
+            <milestone status="complete" planned="2028-01-27" />
+            <milestone status="underway" planned="2028-01-28" />
+            <milestone status="notstarted" planned="2028-01-29" />
+            <milestone status="notstarted" planned="2028-01-30" />
+            <fddi:progress completion="62" count="1" status="underway" />
+          </feature>
+          <feature seq="143">
+            <name>User can request a quote for a bulk order</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-01-31" />
+            <milestone status="underway" planned="2028-02-01" />
+            <milestone status="notstarted" planned="2028-02-02" />
+            <milestone status="notstarted" planned="2028-02-03" />
+            <milestone status="notstarted" planned="2028-02-04" />
+            <milestone status="notstarted" planned="2028-02-05" />
+            <fddi:progress completion="57" count="1" status="underway" />
+          </feature>
+          <feature seq="144">
+            <name>Admin can create and send quotes for bulk orders</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-02-06" />
+            <milestone status="notstarted" planned="2028-02-07" />
+            <milestone status="notstarted" planned="2028-02-08" />
+            <milestone status="notstarted" planned="2028-02-09" />
+            <milestone status="notstarted" planned="2028-02-10" />
+            <milestone status="notstarted" planned="2028-02-11" />
+            <fddi:progress completion="52" count="1" status="notstarted" />
+          </feature>
+          <feature seq="145">
+            <name>User can see different prices based on their customer group</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-02-12" />
+            <milestone status="complete" planned="2028-02-13" />
+            <milestone status="complete" planned="2028-02-14" />
+            <milestone status="underway" planned="2028-02-15" />
+            <milestone status="notstarted" planned="2028-02-16" />
+            <milestone status="notstarted" planned="2028-02-17" />
+            <fddi:progress completion="62" count="1" status="underway" />
+          </feature>
+          <feature seq="146">
+            <name>Admin can manage customer groups and their pricing rules</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-02-18" />
+            <milestone status="underway" planned="2028-02-19" />
+            <milestone status="notstarted" planned="2028-02-20" />
+            <milestone status="notstarted" planned="2028-02-21" />
+            <milestone status="notstarted" planned="2028-02-22" />
+            <milestone status="notstarted" planned="2028-02-23" />
+            <fddi:progress completion="56" count="1" status="underway" />
+          </feature>
+          <feature seq="147">
+            <name>The platform can integrate with enterprise resource planning (ERP) systems</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-02-24" />
+            <milestone status="notstarted" planned="2028-02-25" />
+            <milestone status="notstarted" planned="2028-02-26" />
+            <milestone status="notstarted" planned="2028-02-27" />
+            <milestone status="notstarted" planned="2028-02-28" />
+            <milestone status="notstarted" planned="2028-02-29" />
+            <fddi:progress completion="51" count="1" status="notstarted" />
+          </feature>
+          <feature seq="148">
+            <name>The platform can integrate with customer relationship management (CRM) systems</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-03-01" />
+            <milestone status="complete" planned="2028-03-02" />
+            <milestone status="complete" planned="2028-03-03" />
+            <milestone status="underway" planned="2028-03-04" />
+            <milestone status="notstarted" planned="2028-03-05" />
+            <milestone status="notstarted" planned="2028-03-06" />
+            <fddi:progress completion="61" count="1" status="underway" />
+          </feature>
+          <feature seq="149">
+            <name>The platform can integrate with accounting software</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-03-07" />
+            <milestone status="underway" planned="2028-03-08" />
+            <milestone status="notstarted" planned="2028-03-09" />
+            <milestone status="notstarted" planned="2028-03-10" />
+            <milestone status="notstarted" planned="2028-03-11" />
+            <milestone status="notstarted" planned="2028-03-12" />
+            <fddi:progress completion="56" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act17">
+          <name>Social and Community</name>
+          <initials>HH</initials>
+          <feature seq="150">
+            <name>The platform can integrate with marketing automation tools</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-03-13" />
+            <milestone status="notstarted" planned="2028-03-14" />
+            <milestone status="notstarted" planned="2028-03-15" />
+            <milestone status="notstarted" planned="2028-03-16" />
+            <milestone status="notstarted" planned="2028-03-17" />
+            <milestone status="notstarted" planned="2028-03-18" />
+            <fddi:progress completion="51" count="1" status="notstarted" />
+          </feature>
+          <feature seq="151">
+            <name>The platform can integrate with third-party logistics (3PL) providers</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-03-19" />
+            <milestone status="complete" planned="2028-03-20" />
+            <milestone status="complete" planned="2028-03-21" />
+            <milestone status="underway" planned="2028-03-22" />
+            <milestone status="notstarted" planned="2028-03-23" />
+            <milestone status="notstarted" planned="2028-03-24" />
+            <fddi:progress completion="60" count="1" status="underway" />
+          </feature>
+          <feature seq="152">
+            <name>The platform has a marketplace feature where multiple vendors can sell products</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-03-25" />
+            <milestone status="underway" planned="2028-03-26" />
+            <milestone status="notstarted" planned="2028-03-27" />
+            <milestone status="notstarted" planned="2028-03-28" />
+            <milestone status="notstarted" planned="2028-03-29" />
+            <milestone status="notstarted" planned="2028-03-30" />
+            <fddi:progress completion="55" count="1" status="underway" />
+          </feature>
+          <feature seq="153">
+            <name>Vendors can manage their own products, orders, and shipments</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-03-31" />
+            <milestone status="notstarted" planned="2028-04-01" />
+            <milestone status="notstarted" planned="2028-04-02" />
+            <milestone status="notstarted" planned="2028-04-03" />
+            <milestone status="notstarted" planned="2028-04-04" />
+            <milestone status="notstarted" planned="2028-04-05" />
+            <fddi:progress completion="50" count="1" status="notstarted" />
+          </feature>
+          <feature seq="154">
+            <name>Admin can manage vendors and their commissions</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-04-06" />
+            <milestone status="complete" planned="2028-04-07" />
+            <milestone status="complete" planned="2028-04-08" />
+            <milestone status="underway" planned="2028-04-09" />
+            <milestone status="notstarted" planned="2028-04-10" />
+            <milestone status="notstarted" planned="2028-04-11" />
+            <fddi:progress completion="60" count="1" status="underway" />
+          </feature>
+          <feature seq="155">
+            <name>User can see and compare products from different vendors</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-04-12" />
+            <milestone status="underway" planned="2028-04-13" />
+            <milestone status="notstarted" planned="2028-04-14" />
+            <milestone status="notstarted" planned="2028-04-15" />
+            <milestone status="notstarted" planned="2028-04-16" />
+            <milestone status="notstarted" planned="2028-04-17" />
+            <fddi:progress completion="55" count="1" status="underway" />
+          </feature>
+          <feature seq="156">
+            <name>User can leave reviews for vendors</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-04-18" />
+            <milestone status="notstarted" planned="2028-04-19" />
+            <milestone status="notstarted" planned="2028-04-20" />
+            <milestone status="notstarted" planned="2028-04-21" />
+            <milestone status="notstarted" planned="2028-04-22" />
+            <milestone status="notstarted" planned="2028-04-23" />
+            <fddi:progress completion="49" count="1" status="notstarted" />
+          </feature>
+          <feature seq="157">
+            <name>The platform has a headless architecture, with a separate frontend and backend</name>
+            <initials>HH</initials>
+            <milestone status="complete" planned="2028-04-24" />
+            <milestone status="complete" planned="2028-04-25" />
+            <milestone status="complete" planned="2028-04-26" />
+            <milestone status="underway" planned="2028-04-27" />
+            <milestone status="notstarted" planned="2028-04-28" />
+            <milestone status="notstarted" planned="2028-04-29" />
+            <fddi:progress completion="59" count="1" status="underway" />
+          </feature>
+          <feature seq="158">
+            <name>The platform provides a set of APIs for developers to build custom applications</name>
+            <initials>HH</initials>
+            <milestone status="underway" planned="2028-04-30" />
+            <milestone status="underway" planned="2028-05-01" />
+            <milestone status="notstarted" planned="2028-05-02" />
+            <milestone status="notstarted" planned="2028-05-03" />
+            <milestone status="notstarted" planned="2028-05-04" />
+            <milestone status="notstarted" planned="2028-05-05" />
+            <fddi:progress completion="54" count="1" status="underway" />
+          </feature>
+          <feature seq="159">
+            <name>The platform has a developer portal with API documentation and support</name>
+            <initials>HH</initials>
+            <milestone status="notstarted" planned="2028-05-06" />
+            <milestone status="notstarted" planned="2028-05-07" />
+            <milestone status="notstarted" planned="2028-05-08" />
+            <milestone status="notstarted" planned="2028-05-09" />
+            <milestone status="notstarted" planned="2028-05-10" />
+            <milestone status="notstarted" planned="2028-05-11" />
+            <fddi:progress completion="49" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp9">
+      <name>B2B and Enterprise</name>
+      <info>
+        <subjectName>Business</subjectName>
+        <activityName>B2B Operations</activityName>
+        <featureName>B2B Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub9">
+        <prefix>B2B</prefix>
+        <name>Business Customer Management</name>
+        <activity id="act18">
+          <name>Business Accounts</name>
+          <initials>II</initials>
+          <feature seq="160">
+            <name>The platform is built on a microservices architecture</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-05-12" />
+            <milestone status="complete" planned="2028-05-13" />
+            <milestone status="complete" planned="2028-05-14" />
+            <milestone status="underway" planned="2028-05-15" />
+            <milestone status="notstarted" planned="2028-05-16" />
+            <milestone status="notstarted" planned="2028-05-17" />
+            <fddi:progress completion="59" count="1" status="underway" />
+          </feature>
+          <feature seq="161">
+            <name>The platform uses a containerization and orchestration system (Docker, Kubernetes)</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-05-18" />
+            <milestone status="underway" planned="2028-05-19" />
+            <milestone status="notstarted" planned="2028-05-20" />
+            <milestone status="notstarted" planned="2028-05-21" />
+            <milestone status="notstarted" planned="2028-05-22" />
+            <milestone status="notstarted" planned="2028-05-23" />
+            <fddi:progress completion="53" count="1" status="underway" />
+          </feature>
+          <feature seq="162">
+            <name>The platform has a continuous integration and continuous delivery (CI/CD) pipeline</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-05-24" />
+            <milestone status="notstarted" planned="2028-05-25" />
+            <milestone status="notstarted" planned="2028-05-26" />
+            <milestone status="notstarted" planned="2028-05-27" />
+            <milestone status="notstarted" planned="2028-05-28" />
+            <milestone status="notstarted" planned="2028-05-29" />
+            <fddi:progress completion="48" count="1" status="notstarted" />
+          </feature>
+          <feature seq="163">
+            <name>The platform has a comprehensive monitoring and logging system</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-05-30" />
+            <milestone status="complete" planned="2028-05-31" />
+            <milestone status="complete" planned="2028-06-01" />
+            <milestone status="underway" planned="2028-06-02" />
+            <milestone status="notstarted" planned="2028-06-03" />
+            <milestone status="notstarted" planned="2028-06-04" />
+            <fddi:progress completion="58" count="1" status="underway" />
+          </feature>
+          <feature seq="164">
+            <name>The platform has a disaster recovery plan</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-06-05" />
+            <milestone status="underway" planned="2028-06-06" />
+            <milestone status="notstarted" planned="2028-06-07" />
+            <milestone status="notstarted" planned="2028-06-08" />
+            <milestone status="notstarted" planned="2028-06-09" />
+            <milestone status="notstarted" planned="2028-06-10" />
+            <fddi:progress completion="53" count="1" status="underway" />
+          </feature>
+          <feature seq="165">
+            <name>The platform has a data warehouse for business intelligence and analytics</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-06-11" />
+            <milestone status="notstarted" planned="2028-06-12" />
+            <milestone status="notstarted" planned="2028-06-13" />
+            <milestone status="notstarted" planned="2028-06-14" />
+            <milestone status="notstarted" planned="2028-06-15" />
+            <milestone status="notstarted" planned="2028-06-16" />
+            <fddi:progress completion="48" count="1" status="notstarted" />
+          </feature>
+          <feature seq="166">
+            <name>The platform uses machine learning for product recommendations and fraud detection</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-06-17" />
+            <milestone status="complete" planned="2028-06-18" />
+            <milestone status="complete" planned="2028-06-19" />
+            <milestone status="underway" planned="2028-06-20" />
+            <milestone status="notstarted" planned="2028-06-21" />
+            <milestone status="notstarted" planned="2028-06-22" />
+            <fddi:progress completion="57" count="1" status="underway" />
+          </feature>
+          <feature seq="167">
+            <name>The platform has a/b testing capabilities for trying out new features</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-06-23" />
+            <milestone status="underway" planned="2028-06-24" />
+            <milestone status="notstarted" planned="2028-06-25" />
+            <milestone status="notstarted" planned="2028-06-26" />
+            <milestone status="notstarted" planned="2028-06-27" />
+            <milestone status="notstarted" planned="2028-06-28" />
+            <fddi:progress completion="52" count="1" status="underway" />
+          </feature>
+          <feature seq="168">
+            <name>The platform has a feature flagging system for rolling out new features gradually</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-06-29" />
+            <milestone status="notstarted" planned="2028-06-30" />
+            <milestone status="notstarted" planned="2028-07-01" />
+            <milestone status="notstarted" planned="2028-07-02" />
+            <milestone status="notstarted" planned="2028-07-03" />
+            <milestone status="notstarted" planned="2028-07-04" />
+            <fddi:progress completion="47" count="1" status="notstarted" />
+          </feature>
+          <feature seq="169">
+            <name>The platform has a bug tracking system for reporting and managing issues</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-07-05" />
+            <milestone status="complete" planned="2028-07-06" />
+            <milestone status="complete" planned="2028-07-07" />
+            <milestone status="underway" planned="2028-07-08" />
+            <milestone status="notstarted" planned="2028-07-09" />
+            <milestone status="notstarted" planned="2028-07-10" />
+            <fddi:progress completion="57" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act19">
+          <name>Bulk Ordering and Quotes</name>
+          <initials>II</initials>
+          <feature seq="170">
+            <name>The platform has a knowledge base for internal documentation</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-07-11" />
+            <milestone status="underway" planned="2028-07-12" />
+            <milestone status="notstarted" planned="2028-07-13" />
+            <milestone status="notstarted" planned="2028-07-14" />
+            <milestone status="notstarted" planned="2028-07-15" />
+            <milestone status="notstarted" planned="2028-07-16" />
+            <fddi:progress completion="52" count="1" status="underway" />
+          </feature>
+          <feature seq="171">
+            <name>The platform has a status page for communicating service availability to users</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-07-17" />
+            <milestone status="notstarted" planned="2028-07-18" />
+            <milestone status="notstarted" planned="2028-07-19" />
+            <milestone status="notstarted" planned="2028-07-20" />
+            <milestone status="notstarted" planned="2028-07-21" />
+            <milestone status="notstarted" planned="2028-07-22" />
+            <fddi:progress completion="46" count="1" status="notstarted" />
+          </feature>
+          <feature seq="172">
+            <name>The platform has a public roadmap for sharing future plans with users</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-07-23" />
+            <milestone status="complete" planned="2028-07-24" />
+            <milestone status="complete" planned="2028-07-25" />
+            <milestone status="underway" planned="2028-07-26" />
+            <milestone status="notstarted" planned="2028-07-27" />
+            <milestone status="notstarted" planned="2028-07-28" />
+            <fddi:progress completion="56" count="1" status="underway" />
+          </feature>
+          <feature seq="173">
+            <name>The platform has a community forum for users to interact with each other and the development team</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-07-29" />
+            <milestone status="underway" planned="2028-07-30" />
+            <milestone status="notstarted" planned="2028-07-31" />
+            <milestone status="notstarted" planned="2028-08-01" />
+            <milestone status="notstarted" planned="2028-08-02" />
+            <milestone status="notstarted" planned="2028-08-03" />
+            <fddi:progress completion="51" count="1" status="underway" />
+          </feature>
+          <feature seq="174">
+            <name>The platform supports blue-green deployments</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-08-04" />
+            <milestone status="notstarted" planned="2028-08-05" />
+            <milestone status="notstarted" planned="2028-08-06" />
+            <milestone status="notstarted" planned="2028-08-07" />
+            <milestone status="notstarted" planned="2028-08-08" />
+            <milestone status="notstarted" planned="2028-08-09" />
+            <fddi:progress completion="46" count="1" status="notstarted" />
+          </feature>
+          <feature seq="175">
+            <name>Admin can schedule maintenance windows</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-08-10" />
+            <milestone status="complete" planned="2028-08-11" />
+            <milestone status="complete" planned="2028-08-12" />
+            <milestone status="underway" planned="2028-08-13" />
+            <milestone status="notstarted" planned="2028-08-14" />
+            <milestone status="notstarted" planned="2028-08-15" />
+            <fddi:progress completion="56" count="1" status="underway" />
+          </feature>
+          <feature seq="176">
+            <name>System automatically scales based on load</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-08-16" />
+            <milestone status="underway" planned="2028-08-17" />
+            <milestone status="notstarted" planned="2028-08-18" />
+            <milestone status="notstarted" planned="2028-08-19" />
+            <milestone status="notstarted" planned="2028-08-20" />
+            <milestone status="notstarted" planned="2028-08-21" />
+            <fddi:progress completion="50" count="1" status="underway" />
+          </feature>
+          <feature seq="177">
+            <name>Platform supports multi-region deployment</name>
+            <initials>II</initials>
+            <milestone status="notstarted" planned="2028-08-22" />
+            <milestone status="notstarted" planned="2028-08-23" />
+            <milestone status="notstarted" planned="2028-08-24" />
+            <milestone status="notstarted" planned="2028-08-25" />
+            <milestone status="notstarted" planned="2028-08-26" />
+            <milestone status="notstarted" planned="2028-08-27" />
+            <fddi:progress completion="45" count="1" status="notstarted" />
+          </feature>
+          <feature seq="178">
+            <name>Data is encrypted at rest</name>
+            <initials>II</initials>
+            <milestone status="complete" planned="2028-08-28" />
+            <milestone status="complete" planned="2028-08-29" />
+            <milestone status="complete" planned="2028-08-30" />
+            <milestone status="underway" planned="2028-08-31" />
+            <milestone status="notstarted" planned="2028-09-01" />
+            <milestone status="notstarted" planned="2028-09-02" />
+            <fddi:progress completion="55" count="1" status="underway" />
+          </feature>
+          <feature seq="179">
+            <name>Users can download their data (GDPR)</name>
+            <initials>II</initials>
+            <milestone status="underway" planned="2028-09-03" />
+            <milestone status="underway" planned="2028-09-04" />
+            <milestone status="notstarted" planned="2028-09-05" />
+            <milestone status="notstarted" planned="2028-09-06" />
+            <milestone status="notstarted" planned="2028-09-07" />
+            <milestone status="notstarted" planned="2028-09-08" />
+            <fddi:progress completion="50" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:aspect id="asp10">
+      <name>Platform and Infrastructure</name>
+      <info>
+        <subjectName>Platform</subjectName>
+        <activityName>System Architecture</activityName>
+        <featureName>Platform Feature</featureName>
+        <milestoneName>Development Milestone</milestoneName>
+        <milestoneInfo effort="1">
+          <name>Domain Walkthrough</name>
+        </milestoneInfo>
+        <milestoneInfo effort="40">
+          <name>Design</name>
+        </milestoneInfo>
+        <milestoneInfo effort="3">
+          <name>Design Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="45">
+          <name>Code</name>
+        </milestoneInfo>
+        <milestoneInfo effort="10">
+          <name>Code Inspection</name>
+        </milestoneInfo>
+        <milestoneInfo effort="1">
+          <name>Promote to Build</name>
+        </milestoneInfo>
+      </info>
+      <subject id="sub10">
+        <prefix>PLT</prefix>
+        <name>Core Infrastructure</name>
+        <activity id="act20">
+          <name>Architecture and Scalability</name>
+          <initials>JJ</initials>
+          <feature seq="180">
+            <name>System purges inactive accounts after retention period</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-09-09" />
+            <milestone status="notstarted" planned="2028-09-10" />
+            <milestone status="notstarted" planned="2028-09-11" />
+            <milestone status="notstarted" planned="2028-09-12" />
+            <milestone status="notstarted" planned="2028-09-13" />
+            <milestone status="notstarted" planned="2028-09-14" />
+            <fddi:progress completion="45" count="1" status="notstarted" />
+          </feature>
+          <feature seq="181">
+            <name>Admin can configure password policies</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-09-15" />
+            <milestone status="complete" planned="2028-09-16" />
+            <milestone status="complete" planned="2028-09-17" />
+            <milestone status="underway" planned="2028-09-18" />
+            <milestone status="notstarted" planned="2028-09-19" />
+            <milestone status="notstarted" planned="2028-09-20" />
+            <fddi:progress completion="54" count="1" status="underway" />
+          </feature>
+          <feature seq="182">
+            <name>Platform supports SSO via SAML</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-09-21" />
+            <milestone status="underway" planned="2028-09-22" />
+            <milestone status="notstarted" planned="2028-09-23" />
+            <milestone status="notstarted" planned="2028-09-24" />
+            <milestone status="notstarted" planned="2028-09-25" />
+            <milestone status="notstarted" planned="2028-09-26" />
+            <fddi:progress completion="49" count="1" status="underway" />
+          </feature>
+          <feature seq="183">
+            <name>System detects and blocks suspicious logins</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-09-27" />
+            <milestone status="notstarted" planned="2028-09-28" />
+            <milestone status="notstarted" planned="2028-09-29" />
+            <milestone status="notstarted" planned="2028-09-30" />
+            <milestone status="notstarted" planned="2028-10-01" />
+            <milestone status="notstarted" planned="2028-10-02" />
+            <fddi:progress completion="44" count="1" status="notstarted" />
+          </feature>
+          <feature seq="184">
+            <name>Users can enable biometric authentication (mobile app)</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-10-03" />
+            <milestone status="complete" planned="2028-10-04" />
+            <milestone status="complete" planned="2028-10-05" />
+            <milestone status="underway" planned="2028-10-06" />
+            <milestone status="notstarted" planned="2028-10-07" />
+            <milestone status="notstarted" planned="2028-10-08" />
+            <fddi:progress completion="54" count="1" status="underway" />
+          </feature>
+          <feature seq="185">
+            <name>Admin can view API usage metrics</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-10-09" />
+            <milestone status="underway" planned="2028-10-10" />
+            <milestone status="notstarted" planned="2028-10-11" />
+            <milestone status="notstarted" planned="2028-10-12" />
+            <milestone status="notstarted" planned="2028-10-13" />
+            <milestone status="notstarted" planned="2028-10-14" />
+            <fddi:progress completion="49" count="1" status="underway" />
+          </feature>
+          <feature seq="186">
+            <name>Developers can rotate API keys</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-10-15" />
+            <milestone status="notstarted" planned="2028-10-16" />
+            <milestone status="notstarted" planned="2028-10-17" />
+            <milestone status="notstarted" planned="2028-10-18" />
+            <milestone status="notstarted" planned="2028-10-19" />
+            <milestone status="notstarted" planned="2028-10-20" />
+            <fddi:progress completion="43" count="1" status="notstarted" />
+          </feature>
+          <feature seq="187">
+            <name>System archives orders older than a retention threshold</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-10-21" />
+            <milestone status="complete" planned="2028-10-22" />
+            <milestone status="complete" planned="2028-10-23" />
+            <milestone status="underway" planned="2028-10-24" />
+            <milestone status="notstarted" planned="2028-10-25" />
+            <milestone status="notstarted" planned="2028-10-26" />
+            <fddi:progress completion="53" count="1" status="underway" />
+          </feature>
+          <feature seq="188">
+            <name>Admin can export audit logs</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-10-27" />
+            <milestone status="underway" planned="2028-10-28" />
+            <milestone status="notstarted" planned="2028-10-29" />
+            <milestone status="notstarted" planned="2028-10-30" />
+            <milestone status="notstarted" planned="2028-10-31" />
+            <milestone status="notstarted" planned="2028-11-01" />
+            <fddi:progress completion="48" count="1" status="underway" />
+          </feature>
+          <feature seq="189">
+            <name>Platform provides webhook management UI</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-11-02" />
+            <milestone status="notstarted" planned="2028-11-03" />
+            <milestone status="notstarted" planned="2028-11-04" />
+            <milestone status="notstarted" planned="2028-11-05" />
+            <milestone status="notstarted" planned="2028-11-06" />
+            <milestone status="notstarted" planned="2028-11-07" />
+            <fddi:progress completion="43" count="1" status="notstarted" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <activity id="act21">
+          <name>Security and Compliance</name>
+          <initials>JJ</initials>
+          <feature seq="190">
+            <name>Users can manage notification preferences (email/SMS/push)</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-11-08" />
+            <milestone status="complete" planned="2028-11-09" />
+            <milestone status="complete" planned="2028-11-10" />
+            <milestone status="underway" planned="2028-11-11" />
+            <milestone status="notstarted" planned="2028-11-12" />
+            <milestone status="notstarted" planned="2028-11-13" />
+            <fddi:progress completion="53" count="1" status="underway" />
+          </feature>
+          <feature seq="191">
+            <name>System queues and retries failed outbound webhooks</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-11-14" />
+            <milestone status="underway" planned="2028-11-15" />
+            <milestone status="notstarted" planned="2028-11-16" />
+            <milestone status="notstarted" planned="2028-11-17" />
+            <milestone status="notstarted" planned="2028-11-18" />
+            <milestone status="notstarted" planned="2028-11-19" />
+            <fddi:progress completion="47" count="1" status="underway" />
+          </feature>
+          <feature seq="192">
+            <name>Admin can configure rate limits per API client</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-11-20" />
+            <milestone status="notstarted" planned="2028-11-21" />
+            <milestone status="notstarted" planned="2028-11-22" />
+            <milestone status="notstarted" planned="2028-11-23" />
+            <milestone status="notstarted" planned="2028-11-24" />
+            <milestone status="notstarted" planned="2028-11-25" />
+            <fddi:progress completion="42" count="1" status="notstarted" />
+          </feature>
+          <feature seq="193">
+            <name>Platform exposes health check endpoints</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-11-26" />
+            <milestone status="complete" planned="2028-11-27" />
+            <milestone status="complete" planned="2028-11-28" />
+            <milestone status="underway" planned="2028-11-29" />
+            <milestone status="notstarted" planned="2028-11-30" />
+            <milestone status="notstarted" planned="2028-12-01" />
+            <fddi:progress completion="52" count="1" status="underway" />
+          </feature>
+          <feature seq="194">
+            <name>System performs nightly data integrity checks</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-12-02" />
+            <milestone status="underway" planned="2028-12-03" />
+            <milestone status="notstarted" planned="2028-12-04" />
+            <milestone status="notstarted" planned="2028-12-05" />
+            <milestone status="notstarted" planned="2028-12-06" />
+            <milestone status="notstarted" planned="2028-12-07" />
+            <fddi:progress completion="47" count="1" status="underway" />
+          </feature>
+          <feature seq="195">
+            <name>Admin can acknowledge system alerts</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-12-08" />
+            <milestone status="notstarted" planned="2028-12-09" />
+            <milestone status="notstarted" planned="2028-12-10" />
+            <milestone status="notstarted" planned="2028-12-11" />
+            <milestone status="notstarted" planned="2028-12-12" />
+            <milestone status="notstarted" planned="2028-12-13" />
+            <fddi:progress completion="42" count="1" status="notstarted" />
+          </feature>
+          <feature seq="196">
+            <name>Platform supports custom domain mapping</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2028-12-14" />
+            <milestone status="complete" planned="2028-12-15" />
+            <milestone status="complete" planned="2028-12-16" />
+            <milestone status="underway" planned="2028-12-17" />
+            <milestone status="notstarted" planned="2028-12-18" />
+            <milestone status="notstarted" planned="2028-12-19" />
+            <fddi:progress completion="51" count="1" status="underway" />
+          </feature>
+          <feature seq="197">
+            <name>System validates schema for uploaded CSV imports</name>
+            <initials>JJ</initials>
+            <milestone status="underway" planned="2028-12-20" />
+            <milestone status="underway" planned="2028-12-21" />
+            <milestone status="notstarted" planned="2028-12-22" />
+            <milestone status="notstarted" planned="2028-12-23" />
+            <milestone status="notstarted" planned="2028-12-24" />
+            <milestone status="notstarted" planned="2028-12-25" />
+            <fddi:progress completion="46" count="1" status="underway" />
+          </feature>
+          <feature seq="198">
+            <name>Admin can define custom product attributes</name>
+            <initials>JJ</initials>
+            <milestone status="notstarted" planned="2028-12-26" />
+            <milestone status="notstarted" planned="2028-12-27" />
+            <milestone status="notstarted" planned="2028-12-28" />
+            <milestone status="notstarted" planned="2028-12-29" />
+            <milestone status="notstarted" planned="2028-12-30" />
+            <milestone status="notstarted" planned="2028-12-31" />
+            <fddi:progress completion="41" count="1" status="notstarted" />
+          </feature>
+          <feature seq="199">
+            <name>System provides sandbox mode for integrations</name>
+            <initials>JJ</initials>
+            <milestone status="complete" planned="2029-01-01" />
+            <milestone status="complete" planned="2029-01-02" />
+            <milestone status="complete" planned="2029-01-03" />
+            <milestone status="underway" planned="2029-01-04" />
+            <milestone status="notstarted" planned="2029-01-05" />
+            <milestone status="notstarted" planned="2029-01-06" />
+            <fddi:progress completion="51" count="1" status="underway" />
+          </feature>
+          <fddi:progress completion="60" count="1" status="underway" />
+        </activity>
+        <fddi:progress completion="55" count="1" status="underway" />
+      </subject>
+      <fddi:progress completion="50" count="1" status="underway" />
+    </fddi:aspect>
+    <fddi:progress completion="50" count="1" status="underway" />
+    <ext:workpackage xmlns:ext="net.sourceforge.fddtools.fddi.extension">
+      <name>CoreUserFeatures</name>
+      <initials>AA</initials>
+      <featureSeq>1</featureSeq>
+      <featureSeq>2</featureSeq>
+      <featureSeq>3</featureSeq>
+      <featureSeq>4</featureSeq>
+      <featureSeq>5</featureSeq>
+      <featureSeq>6</featureSeq>
+      <featureSeq>7</featureSeq>
+      <featureSeq>8</featureSeq>
+      <featureSeq>9</featureSeq>
+    </ext:workpackage>
+    <ext:workpackage xmlns:ext="net.sourceforge.fddtools.fddi.extension">
+      <name>ProductDiscovery</name>
+      <initials>BB</initials>
+      <featureSeq>10</featureSeq>
+      <featureSeq>11</featureSeq>
+      <featureSeq>12</featureSeq>
+      <featureSeq>13</featureSeq>
+      <featureSeq>14</featureSeq>
+      <featureSeq>15</featureSeq>
+      <featureSeq>16</featureSeq>
+      <featureSeq>17</featureSeq>
+      <featureSeq>18</featureSeq>
+      <featureSeq>19</featureSeq>
+      <featureSeq>20</featureSeq>
+      <featureSeq>21</featureSeq>
+      <featureSeq>22</featureSeq>
+      <featureSeq>23</featureSeq>
+      <featureSeq>24</featureSeq>
+      <featureSeq>25</featureSeq>
+      <featureSeq>26</featureSeq>
+      <featureSeq>27</featureSeq>
+      <featureSeq>28</featureSeq>
+      <featureSeq>29</featureSeq>
+    </ext:workpackage>
+    <ext:workpackage xmlns:ext="net.sourceforge.fddtools.fddi.extension">
+      <name>CheckoutFlow</name>
+      <initials>CC</initials>
+      <featureSeq>30</featureSeq>
+      <featureSeq>31</featureSeq>
+      <featureSeq>32</featureSeq>
+      <featureSeq>33</featureSeq>
+      <featureSeq>34</featureSeq>
+      <featureSeq>35</featureSeq>
+      <featureSeq>36</featureSeq>
+      <featureSeq>37</featureSeq>
+      <featureSeq>38</featureSeq>
+      <featureSeq>39</featureSeq>
+      <featureSeq>40</featureSeq>
+      <featureSeq>41</featureSeq>
+      <featureSeq>42</featureSeq>
+      <featureSeq>43</featureSeq>
+      <featureSeq>44</featureSeq>
+      <featureSeq>45</featureSeq>
+      <featureSeq>46</featureSeq>
+      <featureSeq>47</featureSeq>
+      <featureSeq>48</featureSeq>
+      <featureSeq>49</featureSeq>
+    </ext:workpackage>
+    <ext:workpackage xmlns:ext="net.sourceforge.fddtools.fddi.extension">
+      <name>PostPurchase</name>
+      <initials>DD</initials>
+      <featureSeq>50</featureSeq>
+      <featureSeq>51</featureSeq>
+      <featureSeq>52</featureSeq>
+      <featureSeq>53</featureSeq>
+      <featureSeq>54</featureSeq>
+      <featureSeq>55</featureSeq>
+      <featureSeq>56</featureSeq>
+      <featureSeq>57</featureSeq>
+      <featureSeq>58</featureSeq>
+      <featureSeq>59</featureSeq>
+      <featureSeq>60</featureSeq>
+      <featureSeq>61</featureSeq>
+      <featureSeq>62</featureSeq>
+      <featureSeq>63</featureSeq>
+      <featureSeq>64</featureSeq>
+      <featureSeq>65</featureSeq>
+      <featureSeq>66</featureSeq>
+      <featureSeq>67</featureSeq>
+      <featureSeq>68</featureSeq>
+      <featureSeq>69</featureSeq>
+    </ext:workpackage>
+    <ext:workpackage xmlns:ext="net.sourceforge.fddtools.fddi.extension">
+      <name>AdminTools</name>
+      <initials>FF</initials>
+      <featureSeq>90</featureSeq>
+      <featureSeq>91</featureSeq>
+      <featureSeq>92</featureSeq>
+      <featureSeq>93</featureSeq>
+      <featureSeq>94</featureSeq>
+      <featureSeq>95</featureSeq>
+      <featureSeq>96</featureSeq>
+      <featureSeq>97</featureSeq>
+      <featureSeq>98</featureSeq>
+      <featureSeq>99</featureSeq>
+      <featureSeq>100</featureSeq>
+      <featureSeq>101</featureSeq>
+      <featureSeq>102</featureSeq>
+      <featureSeq>103</featureSeq>
+      <featureSeq>104</featureSeq>
+      <featureSeq>105</featureSeq>
+      <featureSeq>106</featureSeq>
+      <featureSeq>107</featureSeq>
+      <featureSeq>108</featureSeq>
+      <featureSeq>109</featureSeq>
+      <featureSeq>110</featureSeq>
+      <featureSeq>111</featureSeq>
+      <featureSeq>112</featureSeq>
+      <featureSeq>113</featureSeq>
+      <featureSeq>114</featureSeq>
+      <featureSeq>115</featureSeq>
+      <featureSeq>116</featureSeq>
+      <featureSeq>117</featureSeq>
+      <featureSeq>118</featureSeq>
+      <featureSeq>119</featureSeq>
+    </ext:workpackage>
+  </fddi:project>
+  <fddi:progress completion="45" count="1" status="underway" />
+</fddi:program>

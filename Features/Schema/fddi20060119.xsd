@@ -1,298 +1,589 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 77;
+    objects = {
 
-<xsd:schema	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-			targetNamespace="http://www.nebulon.com/xml/2004/fddi"
-			xmlns:fddi="http://www.nebulon.com/xml/2004/fddi">
+/* Begin PBXContainerItemProxy section */
+        3D76EEFF2D38D272001EBCD3 /* PBXContainerItemProxy */ = {
+            isa = PBXContainerItemProxy;
+            containerPortal = 3D76EEE22D38D271001EBCD3 /* Project object */;
+            proxyType = 1;
+            remoteGlobalIDString = 3D76EEE92D38D271001EBCD3;
+            remoteInfo = Features;
+        };
+        3D76EF092D38D272001EBCD3 /* PBXContainerItemProxy */ = {
+            isa = PBXContainerItemProxy;
+            containerPortal = 3D76EEE22D38D271001EBCD3 /* Project object */;
+            proxyType = 1;
+            remoteGlobalIDString = 3D76EEE92D38D271001EBCD3;
+            remoteInfo = Features;
+        };
+/* End PBXContainerItemProxy section */
 
-  <xsd:annotation>
-    <xsd:documentation>
-      The FDD Interchange (FDDI) Schema.
-    </xsd:documentation>
-  </xsd:annotation>
+/* Begin PBXFileReference section */
+        3D76EEEA2D38D271001EBCD3 /* Features.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Features.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        3D76EEFE2D38D272001EBCD3 /* FeaturesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FeaturesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+        3D76EF082D38D272001EBCD3 /* FeaturesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FeaturesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
 
-  <xsd:attributeGroup name="baseAttrs">
-    <xsd:annotation>
-      <xsd:documentation>
-        Attributes common to all elements. Any element can have an optional 
-        "id" attribute.
-        
-    	The extension mechanism allows us to place arbitrary attributes on any
-        element, but they must come from a different namespace.
-      </xsd:documentation>
-    </xsd:annotation>
-  
-    <xsd:attribute name="id" type="xsd:ID" use="optional"/>
-    <xsd:anyAttribute namespace="##other" processContents="lax"/>
-  </xsd:attributeGroup>
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+        3D76EFDC2D38D6E1001EBCD3 /* Exceptions for "Features" folder in "Features" target */ = {
+            isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+            membershipExceptions = (
+                Info.plist,
+            );
+            target = 3D76EEE92D38D271001EBCD3 /* Features */;
+        };
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
-  <xsd:element name="program">
-    <xsd:annotation>
-      <xsd:documentation>
-        Programs are a way to aggregate Projects into a hierarchy. A program may
-        contain either some number of other programs or some number of projects
-        but not both.
-      
-        In additional it may contain an optional progress element and any
-        number of extension elements.
-      </xsd:documentation>
-    </xsd:annotation>
-    
-    <xsd:complexType>
-      <xsd:sequence>
-        <!-- Note: this changed from xsd:token to xsd:string -->
-        <xsd:element name="name" type="xsd:string" minOccurs="0" maxOccurs="1" />
-        
-        <xsd:choice>
-          <xsd:element ref="fddi:program" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:project" minOccurs="0" maxOccurs="unbounded" />
-        </xsd:choice>
-        
-        <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-        <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-      </xsd:sequence>
-      
-      <xsd:attributeGroup ref="fddi:baseAttrs"/>
-    </xsd:complexType>
-  </xsd:element>
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+        3D76EEEC2D38D271001EBCD3 /* Features */ = {
+            isa = PBXFileSystemSynchronizedRootGroup;
+            exceptions = (
+                3D76EFDC2D38D6E1001EBCD3 /* Exceptions for "Features" folder in "Features" target */,
+            );
+            path = Features;
+            sourceTree = "<group>";
+        };
+        3D76EF012D38D272001EBCD3 /* FeaturesTests */ = {
+            isa = PBXFileSystemSynchronizedRootGroup;
+            path = FeaturesTests;
+            sourceTree = "<group>";
+        };
+        3D76EF0B2D38D272001EBCD3 /* FeaturesUITests */ = {
+            isa = PBXFileSystemSynchronizedRootGroup;
+            path = FeaturesUITests;
+            sourceTree = "<group>";
+        };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
-  <xsd:element name="project">
-    <xsd:annotation>
-      <xsd:documentation>
-        A project is some number of aspects, where each aspect may be of a
-        different type. For example: UI, PD and SI aspects. It may also contain
-        an optional progress element and any number of extension elements.
-      </xsd:documentation>
-    </xsd:annotation>
-    
-    <xsd:complexType>
-        <xsd:sequence>
-          <!-- Note: this changed from xsd:token to xsd:string -->
-          <xsd:element name="name" type="xsd:string" />
-          <xsd:element ref="fddi:aspect" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-    </xsd:complexType>
-  </xsd:element>
+/* Begin PBXFrameworksBuildPhase section */
+        3D76EEE72D38D271001EBCD3 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                A1XMLBLD001 /* XMLCoder in Frameworks */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        3D76EEFB2D38D272001EBCD3 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        3D76EF052D38D272001EBCD3 /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXFrameworksBuildPhase section */
 
-  <xsd:element name="aspect">
-    <xsd:annotation>
-      <xsd:documentation>
-        Aspects are a "Feature Breakdown Structure" (FBS), which are a two-level
-        decomposed list of features and optionally the non-standard milestone
-        definitions to be used.
-        
-        It may also contain an optional progress element and any number of
-        extension elements.
-      </xsd:documentation>
-    </xsd:annotation>
-    
-    <xsd:complexType>
-        <xsd:sequence>
-          <!-- Note: this changed from xsd:token to xsd:string -->
-          <xsd:element name="name" type="xsd:string" />
-          <xsd:element name="info" type="fddi:aspectInfo" minOccurs="0" maxOccurs="1" />
-          <xsd:element name="subject" type="fddi:subject" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-    </xsd:complexType>
-  </xsd:element>
+/* Begin PBXGroup section */
+        3D76EEE12D38D271001EBCD3 = {
+            isa = PBXGroup;
+            children = (
+                3D76EEEC2D38D271001EBCD3 /* Features */,
+                3D76EF012D38D272001EBCD3 /* FeaturesTests */,
+                3D76EF0B2D38D272001EBCD3 /* FeaturesUITests */,
+                3D76EEEB2D38D271001EBCD3 /* Products */,
+            );
+            sourceTree = "<group>";
+        };
+        3D76EEEB2D38D271001EBCD3 /* Products */ = {
+            isa = PBXGroup;
+            children = (
+                3D76EEEA2D38D271001EBCD3 /* Features.app */,
+                3D76EEFE2D38D272001EBCD3 /* FeaturesTests.xctest */,
+                3D76EF082D38D272001EBCD3 /* FeaturesUITests.xctest */,
+            );
+            name = Products;
+            sourceTree = "<group>";
+        };
+/* End PBXGroup section */
 
-    <xsd:complexType name="aspectInfo">
-        <xsd:annotation>
-          <xsd:documentation>
-            An aspect description is the set of milestone definitions and the
-            names of key concepts: subject area, business activity, feature,
-            milestone.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="subjectName" type="xsd:token" />
-          <xsd:element name="activityName" type="xsd:token" />
-          <xsd:element name="featureName" type="xsd:token" />
-          <xsd:element name="milestoneName" type="xsd:token" />
-          
-          <xsd:element name="milestoneInfo" type="fddi:milestoneInfo" minOccurs="1" maxOccurs="unbounded" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
+/* Begin PBXNativeTarget section */
+        3D76EEE92D38D271001EBCD3 /* Features */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 3D76EF112D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "Features" */;
+            buildPhases = (
+                3D76EEE62D38D271001EBCD3 /* Sources */,
+                3D76EEE72D38D271001EBCD3 /* Frameworks */,
+                3D76EEE82D38D271001EBCD3 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            fileSystemSynchronizedGroups = (
+                3D76EEEC2D38D271001EBCD3 /* Features */,
+            );
+            name = Features;
+            packageProductDependencies = (
+                A1XMLPROD001 /* XMLCoder */,
+            );
+            productName = Features;
+            productReference = 3D76EEEA2D38D271001EBCD3 /* Features.app */;
+            productType = "com.apple.product-type.application";
+        };
+        3D76EEFD2D38D272001EBCD3 /* FeaturesTests */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 3D76EF162D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "FeaturesTests" */;
+            buildPhases = (
+                3D76EEFA2D38D272001EBCD3 /* Sources */,
+                3D76EEFB2D38D272001EBCD3 /* Frameworks */,
+                3D76EEFC2D38D272001EBCD3 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+                3D76EF002D38D272001EBCD3 /* PBXTargetDependency */,
+            );
+            fileSystemSynchronizedGroups = (
+                3D76EF012D38D272001EBCD3 /* FeaturesTests */,
+            );
+            name = FeaturesTests;
+            packageProductDependencies = (
+            );
+            productName = FeaturesTests;
+            productReference = 3D76EEFE2D38D272001EBCD3 /* FeaturesTests.xctest */;
+            productType = "com.apple.product-type.bundle.unit-test";
+        };
+        3D76EF072D38D272001EBCD3 /* FeaturesUITests */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 3D76EF192D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "FeaturesUITests" */;
+            buildPhases = (
+                3D76EF042D38D272001EBCD3 /* Sources */,
+                3D76EF052D38D272001EBCD3 /* Frameworks */,
+                3D76EF062D38D272001EBCD3 /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+                3D76EF0A2D38D272001EBCD3 /* PBXTargetDependency */,
+            );
+            fileSystemSynchronizedGroups = (
+                3D76EF0B2D38D272001EBCD3 /* FeaturesUITests */,
+            );
+            name = FeaturesUITests;
+            packageProductDependencies = (
+            );
+            productName = FeaturesUITests;
+            productReference = 3D76EF082D38D272001EBCD3 /* FeaturesUITests.xctest */;
+            productType = "com.apple.product-type.bundle.ui-testing";
+        };
+/* End PBXNativeTarget section */
 
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-    </xsd:complexType>
+/* Begin PBXProject section */
+        3D76EEE22D38D271001EBCD3 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastSwiftUpdateCheck = 1620;
+                LastUpgradeCheck = 2600;
+                TargetAttributes = {
+                    3D76EEE92D38D271001EBCD3 = {
+                        CreatedOnToolsVersion = 16.2;
+                    };
+                    3D76EEFD2D38D272001EBCD3 = {
+                        CreatedOnToolsVersion = 16.2;
+                        TestTargetID = 3D76EEE92D38D271001EBCD3;
+                    };
+                    3D76EF072D38D272001EBCD3 = {
+                        CreatedOnToolsVersion = 16.2;
+                        TestTargetID = 3D76EEE92D38D271001EBCD3;
+                    };
+                };
+            };
+            buildConfigurationList = 3D76EEE52D38D271001EBCD3 /* Build configuration list for PBXProject "Features" */;
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (
+                en,
+                Base,
+            );
+            mainGroup = 3D76EEE12D38D271001EBCD3;
+            minimizedProjectReferenceProxies = 1;
+            preferredProjectObjectVersion = 77;
+            productRefGroup = 3D76EEEB2D38D271001EBCD3 /* Products */;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                3D76EEE92D38D271001EBCD3 /* Features */,
+                3D76EEFD2D38D272001EBCD3 /* FeaturesTests */,
+                3D76EF072D38D272001EBCD3 /* FeaturesUITests */,
+            );
+        };
+/* End PBXProject section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+        A1XMLPKG001 /* XCRemoteSwiftPackageReference "XMLCoder" */ = {
+            isa = XCRemoteSwiftPackageReference;
+            repositoryURL = "https://github.com/CoreOffice/XMLCoder";
+            requirement = {
+                kind = upToNextMajorVersion;
+                minimumVersion = 0.17.0;
+            };
+        };
+/* End XCRemoteSwiftPackageReference section */
 
-    <xsd:complexType name="milestoneInfo">
-        <xsd:annotation>
-          <xsd:documentation>
-            A milestone is defined by a name and effort, and may optionally
-            contain any number of extension elements.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="name" type="xsd:string" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-        <xsd:attribute name="effort" type="xsd:nonNegativeInteger" use="required" />
-    </xsd:complexType>
+/* Begin XCSwiftPackageProductDependency section */
+        A1XMLPROD001 /* XMLCoder */ = {
+            isa = XCSwiftPackageProductDependency;
+            package = A1XMLPKG001 /* XCRemoteSwiftPackageReference "XMLCoder" */;
+            productName = XMLCoder;
+        };
+/* End XCSwiftPackageProductDependency section */
 
-    <xsd:complexType name="subject">
-        <xsd:annotation>
-          <xsd:documentation>
-            This is the top level of the FBS, named "Subject Area" in a
-            standard project.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="prefix" type="xsd:token" />
-          <xsd:element name="name" type="xsd:token" />
-          
-          <xsd:element name="activity" type="fddi:activity" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-    </xsd:complexType>
+/* Begin PBXBuildFile section */
+        A1XMLBLD001 /* XMLCoder in Frameworks */ = {isa = PBXBuildFile; productRef = A1XMLPROD001 /* XMLCoder */; };
+/* End PBXBuildFile section */
 
-    <xsd:complexType name="activity">
-        <xsd:annotation>
-          <xsd:documentation>
-            This is the second level in the FBS hierarchy, named "Business
-            Activity" in a standard project.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="name" type="xsd:token" />
-          <xsd:element name="initials" type="xsd:NCName" minOccurs="0" maxOccurs="1" />
-          
-          <xsd:element name="feature" type="fddi:feature" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-        <xsd:attribute name="target" type="xsd:gYearMonth" use="optional" />
-    </xsd:complexType>
+/* Begin XCBuildConfiguration section */
+        3D76EF122D38D272001EBCD3 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+                CODE_SIGN_ENTITLEMENTS = Features/Features.entitlements;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                DEVELOPMENT_ASSET_PATHS = "\"Features/Preview Content\"";
+                ENABLE_APP_SANDBOX = YES;
+                ENABLE_HARDENED_RUNTIME = YES;
+                ENABLE_PREVIEWS = YES;
+                ENABLE_USER_SELECTED_FILES = readwrite;
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_FILE = Features/Info.plist;
+                "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+                "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                "INFOPLIST_KEY_UISupportsDocumentBrowser[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UISupportsDocumentBrowser[sdk=iphonesimulator*]" = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+                "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.Features;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Debug;
+        };
+        3D76EF132D38D272001EBCD3 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+                ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+                CODE_SIGN_ENTITLEMENTS = Features/Features.entitlements;
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                DEVELOPMENT_ASSET_PATHS = "\"Features/Preview Content\"";
+                ENABLE_APP_SANDBOX = YES;
+                ENABLE_HARDENED_RUNTIME = YES;
+                ENABLE_PREVIEWS = YES;
+                ENABLE_USER_SELECTED_FILES = readwrite;
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_FILE = Features/Info.plist;
+                "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+                "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+                "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                "INFOPLIST_KEY_UISupportsDocumentBrowser[sdk=iphoneos*]" = YES;
+                "INFOPLIST_KEY_UISupportsDocumentBrowser[sdk=iphonesimulator*]" = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+                "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.Features;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = YES;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Release;
+        };
+        3D76EF142D38D272001EBCD3 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+                CLANG_ANALYZER_NONNULL = YES;
+                CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+                CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                CLANG_ENABLE_OBJC_WEAK = YES;
+                CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+                CLANG_WARN_BOOL_CONVERSION = YES;
+                CLANG_WARN_COMMA = YES;
+                CLANG_WARN_CONSTANT_CONVERSION = YES;
+                CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+                CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+                CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+                CLANG_WARN_EMPTY_BODY = YES;
+                CLANG_WARN_ENUM_CONVERSION = YES;
+                CLANG_WARN_INFINITE_RECURSION = YES;
+                CLANG_WARN_INT_CONVERSION = YES;
+                CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+                CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+                CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+                CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+                CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+                CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+                CLANG_WARN_STRICT_PROTOTYPES = YES;
+                CLANG_WARN_SUSPICIOUS_MOVE = YES;
+                CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+                CLANG_WARN_UNREACHABLE_CODE = YES;
+                CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+                COPY_PHASE_STRIP = NO;
+                DEAD_CODE_STRIPPING = YES;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                DEVELOPMENT_TEAM = KM3W5N4WXF;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                ENABLE_TESTABILITY = YES;
+                ENABLE_USER_SCRIPT_SANDBOXING = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_DYNAMIC_NO_PIC = NO;
+                GCC_NO_COMMON_BLOCKS = YES;
+                GCC_OPTIMIZATION_LEVEL = 0;
+                GCC_PREPROCESSOR_DEFINITIONS = (
+                    "DEBUG=1",
+                    "$(inherited)",
+                );
+                GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+                GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+                GCC_WARN_UNDECLARED_SELECTOR = YES;
+                GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+                GCC_WARN_UNUSED_FUNCTION = YES;
+                GCC_WARN_UNUSED_VARIABLE = YES;
+                LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+                MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+                MTL_FAST_MATH = YES;
+                ONLY_ACTIVE_ARCH = YES;
+                STRING_CATALOG_GENERATE_SYMBOLS = YES;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+            name = Debug;
+        };
+        3D76EF152D38D272001EBCD3 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+                CLANG_ANALYZER_NONNULL = YES;
+                CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+                CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                CLANG_ENABLE_OBJC_WEAK = YES;
+                CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+                CLANG_WARN_BOOL_CONVERSION = YES;
+                CLANG_WARN_COMMA = YES;
+                CLANG_WARN_CONSTANT_CONVERSION = YES;
+                CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+                CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+                CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+                CLANG_WARN_EMPTY_BODY = YES;
+                CLANG_WARN_ENUM_CONVERSION = YES;
+                CLANG_WARN_INFINITE_RECURSION = YES;
+                CLANG_WARN_INT_CONVERSION = YES;
+                CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+                CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+                CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+                CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+                CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+                CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+                CLANG_WARN_STRICT_PROTOTYPES = YES;
+                CLANG_WARN_SUSPICIOUS_MOVE = YES;
+                CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+                CLANG_WARN_UNREACHABLE_CODE = YES;
+                CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+                COPY_PHASE_STRIP = NO;
+                DEAD_CODE_STRIPPING = YES;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                DEVELOPMENT_TEAM = KM3W5N4WXF;
+                ENABLE_NS_ASSERTIONS = NO;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                ENABLE_USER_SCRIPT_SANDBOXING = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_NO_COMMON_BLOCKS = YES;
+                GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+                GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+                GCC_WARN_UNDECLARED_SELECTOR = YES;
+                GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+                GCC_WARN_UNUSED_FUNCTION = YES;
+                GCC_WARN_UNUSED_VARIABLE = YES;
+                LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+                MTL_ENABLE_DEBUG_INFO = NO;
+                MTL_FAST_MATH = YES;
+                STRING_CATALOG_GENERATE_SYMBOLS = YES;
+                SWIFT_COMPILATION_MODE = wholemodule;
+            };
+            name = Release;
+        };
+        3D76EF172D38D272001EBCD3 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                BUNDLE_LOADER = "$(TEST_HOST)";
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.FeaturesTests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Features.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Features";
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Debug;
+        };
+        3D76EF182D38D272001EBCD3 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                BUNDLE_LOADER = "$(TEST_HOST)";
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.FeaturesTests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Features.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Features";
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Release;
+        };
+        3D76EF1A2D38D272001EBCD3 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.FeaturesUITests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                TEST_TARGET_NAME = Features;
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Debug;
+        };
+        3D76EF1B2D38D272001EBCD3 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                DEAD_CODE_STRIPPING = YES;
+                GENERATE_INFOPLIST_FILE = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+                MACOSX_DEPLOYMENT_TARGET = 15.2;
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = plus.agility.FeaturesUITests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                SDKROOT = auto;
+                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+                SWIFT_EMIT_LOC_STRINGS = NO;
+                SWIFT_VERSION = 5.0;
+                TARGETED_DEVICE_FAMILY = "1,2,7";
+                TEST_TARGET_NAME = Features;
+                XROS_DEPLOYMENT_TARGET = 2.2;
+            };
+            name = Release;
+        };
+/* End XCBuildConfiguration section */
 
-    <xsd:complexType name="feature">
-        <xsd:annotation>
-          <xsd:documentation>
-            A feature is some small piece of client valued function.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="name" type="xsd:string" />
-          <xsd:element name="initials" type="xsd:string" minOccurs="0" maxOccurs="1" />
-          
-          <xsd:element name="milestone" type="fddi:milestone" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element name="remarks" type="fddi:note" minOccurs="0" maxOccurs="unbounded" />
-          <xsd:element ref="fddi:progress" minOccurs="0" maxOccurs="1" />
-        
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-        <xsd:attribute name="seq" type="xsd:positiveInteger" use="required" />
-    </xsd:complexType>
-
-    <xsd:complexType name="note" mixed="true">
-        <xsd:annotation>
-          <xsd:documentation>
-            Notes may contain the initials of who wrote them, and the date
-            entered.
-       
-            In addition they may contain extension elements in a mixed content
-            model and the usual base attributes.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:element name="initials" type="xsd:NCName" minOccurs="0" maxOccurs="1" />
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-        <xsd:attribute name="entered" type="xsd:date" use="optional" />
-    </xsd:complexType>
-
-    <xsd:complexType name="milestone">
-        <xsd:annotation>
-          <xsd:documentation>
-            A milestone has a planned date, an optional actual date, and maybe
-            a derived status as well. It may optionally contain any number of
-            extension elements as well.
-          </xsd:documentation>
-        </xsd:annotation>
-    
-        <xsd:sequence>
-          <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-        </xsd:sequence>
-        
-        <xsd:attributeGroup ref="fddi:baseAttrs"/>
-        <xsd:attribute name="planned" type="xsd:date" use="required" />
-        <xsd:attribute name="actual" type="xsd:date" use="optional" />
-        <xsd:attribute name="status" type="fddi:statusEnum" use="optional" />
-    </xsd:complexType>
-
-  <xsd:simpleType name="statusEnum">
-    <xsd:annotation>
-      <xsd:documentation>
-        An enumerated type for "status" attributes, used on milestones and
-        progress elements.
-      </xsd:documentation>
-    </xsd:annotation>
-  
-    <xsd:restriction base="xsd:NMTOKEN">
-      <xsd:enumeration value="notstarted"/>
-      <xsd:enumeration value="underway"/>
-      <xsd:enumeration value="attention"/>
-      <xsd:enumeration value="complete"/>
-      <xsd:enumeration value="inactive"/>
-    </xsd:restriction>
-  </xsd:simpleType>
-
-
-  <xsd:element name="progress">
-    <xsd:annotation>
-      <xsd:documentation>
-        A snapshot of the progress of "something": program, project, aspect,
-        subject, activity, or feature.
-      </xsd:documentation>
-    </xsd:annotation>
-    
-    <xsd:complexType>
-      <xsd:sequence>
-        <xsd:element name="kpi" minOccurs="0" maxOccurs="unbounded" >
-          <xsd:complexType>
-            <xsd:attribute name="status" type="fddi:statusEnum" use="required" />
-            <xsd:attribute name="count" type="xsd:nonNegativeInteger" use="required" />
-          </xsd:complexType>
-        </xsd:element>
-        <xsd:any minOccurs="0" maxOccurs="unbounded" namespace="##other" processContents="lax" />
-      </xsd:sequence>
-        
-      <xsd:attributeGroup ref="fddi:baseAttrs"/>
-      <xsd:attribute name="count" type="xsd:nonNegativeInteger" default="1" />
-      <xsd:attribute name="completion" type="xsd:nonNegativeInteger" use="required" />
-      <xsd:attribute name="status" type="fddi:statusEnum" />
-    </xsd:complexType>
-  </xsd:element>
-</xsd:schema>
+/* Begin XCConfigurationList section */
+        3D76EEE52D38D271001EBCD3 /* Build configuration list for PBXProject "Features" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                3D76EF142D38D272001EBCD3 /* Debug */,
+                3D76EF152D38D272001EBCD3 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        3D76EF112D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "Features" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                3D76EF122D38D272001EBCD3 /* Debug */,
+                3D76EF132D38D272001EBCD3 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        3D76EF162D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "FeaturesTests" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                3D76EF172D38D272001EBCD3 /* Debug */,
+                3D76EF182D38D272001EBCD3 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        3D76EF192D38D272001EBCD3 /* Build configuration list for PBXNativeTarget "FeaturesUITests" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                3D76EF1A2D38D272001EBCD3 /* Debug */,
+                3D76EF1B2D38D272001EBCD3 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+/* End XCConfigurationList section */
+    };
+    rootObject = 3D76EEE22D38D271001EBCD3 /* Project object */;
+}

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:program xmlns:ns2="http://www.nebulon.com/xml/2004/fddi" 
+             xmlns:ns3="net.sourceforge.fddtools.fddi.extension" 
+             id="prog1">
+    <name>Retail Management System</name>
+    <ns2:project id="proj1">
+        <name>Retail Operations</name>
+        
+        <!-- Aspect 1: Inventory Management (150 features) -->
+        <ns2:aspect id="asp1">
+            <name>Inventory Management</name>
+            <info>
+                <subjectName>Inventory</subjectName>
+                <activityName>Stock Operation</activityName>
+                <featureName>Inventory Feature</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject id="sub1">
+                <prefix>INV</prefix>
+                <name>Stock Control</name>
+                <activity id="act1">
+                    <name>Stock Adjustment</name>
+                    <initials>JD</initials>
+                    <!-- 100 features (seq 1-100) -->
+                    <feature seq="1">
+                        <name>Updating the stock level for a product</name>
+                        <initials>JD</initials>
+                        <milestone status="complete" planned="2025-09-01"/>
+                        <milestone status="complete" planned="2025-09-02"/>
+                        <milestone status="complete" planned="2025-09-03"/>
+                        <milestone status="underway" planned="2025-09-04"/>
+                        <milestone status="notstarted" planned="2025-09-05"/>
+                        <milestone status="notstarted" planned="2025-09-06"/>
+                        <ns2:progress completion="75" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="2">
+                        <name>Recording the stock receipt for a shipment</name>
+                        <initials>JD</initials>
+                        <milestone status="underway" planned="2025-09-07"/>
+                        <milestone status="underway" planned="2025-09-08"/>
+                        <milestone status="notstarted" planned="2025-09-09"/>
+                        <milestone status="notstarted" planned="2025-09-10"/>
+                        <milestone status="notstarted" planned="2025-09-11"/>
+                        <milestone status="notstarted" planned="2025-09-12"/>
+                        <ns2:progress completion="50" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="3">
+                        <name>Adjusting the stock quantity for a warehouse</name>
+                        <initials>JD</initials>
+                        <milestone status="notstarted" planned="2025-09-13"/>
+                        <milestone status="notstarted" planned="2025-09-14"/>
+                        <milestone status="notstarted" planned="2025-09-15"/>
+                        <milestone status="notstarted" planned="2025-09-16"/>
+                        <milestone status="notstarted" planned="2025-09-17"/>
+                        <milestone status="notstarted" planned="2025-09-18"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="100" with names like:
+                         - Tracking the stock movement for a product (seq=4)
+                         - Validating the stock count for an inventory audit (seq=5)
+                         - Removing the obsolete stock for a product (seq=6)
+                         - Monitoring the stock threshold for a reorder (seq=7)
+                         - Importing the stock data for a supplier (seq=8)
+                         - Exporting the stock summary for a report (seq=9)
+                         - Synchronizing the stock data with an external system (seq=10)
+                         - [Additional unique names up to seq=100, e.g., Adjusting, Recording, Calculating, etc., for various inventory objects like batches, categories, or locations]
+                    -->
+                    <ns2:progress completion="60" count="1" status="underway"/>
+                </activity>
+                <activity id="act2">
+                    <name>Stock Monitoring</name>
+                    <initials>JD</initials>
+                    <!-- 50 features (seq 101-150) -->
+                    <feature seq="101">
+                        <name>Generating the stock alert for a low inventory</name>
+                        <initials>JD</initials>
+                        <milestone status="complete" planned="2025-09-19"/>
+                        <milestone status="complete" planned="2025-09-20"/>
+                        <milestone status="underway" planned="2025-09-21"/>
+                        <milestone status="notstarted" planned="2025-09-22"/>
+                        <milestone status="notstarted" planned="2025-09-23"/>
+                        <milestone status="notstarted" planned="2025-09-24"/>
+                        <ns2:progress completion="70" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="102">
+                        <name>Analyzing the stock turnover for a product</name>
+                        <initials>JD</initials>
+                        <milestone status="notstarted" planned="2025-09-25"/>
+                        <milestone status="notstarted" planned="2025-09-26"/>
+                        <milestone status="notstarted" planned="2025-09-27"/>
+                        <milestone status="notstarted" planned="2025-09-28"/>
+                        <milestone status="notstarted" planned="2025-09-29"/>
+                        <milestone status="notstarted" planned="2025-09-30"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="150" with names like:
+                         - Forecasting the stock demand for a season (seq=103)
+                         - Comparing the stock levels for multiple warehouses (seq=104)
+                         - Logging the stock discrepancy for an audit (seq=105)
+                         - [Additional unique names up to seq=150]
+                    -->
+                    <ns2:progress completion="50" count="1" status="underway"/>
+                </activity>
+                <ns2:progress completion="55" count="1" status="underway"/>
+            </subject>
+            <ns2:progress completion="50" count="1" status="underway"/>
+        </ns2:aspect>
+        
+        <!-- Aspect 2: Sales Processing (120 features) -->
+        <ns2:aspect id="asp2">
+            <name>Sales Processing</name>
+            <info>
+                <subjectName>Sales</subjectName>
+                <activityName>Sale Transaction</activityName>
+                <featureName>Sales Feature</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <!-- Same milestoneInfo as above -->
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject id="sub2">
+                <prefix>SAL</prefix>
+                <name>Transaction Processing</name>
+                <activity id="act3">
+                    <name>Sale Execution</name>
+                    <initials>KL</initials>
+                    <!-- 80 features (seq 151-230) -->
+                    <feature seq="151">
+                        <name>Calculating the total sales tax for an order</name>
+                        <initials>KL</initials>
+                        <milestone status="complete" planned="2025-10-01"/>
+                        <milestone status="complete" planned="2025-10-02"/>
+                        <milestone status="complete" planned="2025-10-03"/>
+                        <milestone status="underway" planned="2025-10-04"/>
+                        <milestone status="notstarted" planned="2025-10-05"/>
+                        <milestone status="notstarted" planned="2025-10-06"/>
+                        <ns2:progress completion="80" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="152">
+                        <name>Processing the payment for an order</name>
+                        <initials>KL</initials>
+                        <milestone status="underway" planned="2025-10-07"/>
+                        <milestone status="notstarted" planned="2025-10-08"/>
+                        <milestone status="notstarted" planned="2025-10-09"/>
+                        <milestone status="notstarted" planned="2025-10-10"/>
+                        <milestone status="notstarted" planned="2025-10-11"/>
+                        <milestone status="notstarted" planned="2025-10-12"/>
+                        <ns2:progress completion="40" count="1" status="underway"/>
+                    </feature>
+                    <!-- ... Continue to seq="230" with names like:
+                         - Applying the discount for a sale (seq=153)
+                         - Validating the payment method for a transaction (seq=154)
+                         - Recording the sale details for an order (seq=155)
+                         - [Additional unique names up to seq=230]
+                    -->
+                    <ns2:progress completion="65" count="1" status="underway"/>
+                </activity>
+                <activity id="act4">
+                    <name>Return Processing</name>
+                    <initials>KL</initials>
+                    <!-- 40 features (seq 231-270) -->
+                    <feature seq="231">
+                        <name>Processing the refund for a return</name>
+                        <initials>KL</initials>
+                        <milestone status="notstarted" planned="2025-10-13"/>
+                        <milestone status="notstarted" planned="2025-10-14"/>
+                        <milestone status="notstarted" planned="2025-10-15"/>
+                        <milestone status="notstarted" planned="2025-10-16"/>
+                        <milestone status="notstarted" planned="2025-10-17"/>
+                        <milestone status="notstarted" planned="2025-10-18"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="270" with names like:
+                         - Verifying the return eligibility for an order (seq=232)
+                         - Updating the inventory for a returned product (seq=233)
+                         - [Additional unique names up to seq=270]
+                    -->
+                    <ns2:progress completion="30" count="1" status="underway"/>
+                </activity>
+                <ns2:progress completion="60" count="1" status="underway"/>
+            </subject>
+            <ns2:progress completion="55" count="1" status="underway"/>
+        </ns2:aspect>
+        
+        <!-- Aspect 3: Customer Management (100 features) -->
+        <ns2:aspect id="asp3">
+            <name>Customer Management</name>
+            <info>
+                <subjectName>Customer</subjectName>
+                <activityName>Customer Operation</activityName>
+                <featureName>Customer Feature</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <!-- Same milestoneInfo as above -->
+            </info>
+            <subject id="sub3">
+                <prefix>CUS</prefix>
+                <name>Customer Profiles</name>
+                <activity id="act5">
+                    <name>Profile Management</name>
+                    <initials>PM</initials>
+                    <!-- 100 features (seq 271-370) -->
+                    <feature seq="271">
+                        <name>Updating the contact details for a customer</name>
+                        <initials>PM</initials>
+                        <milestone status="complete" planned="2025-10-19"/>
+                        <milestone status="complete" planned="2025-10-20"/>
+                        <milestone status="underway" planned="2025-10-21"/>
+                        <milestone status="notstarted" planned="2025-10-22"/>
+                        <milestone status="notstarted" planned="2025-10-23"/>
+                        <milestone status="notstarted" planned="2025-10-24"/>
+                        <ns2:progress completion="70" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="272">
+                        <name>Creating the profile for a customer</name>
+                        <initials>PM</initials>
+                        <milestone status="notstarted" planned="2025-10-25"/>
+                        <milestone status="notstarted" planned="2025-10-26"/>
+                        <milestone status="notstarted" planned="2025-10-27"/>
+                        <milestone status="notstarted" planned="2025-10-28"/>
+                        <milestone status="notstarted" planned="2025-10-29"/>
+                        <milestone status="notstarted" planned="2025-10-30"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="370" with names like:
+                         - Retrieving the purchase history for a customer (seq=273)
+                         - Assigning the loyalty points for a customer (seq=274)
+                         - [Additional unique names up to seq=370]
+                    -->
+                    <ns2:progress completion="40" count="1" status="underway"/>
+                </activity>
+                <ns2:progress completion="35" count="1" status="underway"/>
+            </subject>
+            <ns2:progress completion="30" count="1" status="underway"/>
+        </ns2:aspect>
+        
+        <!-- Aspect 4: Order Management (80 features) -->
+        <ns2:aspect id="asp4">
+            <name>Order Management</name>
+            <info>
+                <subjectName>Order</subjectName>
+                <activityName>Order Processing</activityName>
+                <featureName>Order Feature</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <!-- Same milestoneInfo as above -->
+            </info>
+            <subject id="sub4">
+                <prefix>ORD</prefix>
+                <name>Order Fulfillment</name>
+                <activity id="act6">
+                    <name>Order Processing</name>
+                    <initials>RS</initials>
+                    <!-- 80 features (seq 371-450) -->
+                    <feature seq="371">
+                        <name>Creating the order for a customer</name>
+                        <initials>RS</initials>
+                        <milestone status="complete" planned="2025-11-01"/>
+                        <milestone status="complete" planned="2025-11-02"/>
+                        <milestone status="complete" planned="2025-11-03"/>
+                        <milestone status="underway" planned="2025-11-04"/>
+                        <milestone status="notstarted" planned="2025-11-05"/>
+                        <milestone status="notstarted" planned="2025-11-06"/>
+                        <ns2:progress completion="80" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="372">
+                        <name>Tracking the shipment status for an order</name>
+                        <initials>RS</initials>
+                        <milestone status="notstarted" planned="2025-11-07"/>
+                        <milestone status="notstarted" planned="2025-11-08"/>
+                        <milestone status="notstarted" planned="2025-11-09"/>
+                        <milestone status="notstarted" planned="2025-11-10"/>
+                        <milestone status="notstarted" planned="2025-11-11"/>
+                        <milestone status="notstarted" planned="2025-11-12"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="450" with names like:
+                         - Cancelling the order for a customer (seq=373)
+                         - Updating the delivery date for an order (seq=374)
+                         - [Additional unique names up to seq=450]
+                    -->
+                    <ns2:progress completion="50" count="1" status="underway"/>
+                </activity>
+                <ns2:progress completion="45" count="1" status="underway"/>
+            </subject>
+            <ns2:progress completion="40" count="1" status="underway"/>
+        </ns2:aspect>
+        
+        <!-- Aspect 5: Reporting (50 features) -->
+        <ns2:aspect id="asp5">
+            <name>Reporting</name>
+            <info>
+                <subjectName>Report</subjectName>
+                <activityName>Report Generation</activityName>
+                <featureName>Report Feature</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <!-- Same milestoneInfo as above -->
+            </info>
+            <subject id="sub5">
+                <prefix>RPT</prefix>
+                <name>Sales Reports</name>
+                <activity id="act7">
+                    <name>Sales Reporting</name>
+                    <initials>TR</initials>
+                    <!-- 50 features (seq 451-500) -->
+                    <feature seq="451">
+                        <name>Generating the sales report for a period</name>
+                        <initials>TR</initials>
+                        <milestone status="complete" planned="2025-11-13"/>
+                        <milestone status="complete" planned="2025-11-14"/>
+                        <milestone status="complete" planned="2025-11-15"/>
+                        <milestone status="complete" planned="2025-11-16"/>
+                        <milestone status="underway" planned="2025-11-17"/>
+                        <milestone status="notstarted" planned="2025-11-18"/>
+                        <ns2:progress completion="90" count="1" status="underway"/>
+                    </feature>
+                    <feature seq="452">
+                        <name>Exporting the sales summary for a store</name>
+                        <initials>TR</initials>
+                        <milestone status="notstarted" planned="2025-11-19"/>
+                        <milestone status="notstarted" planned="2025-11-20"/>
+                        <milestone status="notstarted" planned="2025-11-21"/>
+                        <milestone status="notstarted" planned="2025-11-22"/>
+                        <milestone status="notstarted" planned="2025-11-23"/>
+                        <milestone status="notstarted" planned="2025-11-24"/>
+                        <ns2:progress completion="0" count="0" status="notstarted"/>
+                    </feature>
+                    <!-- ... Continue to seq="500" with names like:
+                         - Filtering the sales data by a category (seq=453)
+                         - Summarizing the revenue for a product (seq=454)
+                         - [Additional unique names up to seq=500]
+                    -->
+                    <ns2:progress completion="70" count="1" status="underway"/>
+                </activity>
+                <ns2:progress completion="65" count="1" status="underway"/>
+            </subject>
+            <ns2:progress completion="60" count="1" status="underway"/>
+        </ns2:aspect>
+        
+        <!-- Extension Elements -->
+        <ns3:workpackage>
+            <name>InventoryPackage1</name>
+            <initials>JD</initials>
+            <featureSeq>1</featureSeq>
+            <featureSeq>2</featureSeq>
+            <!-- ... Include seq 3-50 -->
+        </ns3:workpackage>
+        <ns3:workpackage>
+            <name>SalesPackage1</name>
+            <initials>KL</initials>
+            <featureSeq>151</featureSeq>
+            <featureSeq>152</featureSeq>
+            <!-- ... Include seq 153-200 -->
+        </ns3:workpackage>
+        <ns3:workpackage>
+            <name>CustomerPackage1</name>
+            <initials>PM</initials>
+            <featureSeq>271</featureSeq>
+            <featureSeq>272</featureSeq>
+            <!-- ... Include seq 273-320 -->
+        </ns3:workpackage>
+        <ns2:progress completion="50" count="1" status="underway"/>
+    </ns2:project>
+    <ns2:progress completion="45" count="1" status="underway"/>
+</ns2:program>

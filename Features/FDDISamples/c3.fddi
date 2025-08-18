@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:program xmlns:ns2="http://www.nebulon.com/xml/2004/fddi" xmlns:ns3="net.sourceforge.fddtools.fddi.extension">
+    <name>Enterprise Resource Planning System</name>
+    <ns2:project>
+        <name>ERP NextGen</name>
+        <ns2:aspect>
+            <name>User and Access Management</name>
+            <info>
+                <subjectName>Module</subjectName>
+                <activityName>Business Process</activityName>
+                <featureName>User-Valued Function</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject>
+                <prefix>UAM</prefix>
+                <name>User Administration</name>
+                <activity>
+                    <name>User Lifecycle</name>
+                    <feature seq="1003">
+                        <name>Updating the contact information for a user</name>
+                        <milestone planned="2025-08-01" status="notstarted"/>
+                        <milestone planned="2025-08-02" status="notstarted"/>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1004">
+                        <name>Deactivating the account of a user</name>
+                        <milestone planned="2025-08-02" status="notstarted"/>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1005">
+                        <name>Reactivating the account of a user</name>
+                        <milestone planned="2025-08-02" status="notstarted"/>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1006">
+                        <name>Archiving the account of a user</name>
+                        <milestone planned="2025-08-02" status="notstarted"/>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1001">
+                        <name>Creating a profile for a new user</name>
+                        <initials></initials>
+                        <milestone planned="2025-08-01+08:00" status="complete"/>
+                        <milestone planned="2025-08-02+08:00" status="complete"/>
+                        <milestone planned="2025-08-03+08:00" status="complete"/>
+                        <milestone planned="2025-08-04+08:00" status="notstarted"/>
+                        <milestone planned="2025-08-05+08:00" status="notstarted"/>
+                        <milestone planned="2025-08-06+08:00" status="notstarted"/>
+                        <ns2:progress count="0" completion="44"/>
+                    </feature>
+                    <feature seq="1007">
+                        <name>Searching for a user by name</name>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1002">
+                        <name>Validating the email address of a user</name>
+                        <milestone planned="2025-08-01" status="notstarted"/>
+                        <milestone planned="2025-08-02" status="notstarted"/>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1008">
+                        <name>Filtering for users by status</name>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1009">
+                        <name>Viewing the profile details of a user</name>
+                        <milestone planned="2025-08-03" status="notstarted"/>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1010">
+                        <name>Uploading a profile picture for a user</name>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1011">
+                        <name>Importing a list of users from a CSV file</name>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1012">
+                        <name>Exporting a list of users to a CSV file</name>
+                        <milestone planned="2025-08-04" status="notstarted"/>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1013">
+                        <name>Assigning a manager to a user</name>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1014">
+                        <name>Viewing the organizational chart for a user</name>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1015">
+                        <name>Setting the preferred language for a user</name>
+                        <milestone planned="2025-08-05" status="notstarted"/>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="2"/>
+                </activity>
+                <activity>
+                    <name>Authentication and Authorization</name>
+                    <feature seq="1101">
+                        <name>Authenticating the credentials of a user</name>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1102">
+                        <name>Resetting the password for a user</name>
+                        <milestone planned="2025-08-06" status="notstarted"/>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1103">
+                        <name>Enforcing password complexity rules for a user</name>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1104">
+                        <name>Implementing two-factor authentication for a user</name>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1105">
+                        <name>Assigning a role to a user</name>
+                        <milestone planned="2025-08-07" status="notstarted"/>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1106">
+                        <name>Revoking a role from a user</name>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1107">
+                        <name>Creating a new role</name>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1108">
+                        <name>Defining the permissions for a role</name>
+                        <milestone planned="2025-08-08" status="notstarted"/>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1109">
+                        <name>Viewing the assigned roles of a user</name>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1110">
+                        <name>Checking the access permissions of a user for a resource</name>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1111">
+                        <name>Logging a successful login attempt</name>
+                        <milestone planned="2025-08-09" status="notstarted"/>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1112">
+                        <name>Logging a failed login attempt</name>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1113">
+                        <name>Locking an account after multiple failed login attempts</name>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1114">
+                        <name>Viewing the audit log of permission changes for a user</name>
+                        <milestone planned="2025-08-10" status="notstarted"/>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1115">
+                        <name>Generating a temporary password for a user</name>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1116">
+                        <name>Integrating with an external identity provider</name>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1117">
+                        <name>Defining a password expiration policy</name>
+                        <milestone planned="2025-08-11" status="notstarted"/>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1118">
+                        <name>Enforcing a session timeout for an inactive user</name>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1119">
+                        <name>Cloning the permissions from one role to another</name>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1120">
+                        <name>Auditing the login history for a user</name>
+                        <milestone planned="2025-08-12" status="notstarted"/>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1121">
+                        <name>Creating a group for a set of users</name>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1122">
+                        <name>Assigning a user to a group</name>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1123">
+                        <name>Assigning a role to a group</name>
+                        <milestone planned="2025-08-13" status="notstarted"/>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1124">
+                        <name>Generating an API key for a user</name>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1125">
+                        <name>Revoking an API key for a user</name>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1126">
+                        <name>Setting the scopes for an API key</name>
+                        <milestone planned="2025-08-14" status="notstarted"/>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1127">
+                        <name>Impersonating a user by an administrator</name>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1128">
+                        <name>Ending the impersonation of a user</name>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1129">
+                        <name>Defining a trusted IP range for a user</name>
+                        <milestone planned="2025-08-15" status="notstarted"/>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1130">
+                        <name>Viewing the active sessions of a user</name>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1131">
+                        <name>Terminating an active session for a user</name>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1132">
+                        <name>Authenticating a user via LDAP</name>
+                        <milestone planned="2025-08-16" status="notstarted"/>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1133">
+                        <name>Synchronizing user data from an LDAP directory</name>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1134">
+                        <name>Deleting a role</name>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1135">
+                        <name>Deleting a group</name>
+                        <milestone planned="2025-08-17" status="notstarted"/>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1136">
+                        <name>Defining a security question for a user</name>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1137">
+                        <name>Verifying the answer to a security question for a user</name>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1138">
+                        <name>Enforcing password history to prevent reuse</name>
+                        <milestone planned="2025-08-18" status="notstarted"/>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1139">
+                        <name>Exporting the permissions report for a role</name>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1140">
+                        <name>Generating a report of users by role</name>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1141">
+                        <name>Configuring SAML 2.0 for single sign-on</name>
+                        <milestone planned="2025-08-19" status="notstarted"/>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1142">
+                        <name>Viewing the audit trail of an administrator's actions</name>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1143">
+                        <name>Bulk updating the roles for a list of users</name>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1144">
+                        <name>Defining a time-based access policy</name>
+                        <milestone planned="2025-08-20" status="notstarted"/>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1145">
+                        <name>Setting a temporary access grant for a user</name>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1146">
+                        <name>Logging out a user from all devices</name>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1147">
+                        <name>Generating a report of dormant accounts</name>
+                        <milestone planned="2025-08-21" status="notstarted"/>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1148">
+                        <name>Enforcing a data privacy consent for a user</name>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <milestone planned="2025-08-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1149">
+                        <name>Viewing the consent history of a user</name>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <milestone planned="2025-08-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="1150">
+                        <name>Withdrawing the data privacy consent of a user</name>
+                        <milestone planned="2025-08-22" status="notstarted"/>
+                        <milestone planned="2025-08-23" status="notstarted"/>
+                        <milestone planned="2025-08-24" status="notstarted"/>
+                        <milestone planned="2025-08-25" status="notstarted"/>
+                        <milestone planned="2025-08-26" status="notstarted"/>
+                        <milestone planned="2025-08-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <ns2:progress count="0" completion="1"/>
+            </subject>
+            <ns2:progress count="0" completion="1"/>
+        </ns2:aspect>
+        <ns2:aspect>
+            <name>Sales Order Management</name>
+            <info>
+                <subjectName>Module</subjectName>
+                <activityName>Business Process</activityName>
+                <featureName>User-Valued Function</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject>
+                <prefix>SOM</prefix>
+                <name>Sales Transactions</name>
+                <activity>
+                    <name>Quote and Order Processing</name>
+                    <feature seq="2001">
+                        <name>Creating a sales quote for a customer</name>
+                        <milestone planned="2025-09-01" status="notstarted"/>
+                        <milestone planned="2025-09-02" status="notstarted"/>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2002">
+                        <name>Converting a quote to an order</name>
+                        <milestone planned="2025-09-01" status="notstarted"/>
+                        <milestone planned="2025-09-02" status="notstarted"/>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2003">
+                        <name>Calculating the sales tax for an order</name>
+                        <milestone planned="2025-09-02" status="notstarted"/>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2004">
+                        <name>Applying a discount to an order</name>
+                        <milestone planned="2025-09-02" status="notstarted"/>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2005">
+                        <name>Placing a hold on an order</name>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2006">
+                        <name>Cancelling an order</name>
+                        <milestone planned="2025-09-03" status="notstarted"/>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2007">
+                        <name>Adding a line item to an order</name>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2008">
+                        <name>Removing a line item from an order</name>
+                        <milestone planned="2025-09-04" status="notstarted"/>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2009">
+                        <name>Checking the credit limit of a customer</name>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2010">
+                        <name>Generating a pro-forma invoice for an order</name>
+                        <milestone planned="2025-09-05" status="notstarted"/>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2011">
+                        <name>Cloning an existing order</name>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2012">
+                        <name>Searching for an order by customer</name>
+                        <milestone planned="2025-09-06" status="notstarted"/>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2013">
+                        <name>Filtering orders by date range</name>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2014">
+                        <name>Viewing the revision history of an order</name>
+                        <milestone planned="2025-09-07" status="notstarted"/>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2015">
+                        <name>Adding a note to an order</name>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Fulfillment and Shipping</name>
+                    <feature seq="2101">
+                        <name>Generating a pick list for an order</name>
+                        <milestone planned="2025-09-08" status="notstarted"/>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2102">
+                        <name>Creating a shipment for an order</name>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2103">
+                        <name>Printing a shipping label for an order</name>
+                        <milestone planned="2025-09-09" status="notstarted"/>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2104">
+                        <name>Notifying a customer of shipment</name>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2105">
+                        <name>Tracking the status of a shipment</name>
+                        <milestone planned="2025-09-10" status="notstarted"/>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2106">
+                        <name>Handling a backorder for a line item</name>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2107">
+                        <name>Allocating inventory to an order</name>
+                        <milestone planned="2025-09-11" status="notstarted"/>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2108">
+                        <name>Deallocating inventory from an order</name>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2109">
+                        <name>Splitting an order into multiple shipments</name>
+                        <milestone planned="2025-09-12" status="notstarted"/>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2110">
+                        <name>Merging multiple orders into one shipment</name>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2111">
+                        <name>Calculating the shipping cost for an order</name>
+                        <milestone planned="2025-09-13" status="notstarted"/>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2112">
+                        <name>Processing a return merchandise authorization (RMA)</name>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2113">
+                        <name>Receiving a returned item</name>
+                        <milestone planned="2025-09-14" status="notstarted"/>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2114">
+                        <name>Generating a packing slip for a shipment</name>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2115">
+                        <name>Confirming the delivery of a shipment</name>
+                        <milestone planned="2025-09-15" status="notstarted"/>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2116">
+                        <name>Integrating with a third-party shipping carrier</name>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2117">
+                        <name>Creating a drop shipment from a supplier</name>
+                        <milestone planned="2025-09-16" status="notstarted"/>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2118">
+                        <name>Handling a partial shipment of an order</name>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2119">
+                        <name>Issuing a credit memo for a returned item</name>
+                        <milestone planned="2025-09-17" status="notstarted"/>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2120">
+                        <name>Validating the delivery address for a shipment</name>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2121">
+                        <name>Printing a bill of lading for a freight shipment</name>
+                        <milestone planned="2025-09-18" status="notstarted"/>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2122">
+                        <name>Scheduling a pickup with a shipping carrier</name>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2123">
+                        <name>Generating a commercial invoice for an international shipment</name>
+                        <milestone planned="2025-09-19" status="notstarted"/>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2124">
+                        <name>Updating the fulfillment status of an order</name>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2125">
+                        <name>Sending an order confirmation email to a customer</name>
+                        <milestone planned="2025-09-20" status="notstarted"/>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Customer Management</name>
+                    <feature seq="2201">
+                        <name>Creating an account for a new customer</name>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2202">
+                        <name>Updating the billing address for a customer</name>
+                        <milestone planned="2025-09-21" status="notstarted"/>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2203">
+                        <name>Adding a new shipping address for a customer</name>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2204">
+                        <name>Viewing the order history of a customer</name>
+                        <milestone planned="2025-09-22" status="notstarted"/>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2205">
+                        <name>Generating a statement for a customer</name>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2206">
+                        <name>Merging duplicate customer records</name>
+                        <milestone planned="2025-09-23" status="notstarted"/>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2207">
+                        <name>Assigning a sales representative to a customer</name>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <milestone planned="2025-09-29" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2208">
+                        <name>Defining a credit limit for a customer</name>
+                        <milestone planned="2025-09-24" status="notstarted"/>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <milestone planned="2025-09-29" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2209">
+                        <name>Setting the tax status for a customer</name>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <milestone planned="2025-09-29" status="notstarted"/>
+                        <milestone planned="2025-09-30" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="2210">
+                        <name>Applying a payment to an invoice for a customer</name>
+                        <milestone planned="2025-09-25" status="notstarted"/>
+                        <milestone planned="2025-09-26" status="notstarted"/>
+                        <milestone planned="2025-09-27" status="notstarted"/>
+                        <milestone planned="2025-09-28" status="notstarted"/>
+                        <milestone planned="2025-09-29" status="notstarted"/>
+                        <milestone planned="2025-09-30" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <ns2:progress count="0" completion="0"/>
+            </subject>
+            <ns2:progress count="0" completion="0"/>
+        </ns2:aspect>
+        <ns2:aspect>
+            <name>Inventory Management</name>
+            <info>
+                <subjectName>Module</subjectName>
+                <activityName>Business Process</activityName>
+                <featureName>User-Valued Function</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject>
+                <prefix>INV</prefix>
+                <name>Stock Control</name>
+                <activity>
+                    <name>Warehouse Operations</name>
+                    <feature seq="3001">
+                        <name>Receiving a shipment of stock</name>
+                        <milestone planned="2025-10-01" status="notstarted"/>
+                        <milestone planned="2025-10-02" status="notstarted"/>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3002">
+                        <name>Performing a stock take of a warehouse location</name>
+                        <milestone planned="2025-10-01" status="notstarted"/>
+                        <milestone planned="2025-10-02" status="notstarted"/>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3003">
+                        <name>Adjusting the inventory level for a product</name>
+                        <milestone planned="2025-10-02" status="notstarted"/>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3004">
+                        <name>Transferring stock between locations</name>
+                        <milestone planned="2025-10-02" status="notstarted"/>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3005">
+                        <name>Putting away received stock</name>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3006">
+                        <name>Generating a list of items to be picked</name>
+                        <milestone planned="2025-10-03" status="notstarted"/>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3007">
+                        <name>Viewing the inventory history of a product</name>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3008">
+                        <name>Defining a new warehouse</name>
+                        <milestone planned="2025-10-04" status="notstarted"/>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3009">
+                        <name>Defining the bin locations for a warehouse</name>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3010">
+                        <name>Assigning a product to a default bin location</name>
+                        <milestone planned="2025-10-05" status="notstarted"/>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3011">
+                        <name>Printing a barcode label for a product</name>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3012">
+                        <name>Printing a barcode label for a bin location</name>
+                        <milestone planned="2025-10-06" status="notstarted"/>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3013">
+                        <name>Performing a cycle count for a product</name>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3014">
+                        <name>Kitting an assembly from component products</name>
+                        <milestone planned="2025-10-07" status="notstarted"/>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3015">
+                        <name>Disassembling a kit into component products</name>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Replenishment and Purchasing</name>
+                    <feature seq="3101">
+                        <name>Generating a purchase order for a supplier</name>
+                        <milestone planned="2025-10-08" status="notstarted"/>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3102">
+                        <name>Setting a reorder point for a product</name>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3103">
+                        <name>Calculating the economic order quantity for a product</name>
+                        <milestone planned="2025-10-09" status="notstarted"/>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3104">
+                        <name>Tracking a shipment from a supplier</name>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3105">
+                        <name>Emailing a purchase order to a supplier</name>
+                        <milestone planned="2025-10-10" status="notstarted"/>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3106">
+                        <name>Receiving a bill from a supplier for a purchase order</name>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3107">
+                        <name>Creating a new supplier record</name>
+                        <milestone planned="2025-10-11" status="notstarted"/>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3108">
+                        <name>Assigning a product to a preferred supplier</name>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3109">
+                        <name>Viewing the purchase history of a product</name>
+                        <milestone planned="2025-10-12" status="notstarted"/>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3110">
+                        <name>Generating a report of products below reorder point</name>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3111">
+                        <name>Updating the cost of a product from a supplier bill</name>
+                        <milestone planned="2025-10-13" status="notstarted"/>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3112">
+                        <name>Processing a return to a supplier</name>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3113">
+                        <name>Generating a landed cost estimate for a purchase order</name>
+                        <milestone planned="2025-10-14" status="notstarted"/>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3114">
+                        <name>Approving a purchase order</name>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3115">
+                        <name>Rejecting a purchase order</name>
+                        <milestone planned="2025-10-15" status="notstarted"/>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Inventory Reporting</name>
+                    <feature seq="3201">
+                        <name>Generating a report of stock on hand</name>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3202">
+                        <name>Generating an inventory valuation report</name>
+                        <milestone planned="2025-10-16" status="notstarted"/>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3203">
+                        <name>Generating an inventory aging report</name>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3204">
+                        <name>Generating a report of inventory movement history</name>
+                        <milestone planned="2025-10-17" status="notstarted"/>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3205">
+                        <name>Forecasting the future demand for a product</name>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3206">
+                        <name>Analyzing the sales velocity of a product</name>
+                        <milestone planned="2025-10-18" status="notstarted"/>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3207">
+                        <name>Generating a report of committed stock</name>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3208">
+                        <name>Generating a report of available to sell stock</name>
+                        <milestone planned="2025-10-19" status="notstarted"/>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3209">
+                        <name>Assigning a serial number to a stock item</name>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3210">
+                        <name>Tracking the history of a serialized item</name>
+                        <milestone planned="2025-10-20" status="notstarted"/>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3211">
+                        <name>Assigning a lot number to a batch of stock</name>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <milestone planned="2025-10-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3212">
+                        <name>Tracking the expiration date of a lot</name>
+                        <milestone planned="2025-10-21" status="notstarted"/>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <milestone planned="2025-10-26" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3213">
+                        <name>Performing a product recall by lot number</name>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <milestone planned="2025-10-26" status="notstarted"/>
+                        <milestone planned="2025-10-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3214">
+                        <name>Generating a report of stock nearing expiration</name>
+                        <milestone planned="2025-10-22" status="notstarted"/>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <milestone planned="2025-10-26" status="notstarted"/>
+                        <milestone planned="2025-10-27" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="3215">
+                        <name>Generating a report of stock by warehouse</name>
+                        <milestone planned="2025-10-23" status="notstarted"/>
+                        <milestone planned="2025-10-24" status="notstarted"/>
+                        <milestone planned="2025-10-25" status="notstarted"/>
+                        <milestone planned="2025-10-26" status="notstarted"/>
+                        <milestone planned="2025-10-27" status="notstarted"/>
+                        <milestone planned="2025-10-28" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <ns2:progress count="0" completion="0"/>
+            </subject>
+            <ns2:progress count="0" completion="0"/>
+        </ns2:aspect>
+        <ns2:aspect>
+            <name>Product Catalog Management</name>
+            <info>
+                <subjectName>Module</subjectName>
+                <activityName>Business Process</activityName>
+                <featureName>User-Valued Function</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject>
+                <prefix>PCM</prefix>
+                <name>Product Information</name>
+                <activity>
+                    <name>Product Maintenance</name>
+                    <feature seq="4001">
+                        <name>Adding a new product to the catalog</name>
+                        <milestone planned="2025-11-01" status="notstarted"/>
+                        <milestone planned="2025-11-02" status="notstarted"/>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4002">
+                        <name>Associating a product with a category</name>
+                        <milestone planned="2025-11-01" status="notstarted"/>
+                        <milestone planned="2025-11-02" status="notstarted"/>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4003">
+                        <name>Uploading an image for a product</name>
+                        <milestone planned="2025-11-02" status="notstarted"/>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4004">
+                        <name>Editing the description of a product</name>
+                        <milestone planned="2025-11-02" status="notstarted"/>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4005">
+                        <name>Defining the weight and dimensions of a product</name>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4006">
+                        <name>Creating a new category</name>
+                        <milestone planned="2025-11-03" status="notstarted"/>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4007">
+                        <name>Creating a new product attribute</name>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4008">
+                        <name>Assigning an attribute to a product</name>
+                        <milestone planned="2025-11-04" status="notstarted"/>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4009">
+                        <name>Creating product variants</name>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4010">
+                        <name>Defining the relationship between products</name>
+                        <milestone planned="2025-11-05" status="notstarted"/>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4011">
+                        <name>Discontinuing a product</name>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4012">
+                        <name>Importing a product catalog from a CSV file</name>
+                        <milestone planned="2025-11-06" status="notstarted"/>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4013">
+                        <name>Exporting a product catalog to a CSV file</name>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4014">
+                        <name>Adding a video for a product</name>
+                        <milestone planned="2025-11-07" status="notstarted"/>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4015">
+                        <name>Managing the SEO metadata for a product page</name>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Pricing and Costing</name>
+                    <feature seq="4101">
+                        <name>Defining the pricing tiers for a product</name>
+                        <milestone planned="2025-11-08" status="notstarted"/>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4102">
+                        <name>Setting the standard price for a product</name>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4103">
+                        <name>Setting the cost price for a product</name>
+                        <milestone planned="2025-11-09" status="notstarted"/>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4104">
+                        <name>Creating a customer-specific price list</name>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4105">
+                        <name>Managing promotional pricing</name>
+                        <milestone planned="2025-11-10" status="notstarted"/>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4106">
+                        <name>Defining currency exchange rates for pricing</name>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4107">
+                        <name>Applying a volume discount to a product</name>
+                        <milestone planned="2025-11-11" status="notstarted"/>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4108">
+                        <name>Viewing the price history of a product</name>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4109">
+                        <name>Bulk updating the prices of products</name>
+                        <milestone planned="2025-11-12" status="notstarted"/>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4110">
+                        <name>Linking a product to a supplier catalog</name>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4111">
+                        <name>Storing a manufacturer part number (MPN)</name>
+                        <milestone planned="2025-11-13" status="notstarted"/>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4112">
+                        <name>Creating a bill of materials (BOM) for a product</name>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <milestone planned="2025-11-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4113">
+                        <name>Calculating the cost of a BOM</name>
+                        <milestone planned="2025-11-14" status="notstarted"/>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <milestone planned="2025-11-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4114">
+                        <name>Revising a bill of materials</name>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <milestone planned="2025-11-19" status="notstarted"/>
+                        <milestone planned="2025-11-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="4115">
+                        <name>Generating a report of products with no price</name>
+                        <milestone planned="2025-11-15" status="notstarted"/>
+                        <milestone planned="2025-11-16" status="notstarted"/>
+                        <milestone planned="2025-11-17" status="notstarted"/>
+                        <milestone planned="2025-11-18" status="notstarted"/>
+                        <milestone planned="2025-11-19" status="notstarted"/>
+                        <milestone planned="2025-11-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <ns2:progress count="0" completion="0"/>
+            </subject>
+            <ns2:progress count="0" completion="0"/>
+        </ns2:aspect>
+        <ns2:aspect>
+            <name>Financial Management</name>
+            <info>
+                <subjectName>Module</subjectName>
+                <activityName>Business Process</activityName>
+                <featureName>User-Valued Function</featureName>
+                <milestoneName>Development Milestone</milestoneName>
+                <milestoneInfo effort="1">
+                    <name>Domain Walkthrough</name>
+                </milestoneInfo>
+                <milestoneInfo effort="40">
+                    <name>Design</name>
+                </milestoneInfo>
+                <milestoneInfo effort="3">
+                    <name>Design Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="45">
+                    <name>Code</name>
+                </milestoneInfo>
+                <milestoneInfo effort="10">
+                    <name>Code Inspection</name>
+                </milestoneInfo>
+                <milestoneInfo effort="1">
+                    <name>Promote to Build</name>
+                </milestoneInfo>
+            </info>
+            <subject>
+                <prefix>FIN</prefix>
+                <name>Accounting</name>
+                <activity>
+                    <name>Accounts Receivable</name>
+                    <feature seq="5001">
+                        <name>Generating an invoice from a sales order</name>
+                        <milestone planned="2025-12-01" status="notstarted"/>
+                        <milestone planned="2025-12-02" status="notstarted"/>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5002">
+                        <name>Receiving a payment from a customer</name>
+                        <milestone planned="2025-12-01" status="notstarted"/>
+                        <milestone planned="2025-12-02" status="notstarted"/>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5003">
+                        <name>Applying a payment to an invoice</name>
+                        <milestone planned="2025-12-02" status="notstarted"/>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5004">
+                        <name>Managing a credit memo</name>
+                        <milestone planned="2025-12-02" status="notstarted"/>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5005">
+                        <name>Processing a refund for a customer</name>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5006">
+                        <name>Calculating finance charges on an overdue invoice</name>
+                        <milestone planned="2025-12-03" status="notstarted"/>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5007">
+                        <name>Generating an accounts receivable aging report</name>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5008">
+                        <name>Sending a reminder for an overdue invoice</name>
+                        <milestone planned="2025-12-04" status="notstarted"/>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5009">
+                        <name>Integrating with a payment gateway</name>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5010">
+                        <name>Processing a credit card payment</name>
+                        <milestone planned="2025-12-05" status="notstarted"/>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>Accounts Payable</name>
+                    <feature seq="5101">
+                        <name>Entering a bill from a vendor</name>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5102">
+                        <name>Scheduling a bill for payment</name>
+                        <milestone planned="2025-12-06" status="notstarted"/>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5103">
+                        <name>Processing a payment to a vendor</name>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5104">
+                        <name>Managing a vendor credit</name>
+                        <milestone planned="2025-12-07" status="notstarted"/>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5105">
+                        <name>Generating an accounts payable aging report</name>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5106">
+                        <name>Printing a check for a vendor payment</name>
+                        <milestone planned="2025-12-08" status="notstarted"/>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5107">
+                        <name>Voiding a check</name>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5108">
+                        <name>Approving a bill for payment</name>
+                        <milestone planned="2025-12-09" status="notstarted"/>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5109">
+                        <name>Generating a 1099 report for a vendor</name>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5110">
+                        <name>Processing an ACH payment to a vendor</name>
+                        <milestone planned="2025-12-10" status="notstarted"/>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <activity>
+                    <name>General Ledger and Reporting</name>
+                    <feature seq="5201">
+                        <name>Posting a transaction to the general ledger</name>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5202">
+                        <name>Performing a bank reconciliation</name>
+                        <milestone planned="2025-12-11" status="notstarted"/>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5203">
+                        <name>Generating a profit and loss statement</name>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5204">
+                        <name>Generating a balance sheet</name>
+                        <milestone planned="2025-12-12" status="notstarted"/>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5205">
+                        <name>Generating a statement of cash flows</name>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5206">
+                        <name>Managing the chart of accounts</name>
+                        <milestone planned="2025-12-13" status="notstarted"/>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5207">
+                        <name>Closing a financial period</name>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <milestone planned="2025-12-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5208">
+                        <name>Creating a journal entry</name>
+                        <milestone planned="2025-12-14" status="notstarted"/>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <milestone planned="2025-12-19" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5209">
+                        <name>Reversing a journal entry</name>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <milestone planned="2025-12-19" status="notstarted"/>
+                        <milestone planned="2025-12-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <feature seq="5210">
+                        <name>Generating a trial balance report</name>
+                        <milestone planned="2025-12-15" status="notstarted"/>
+                        <milestone planned="2025-12-16" status="notstarted"/>
+                        <milestone planned="2025-12-17" status="notstarted"/>
+                        <milestone planned="2025-12-18" status="notstarted"/>
+                        <milestone planned="2025-12-19" status="notstarted"/>
+                        <milestone planned="2025-12-20" status="notstarted"/>
+                        <ns2:progress count="0" completion="0"/>
+                    </feature>
+                    <ns2:progress count="0" completion="0"/>
+                </activity>
+                <ns2:progress count="0" completion="0"/>
+            </subject>
+            <ns2:progress count="0" completion="0"/>
+        </ns2:aspect>
+        <ns2:progress count="0" completion="0"/>
+    </ns2:project>
+    <ns2:progress count="0" completion="0"/>
+</ns2:program>

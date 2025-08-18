@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:program xmlns:ns2="http://www.nebulon.com/xml/2004/fddi" xmlns:ns3="net.sourceforge.fddtools.fddi.extension">
+    <name>New Program</name>
+    <ns2:project>
+        <name>New Project</name>
+        <ns2:progress count="0" completion="0"/>
+    </ns2:project>
+    <ns2:progress count="0" completion="0"/>
+</ns2:program>
