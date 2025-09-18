@@ -12,7 +12,7 @@ struct DetailTitleBar: View {
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Color(.controlBackgroundColor)) // macOS-compatible background color
+                    .background(Color.platformControlBackground) // macOS-compatible background color
                     .cornerRadius(4)
 
                 // Node name
@@ -25,11 +25,11 @@ struct DetailTitleBar: View {
             }
             .padding(.horizontal)
             .padding(.vertical, 8)
-            .background(Color(.windowBackgroundColor)) // macOS-compatible background color
+            .background(Color.platformWindowBackground) // macOS-compatible background color
             .overlay(
                 Rectangle()
                     .frame(height: 1)
-                    .foregroundColor(Color(.separatorColor)), // macOS-compatible separator color
+                    .foregroundColor(Color.platformSeparatorColor), // macOS-compatible separator color
                 alignment: .bottom
             )
       

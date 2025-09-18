@@ -74,7 +74,7 @@ struct MilestoneDefinitionList: View {
                 .listStyle(.plain)
                 .frame(height: CGFloat(visibleRows) * 32)
                 .background(RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color(.separatorColor), lineWidth: 1))
+                    .stroke(Color.platformSeparatorColor, lineWidth: 1))
                 
                 HStack {
                     if editedDefinitions.isEmpty {

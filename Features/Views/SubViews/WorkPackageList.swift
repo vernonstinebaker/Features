@@ -50,7 +50,7 @@ struct WorkPackageList: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
-        .background(Color(.separatorColor).opacity(0.1))
+        .background(Color.platformSeparatorColor.opacity(0.1))
     }
     
     private var workPackageList: some View {
@@ -88,7 +88,7 @@ struct WorkPackageList: View {
         .frame(height: CGFloat(visibleRows) * 32)
         .padding(.horizontal, 8)
         .background(RoundedRectangle(cornerRadius: 8)
-            .stroke(Color(.separatorColor), lineWidth: 1))
+            .stroke(Color.platformSeparatorColor, lineWidth: 1))
     }
     
     private func addWorkPackage() {

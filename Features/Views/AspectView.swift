@@ -67,7 +67,7 @@ struct AspectView: View {
             }
             .padding()
         }
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
         .navigationTitle(aspect.name)
         .onAppear {
             if aspect.info == nil {

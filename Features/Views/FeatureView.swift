@@ -106,7 +106,7 @@ struct FeatureView: View {
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
-                .background(Color(.separatorColor).opacity(0.1))
+                .background(Color.platformSeparatorColor.opacity(0.1))
                 
                 ScrollView {
                     VStack(spacing: 0) {
@@ -121,7 +121,7 @@ struct FeatureView: View {
                 }
                 .frame(maxHeight: .infinity)
                 .background(RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color(.separatorColor), lineWidth: 1))
+                    .stroke(Color.platformSeparatorColor, lineWidth: 1))
             }
             .padding(.vertical, 8)
         } label: {

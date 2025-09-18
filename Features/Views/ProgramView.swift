@@ -22,6 +22,6 @@ struct ProgramView: View {
             }
             .padding()
         }
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
     }
 }

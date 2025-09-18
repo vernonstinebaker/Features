@@ -31,7 +31,7 @@ struct SubjectView: View {
             }
             .padding()
         }
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
         .navigationTitle(subject.name)
     }
 }

@@ -31,11 +31,11 @@ struct TreeViewToolbar: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 36)
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
         .overlay(
             Rectangle()
                 .frame(height: 1)
-                .foregroundColor(Color(.separatorColor).opacity(0.3)),
+                .foregroundColor(Color.platformSeparatorColor.opacity(0.3)),
             alignment: .top
         )
     }

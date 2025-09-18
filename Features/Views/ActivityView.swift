@@ -30,7 +30,7 @@ struct ActivityView: View {
             }
             .padding()
         }
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
         .navigationTitle(activity.name)
     }
 }

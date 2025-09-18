@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
 @main
 struct Features: App { // Assuming FeaturesApp.swift per your path
@@ -8,19 +11,22 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
     @State private var initialError: ErrorMessage?
     
     var body: some Scene {
-        DocumentGroup(newDocument: { FeaturesDocument() }) { file in 
+        DocumentGroup(newDocument: { FeaturesDocument() }) { file in
             ContentView(document: file.document)
-                .environmentObject(UIState())
                 .environment(\.initialError, initialError)
                 .sheet(isPresented: $showingSaveDialog) {
                     if shouldCloseAfterDismiss {
                         shouldCloseAfterDismiss = false
                         DispatchQueue.main.async {
+#if os(macOS)
                             if isQuitting {
                                 NSApplication.shared.terminate(nil)
                             } else {
                                 NSApplication.shared.keyWindow?.close()
                             }
+#else
+                            // No equivalent on non-macOS platforms
+#endif
                         }
                     }
                 } content: {
@@ -36,12 +42,23 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
                     }
                 }
         }
+#if os(macOS)
         .commands {
-            CommandGroup(replacing: .saveItem) {
-                Button("Save") {
-                    NSDocumentController.shared.currentDocument?.save(nil)
+            CommandGroup(after: .newItem) {
+                Button("Import…") {
+                    ImportCoordinator.importWithUI()
                 }
-                .keyboardShortcut("s", modifiers: .command)
+                .keyboardShortcut("i", modifiers: .command)
+            }
+            CommandGroup(replacing: .saveItem) {
+                        Button("Save") {
+#if os(macOS)
+                            NSDocumentController.shared.currentDocument?.save(nil)
+#else
+                            // No-op on non-macOS platforms
+#endif
+                        }
+                        .keyboardShortcut("s", modifiers: .command)
             }
             CommandGroup(replacing: .windowList) {
                 Button("Close") {
@@ -66,6 +83,7 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
                 .keyboardShortcut("q", modifiers: .command)
             }
         }
+#endif
     }
 }
 

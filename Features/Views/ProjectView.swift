@@ -26,7 +26,7 @@ struct ProjectView: View {
             }
             .padding()
         }
-        .background(Color(.windowBackgroundColor))
+        .background(Color.platformWindowBackground)
         .onAppear {
             DispatchQueue.main.async {
                 nameFieldIsFocused = true

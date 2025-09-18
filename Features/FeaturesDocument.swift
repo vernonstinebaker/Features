@@ -126,7 +126,11 @@ class FeaturesDocument: ReferenceFileDocument {
     }
 
     func save(_ sender: Any?) throws {
+#if os(macOS)
         NSDocumentController.shared.currentDocument?.save(sender)
+#else
+        // Saving via NSDocumentController is macOS-only; no-op on other platforms.
+#endif
         DocumentDirtyTracker.shared.reset()
     }
 
@@ -200,18 +204,6 @@ class FeaturesDocument: ReferenceFileDocument {
             }
             target.unassignedFeatureManager.insertFeature(feature, at: originalIndex)
         }
-    }
-
-    func loadFDDIXML(from url: URL) throws {
-        let data = try Data(contentsOf: url)
-        #if canImport(XMLCoder)
-        let program = try FDDIXMLMapper.decode(data: data)
-        self.rootNode = program
-        setUndoManager(for: program)
-        unassignedFeatureManager.setFeatures(newFeatures: [])
-        #else
-        throw NSError(domain: "FDDIXML", code: -1, userInfo: [NSLocalizedDescriptionKey: "XMLCoder not available in this build"])
-        #endif
     }
 }
 

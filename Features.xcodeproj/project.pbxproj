@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3DD1FE612E7C2C1A00D3AF15 /* XMLCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 3DD1FE602E7C2C1A00D3AF15 /* XMLCoder */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3D76EEFF2D38D272001EBCD3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3DD1FE612E7C2C1A00D3AF15 /* XMLCoder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +130,7 @@
 			);
 			name = Features;
 			packageProductDependencies = (
+				3DD1FE602E7C2C1A00D3AF15 /* XMLCoder */,
 			);
 			productName = Features;
 			productReference = 3D76EEEA2D38D271001EBCD3 /* Features.app */;
@@ -208,6 +214,9 @@
 			);
 			mainGroup = 3D76EEE12D38D271001EBCD3;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3DD1FE5F2E7C2C1A00D3AF15 /* XCRemoteSwiftPackageReference "XMLCoder" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3D76EEEB2D38D271001EBCD3 /* Products */;
 			projectDirPath = "";
@@ -620,6 +629,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3DD1FE5F2E7C2C1A00D3AF15 /* XCRemoteSwiftPackageReference "XMLCoder" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/CoreOffice/XMLCoder.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.17.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3DD1FE602E7C2C1A00D3AF15 /* XMLCoder */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3DD1FE5F2E7C2C1A00D3AF15 /* XCRemoteSwiftPackageReference "XMLCoder" */;
+			productName = XMLCoder;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3D76EEE22D38D271001EBCD3 /* Project object */;
 }
