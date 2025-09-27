@@ -9,15 +9,26 @@ public class UndoablePublished<Value>: ObservableObject {
     public var wrappedValue: Value {
         get { value }
         set {
-            objectWillChange.send()
-             guard let undoManager = UndoManagerSingleton.shared.undoManager else {
-                value = newValue
+            if !Thread.isMainThread {
+                DispatchQueue.main.async { [weak self] in
+                    self?.wrappedValue = newValue
+                }
                 return
             }
+
+            objectWillChange.send()
+
+            guard let undoManager = UndoManagerSingleton.shared.undoManager else {
+                value = newValue
+                DocumentDirtyTracker.shared.setDirty()
+                return
+            }
+
             let oldValue = value
             undoManager.registerUndo(withTarget: self) { target in
                 target.wrappedValue = oldValue
             }
+
             value = newValue
             DocumentDirtyTracker.shared.setDirty()
         }

@@ -41,7 +41,18 @@ struct ContentView: View {
         }
         .environmentObject(uiState)
         .onAppear {
+            #if DEBUG
+            // Start the app showing the Parking Lot tab so we can capture FlowLayout logs
+            if document.rootNode == nil {
+                document.createRootNode(rootNodeType: .program)
+                print("[ContentView] DEBUG created root node")
+            }
+            uiState.selectNode(document.rootNode)
+            uiState.setTab(2)
+            print("[ContentView] DEBUG onAppear - selectedTab set to 2 (Parking Lot)")
+            #else
             uiState.setTab(0)
+            #endif
             document.undoManager = undoManager
             uiState.setupSubscriber(document: document)
         }

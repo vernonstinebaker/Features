@@ -2,8 +2,8 @@ import SwiftUI
 
 struct FeatureBoxView: View {
     @Binding var featureName: String
-    @EnvironmentObject var uiState: UIState
     @ObservedObject var feature: Feature
+    var scale: CGFloat = 1.0
 
     private var currentProgress: Progress? {
         feature.progress
@@ -16,31 +16,40 @@ struct FeatureBoxView: View {
     }()
 
     var body: some View {
+        let boxWidth = ViewConstants.width * scale
+        let boxHeight = ViewConstants.height * scale
+        let textPadding = 10 * scale
+        let titleFont = Font.system(size: 16 * scale, weight: .semibold)
+        let dateFont = Font.system(size: 12 * scale, weight: .bold)
+        let maxTextHeight = 155 * scale
+        let dateHeight = 30 * scale
+        let cornerRadius = ViewConstants.cornerRadius * scale
+        let borderWidth = ViewConstants.borderWidth * scale
+
         VStack(spacing: 0) {
             TextEditor(text: $featureName)
-                .font(.headline)
+                .font(titleFont)
                 .foregroundColor(.black)
-                .padding(10)
+                .padding(textPadding)
                 .background(Color.clear)
-                .cornerRadius(ViewConstants.cornerRadius)
+                .cornerRadius(cornerRadius)
                 .multilineTextAlignment(.center)
                 .scrollContentBackground(.hidden)
-                .frame(maxHeight: 155)
+                .frame(maxHeight: maxTextHeight)
 
-            FeatureProgressView(progress: currentProgress)
+            FeatureProgressView(progress: currentProgress, scale: scale)
 
             Text(Self.dateFormatter.string(from: feature.dueDate))
-                .font(.caption)
-                .bold()
+                .font(dateFont)
                 .foregroundColor(.black)
-                .frame(height: 30)
+                .frame(height: dateHeight)
 
             Spacer()
         }
         .background(backgroundColor)
-        .border(Color.black, width: ViewConstants.borderWidth)
-        .cornerRadius(ViewConstants.cornerRadius)
-        .frame(width: ViewConstants.width, height: ViewConstants.height)
+        .border(Color.black, width: borderWidth)
+        .cornerRadius(cornerRadius)
+        .frame(width: boxWidth, height: boxHeight)
         .contentShape(Rectangle())
     }
 

@@ -16,6 +16,12 @@ struct TreeView: View {
                     )
                 }
                 .padding(.leading, 8)
+                .background(
+                    GeometryReader { geometry in
+                        Color.clear
+                            .preference(key: SizePreferenceKey.self, value: geometry.size)
+                    }
+                )
             }
 
             TreeViewToolbar(selectedNode: uiState.selectedNode, onAdd: {

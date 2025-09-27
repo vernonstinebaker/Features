@@ -3,7 +3,8 @@ import SwiftUI
 struct FeatureProgressView: View {
     let progress: Progress?
     @EnvironmentObject var document: FeaturesDocument
-    
+    var scale: CGFloat = 1.0
+
     private var percentageText: String {
         guard let progress = progress, let milestones = progress.milestones, !milestones.isEmpty else {
            return "0%"
@@ -17,36 +18,41 @@ struct FeatureProgressView: View {
     }
 
     var body: some View {
+        let barHeight = ViewConstants.progressBarHeight * scale
+        let cornerRadius = ViewConstants.cornerRadius * scale
+        let strokeWidth: CGFloat = 0.5 * scale
+        let fontSize: CGFloat = 12 * scale
+
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 Rectangle()
                     .fill(Color.white)
-                    .frame(height: ViewConstants.progressBarHeight)
+                    .frame(height: barHeight)
 
                 Rectangle()
                     .fill(Color.yellow.opacity(0.5))
                     .frame(
                         width: geometry.size.width * (progress != nil && progress!.milestones != nil && !progress!.milestones!.isEmpty ? CGFloat(Double(progress!.completed) / Double(progress!.milestones!.reduce(0, { $0 + ($1.definition?.effort ?? 0) }))) : 0),
-                        height: ViewConstants.progressBarHeight
+                        height: barHeight
                     )
 
                 Text(percentageText)
                     .frame(
                         width: geometry.size.width,
-                        height: ViewConstants.progressBarHeight,
+                        height: barHeight,
                         alignment: .center
                     )
-                    .font(.caption)
+                    .font(.system(size: fontSize))
                     .bold()
                     .foregroundColor(.black)
             }
-            .frame(height: ViewConstants.progressBarHeight)
+            .frame(height: barHeight)
             .overlay(
-                RoundedRectangle(cornerRadius: ViewConstants.cornerRadius)
-                    .stroke(Color.black, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .stroke(Color.black, lineWidth: strokeWidth)
             )
-            .cornerRadius(ViewConstants.cornerRadius)
+            .cornerRadius(cornerRadius)
         }
-        .frame(height: ViewConstants.progressBarHeight)
+        .frame(height: barHeight)
     }
 }

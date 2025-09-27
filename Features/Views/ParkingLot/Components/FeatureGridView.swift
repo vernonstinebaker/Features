@@ -7,6 +7,7 @@ struct FeatureGridView: View {
     @Binding var draggedFeature: Feature?
     @Binding var isDragging: Bool
     @State private var features: [Feature] = []
+    @State private var fitLayout: ParkingLotFitLayout? = nil
 
     init(draggedFeature: Binding<Feature?>, isDragging: Binding<Bool>) {
         _draggedFeature = draggedFeature
@@ -15,20 +16,41 @@ struct FeatureGridView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            ScrollView {
-                if let selectedNode = uiState.selectedNode {
-                    renderActivityGroups(from: selectedNode, availableWidth: geometry.size.width - 40)
+            ZStack(alignment: .topTrailing) {
+                if uiState.isParkingLotFitActive, let layout = fitLayout {
+                    FitParkingLotView(layout: layout)
+                } else {
+                    defaultParkingLot(availableWidth: geometry.size.width - 40)
                 }
+
+                fitControls(containerSize: geometry.size)
+                    .padding(.top, 12)
+                    .padding(.trailing, 12)
+            }
+            .onChange(of: geometry.size) { _, newSize in
+                recalculateFitLayout(for: newSize)
             }
         }
         .onAppear {
             if let selectedNode = uiState.selectedNode {
                 features = selectedNode.getChildren(ofType: .feature)
             }
+            uiState.isParkingLotFitActive = false
+            fitLayout = nil
         }
-        .onChange(of: uiState.selectedNode) {
+        .onChange(of: uiState.selectedNode) { _ in
             if let selectedNode = uiState.selectedNode {
                 features = selectedNode.getChildren(ofType: .feature)
+            }
+            uiState.isParkingLotFitActive = false
+            fitLayout = nil
+        }
+    }
+
+    private func defaultParkingLot(availableWidth: CGFloat) -> some View {
+        ScrollView {
+            if let selectedNode = uiState.selectedNode {
+                renderActivityGroups(from: selectedNode, availableWidth: availableWidth)
             }
         }
     }
@@ -54,6 +76,58 @@ struct FeatureGridView: View {
         }
     }
 
+    private func fitControls(containerSize: CGSize) -> some View {
+        HStack(spacing: 8) {
+            Button(action: { activateFitLayout(for: containerSize) }) {
+                Image(systemName: "rectangle.expand.vertical")
+            }
+            .help("Fit parking lot to canvas")
+
+            Button(action: resetToDefault) {
+                Image(systemName: "arrow.uturn.backward")
+            }
+            .disabled(!uiState.isParkingLotFitActive)
+            .help("Return to default layout")
+        }
+        .padding(8)
+        .background(.ultraThinMaterial)
+        .cornerRadius(8)
+    }
+
+    private func activateFitLayout(for size: CGSize) {
+        guard let selectedNode = uiState.selectedNode else { return }
+        fitLayout = ParkingLotFitPlanner.computeLayout(
+            containerSize: size,
+            groups: buildActivityGroups(from: selectedNode)
+        )
+        uiState.isParkingLotFitActive = fitLayout != nil
+    }
+
+    private func recalculateFitLayout(for size: CGSize) {
+        guard uiState.isParkingLotFitActive, let selectedNode = uiState.selectedNode else { return }
+        fitLayout = ParkingLotFitPlanner.computeLayout(
+            containerSize: size,
+            groups: buildActivityGroups(from: selectedNode)
+        )
+    }
+
+    private func resetToDefault() {
+        uiState.isParkingLotFitActive = false
+        fitLayout = nil
+    }
+
+    private func buildActivityGroups(from node: FDDNode) -> [ParkingLotFitGroupInput] {
+        let allFeatures = node.getChildren(ofType: .feature)
+        let activityOrder = getActivityOrder(from: node)
+        let groupedFeatures = Dictionary(grouping: allFeatures) { ($0.parent as? Activity)?.id }
+
+        return activityOrder.compactMap { activity in
+            guard let rawFeatures = groupedFeatures[activity.id] else { return nil }
+            let features = rawFeatures.compactMap { $0 as? Feature }
+            return ParkingLotFitGroupInput(title: activity.name, features: features)
+        }
+    }
+
     private func itemBinding(for activity: Activity) -> Binding<[Feature]> {
         Binding<[Feature]>(
             get: {
@@ -68,7 +142,7 @@ struct FeatureGridView: View {
                             mutableFeatures[index] = feature
                         }
                     }
-                    self.features = mutableFeatures
+                    features = mutableFeatures
                 }
             }
         )
@@ -90,5 +164,74 @@ struct FeatureGridView: View {
             traverse(node)
         }
         return activities
+    }
+}
+
+// MARK: - Fit Layout Rendering
+
+private struct FitParkingLotView: View {
+    let layout: ParkingLotFitLayout
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: layout.rowSpacing) {
+                ForEach(layout.rows) { row in
+                    HStack(alignment: .top, spacing: layout.groupSpacing) {
+                        ForEach(row.groups) { group in
+                            FitGroupView(group: group, layout: layout)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, layout.horizontalMargin / 2)
+            .padding(.vertical, layout.verticalMargin / 2)
+        }
+    }
+}
+
+private struct FitGroupView: View {
+    let group: ParkingLotFitLayout.Group
+    let layout: ParkingLotFitLayout
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: layout.sectionSpacing) {
+            Text(group.title)
+                .font(.system(size: 17 * layout.scale, weight: .semibold))
+                .frame(maxWidth: .infinity, alignment: .center)
+
+            ForEach(Array(group.featureRows.enumerated()), id: \.offset) { _, features in
+                HStack(alignment: .top, spacing: layout.spacing) {
+                    ForEach(features, id: \.id) { feature in
+                        FitFeatureCard(feature: feature, layout: layout)
+                    }
+                }
+            }
+        }
+        .padding(layout.padding)
+        .background(
+            RoundedRectangle(cornerRadius: 10 * layout.scale)
+                .stroke(Color.gray.opacity(0.3), lineWidth: 1 * layout.scale)
+        )
+        .frame(width: group.size.width, height: group.size.height, alignment: .topLeading)
+    }
+}
+
+private struct FitFeatureCard: View {
+    @ObservedObject var feature: Feature
+    let layout: ParkingLotFitLayout
+
+    private var scale: CGFloat { layout.scale }
+
+    var body: some View {
+        FeatureBoxView(
+            featureName: Binding(
+                get: { feature.name },
+                set: { newValue in
+                    feature.name = newValue
+                }
+            ),
+            feature: feature,
+            scale: scale
+        )
     }
 }

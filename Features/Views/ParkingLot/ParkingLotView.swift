@@ -27,6 +27,7 @@ struct ParkingLotView: View {
                                     ),
                                     feature: feature
                                 )
+                                .environmentObject(uiState)
                                 Spacer()
                             }
                         }

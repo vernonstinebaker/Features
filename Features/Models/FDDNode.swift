@@ -145,8 +145,22 @@ class FDDNode: ObservableObject, Identifiable, Hashable, Codable {
         }
     }
     
+    private var isCalculatingProgress = false
+
     func calculateProgress() {
-        let childProgress = children.compactMap { $0.progress }
+        if !Thread.isMainThread {
+            DispatchQueue.main.async { [weak self] in
+                self?.calculateProgress()
+            }
+            return
+        }
+
+        if isCalculatingProgress { return }
+        isCalculatingProgress = true
+        defer { isCalculatingProgress = false }
+
+        let snapshot = children
+        let childProgress = snapshot.compactMap { $0.progress }
         
         guard !childProgress.isEmpty else {
             progress = nil

@@ -3,6 +3,13 @@ import SwiftUI
 import Combine
 
 class UIState: ObservableObject {
+    // Zoom / Pan state for the parking-lot chart
+    @Published var parkingLotScale: CGFloat = 1.0
+    @Published var parkingLotOffset: CGSize = .zero
+    @Published var isParkingLotFitActive: Bool = false
+    @Published var isParkingLotZoomEnabled: Bool = false
+
+
     @Published var selectedNode: FDDNode?
     @Published var selectedTab: Int = 0
     var selectedNodeId: UUID?
