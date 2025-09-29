@@ -33,7 +33,7 @@ struct ContentView: View {
         } detail: {
             if uiState.selectedNode != nil {
                 ViewManager()
-                    .environmentObject(uiState)
+        .environmentObject(uiState)
                     .environmentObject(document)
             } else {
                 Text("Select a node to view details")
@@ -55,6 +55,24 @@ struct ContentView: View {
             #endif
             document.undoManager = undoManager
             uiState.setupSubscriber(document: document)
+            #if os(macOS)
+            // Apply saved window size (fallback to generous default) and start persistence observer.
+            // Apply saved size as early as possible and start observing.
+            DispatchQueue.main.async {
+                if let window = NSApplication.shared.windows.first {
+                    WindowSizePersistence.shared.applySavedSizeOrDefault(to: window)
+                    WindowSizePersistence.shared.start()
+                } else {
+                    // Fallback: retry shortly if window not yet available
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                        if let window = NSApplication.shared.windows.first {
+                            WindowSizePersistence.shared.applySavedSizeOrDefault(to: window)
+                            WindowSizePersistence.shared.start()
+                        }
+                    }
+                }
+            }
+            #endif
         }
         .alert(item: $errorMessage) { error in
             Alert(

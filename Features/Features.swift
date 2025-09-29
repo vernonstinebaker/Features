@@ -14,6 +14,17 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
         DocumentGroup(newDocument: { FeaturesDocument() }) { file in
             ContentView(document: file.document)
                 .environment(\.initialError, initialError)
+                .onAppear {
+#if os(macOS)
+                    // Apply saved size for each document window as it appears.
+                    DispatchQueue.main.async {
+                        NSApplication.shared.windows.forEach { w in
+                            WindowSizePersistence.shared.applySavedSizeOrDefault(to: w)
+                        }
+                        WindowSizePersistence.shared.start()
+                    }
+#endif
+                }
                 .sheet(isPresented: $showingSaveDialog) {
                     if shouldCloseAfterDismiss {
                         shouldCloseAfterDismiss = false
@@ -43,12 +54,25 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
                 }
         }
 #if os(macOS)
+        .defaultSize(width: {
+            let w = UserDefaults.standard.double(forKey: "WindowSizePersistence.width")
+            return w > 0 ? max(w, 1200) : 1800
+        }(), height: {
+            let h = UserDefaults.standard.double(forKey: "WindowSizePersistence.height")
+            return h > 0 ? max(h, 800) : 1200
+        }())
         .commands {
             CommandGroup(after: .newItem) {
                 Button("Import…") {
                     ImportCoordinator.importWithUI()
                 }
                 .keyboardShortcut("i", modifiers: .command)
+                Divider()
+                Button("Reset Window Size") {
+                    WindowSizePersistence.shared.reset()
+                }
+                .keyboardShortcut("0", modifiers: [.command, .option])
+                .help("Clear persisted size and apply default to all windows")
             }
             CommandGroup(replacing: .saveItem) {
                         Button("Save") {

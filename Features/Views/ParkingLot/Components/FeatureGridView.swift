@@ -8,6 +8,8 @@ struct FeatureGridView: View {
     @Binding var isDragging: Bool
     @State private var features: [Feature] = []
     @State private var fitLayout: ParkingLotFitLayout? = nil
+    @State private var optimalLayoutResult: OptimalLayoutResult? = nil
+    @State private var showFitMetrics: Bool = false
 
     init(draggedFeature: Binding<Feature?>, isDragging: Binding<Bool>) {
         _draggedFeature = draggedFeature
@@ -17,8 +19,26 @@ struct FeatureGridView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .topTrailing) {
-                if uiState.isParkingLotFitActive, let layout = fitLayout {
-                    FitParkingLotView(layout: layout)
+                if uiState.isParkingLotFitActive {
+                    if uiState.parkingLotPackingMode == .optimal {
+                        if let optimalResult = optimalLayoutResult {
+                            ScrollView([.horizontal, .vertical]) {
+                                OptimalParkingLotCanvas(
+                                    layoutResult: optimalResult,
+                                    spacing: 12,
+                                    groupPadding: 12,
+                                    headerHeight: 32
+                                )
+                            }
+                        } else {
+                            Text("Calculating optimal layout...")
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
+                    } else if let layout = fitLayout {
+                        FitParkingLotView(layout: layout)
+                    } else {
+                        defaultParkingLot(availableWidth: geometry.size.width - 40)
+                    }
                 } else {
                     defaultParkingLot(availableWidth: geometry.size.width - 40)
                 }
@@ -26,6 +46,19 @@ struct FeatureGridView: View {
                 fitControls(containerSize: geometry.size)
                     .padding(.top, 12)
                     .padding(.trailing, 12)
+                if showFitMetrics, uiState.isParkingLotFitActive {
+                    if uiState.parkingLotPackingMode == .optimal, let optimalResult = optimalLayoutResult {
+                        OptimalLayoutStatsView(layoutResult: optimalResult)
+                            .padding(.top, 60)
+                            .padding(.trailing, 12)
+                            .transition(.opacity)
+                    } else if let layout = fitLayout {
+                        FitMetricsOverlay(layout: layout, mode: uiState.parkingLotPackingMode)
+                            .padding(.top, 60)
+                            .padding(.trailing, 12)
+                            .transition(.opacity)
+                    }
+                }
             }
             .onChange(of: geometry.size) { _, newSize in
                 recalculateFitLayout(for: newSize)
@@ -44,6 +77,7 @@ struct FeatureGridView: View {
             }
             uiState.isParkingLotFitActive = false
             fitLayout = nil
+            optimalLayoutResult = nil
         }
     }
 
@@ -78,6 +112,27 @@ struct FeatureGridView: View {
 
     private func fitControls(containerSize: CGSize) -> some View {
         HStack(spacing: 8) {
+            Picker("Packing", selection: $uiState.parkingLotPackingMode) {
+                ForEach(UIState.ParkingLotPackingMode.allCases) { mode in
+                    Text(mode.label).tag(mode)
+                }
+            }
+            .onChange(of: uiState.parkingLotPackingMode) { _, _ in
+                if uiState.isParkingLotFitActive {
+                    if let selectedNode = uiState.selectedNode {
+                        if uiState.parkingLotPackingMode == .optimal {
+                            calculateOptimalLayout(containerSize: containerSize, from: selectedNode)
+                        } else {
+                            fitLayout = ParkingLotFitPlanner.computeLayout(
+                                containerSize: containerSize,
+                                groups: buildActivityGroups(from: selectedNode),
+                                mode: uiState.parkingLotPackingMode
+                            )
+                        }
+                    }
+                }
+            }
+            .help("Select packing strategy")
             Button(action: { activateFitLayout(for: containerSize) }) {
                 Image(systemName: "rectangle.expand.vertical")
             }
@@ -88,6 +143,11 @@ struct FeatureGridView: View {
             }
             .disabled(!uiState.isParkingLotFitActive)
             .help("Return to default layout")
+            Button(action: { showFitMetrics.toggle() }) {
+                Image(systemName: showFitMetrics ? "eye.slash" : "eye")
+            }
+            .disabled(!uiState.isParkingLotFitActive)
+            .help(showFitMetrics ? "Hide metrics" : "Show metrics")
         }
         .padding(8)
         .background(.ultraThinMaterial)
@@ -96,23 +156,53 @@ struct FeatureGridView: View {
 
     private func activateFitLayout(for size: CGSize) {
         guard let selectedNode = uiState.selectedNode else { return }
-        fitLayout = ParkingLotFitPlanner.computeLayout(
-            containerSize: size,
-            groups: buildActivityGroups(from: selectedNode)
-        )
-        uiState.isParkingLotFitActive = fitLayout != nil
+        
+        if uiState.parkingLotPackingMode == .optimal {
+            calculateOptimalLayout(containerSize: size, from: selectedNode)
+        } else {
+            fitLayout = ParkingLotFitPlanner.computeLayout(
+                containerSize: size,
+                groups: buildActivityGroups(from: selectedNode),
+                mode: uiState.parkingLotPackingMode
+            )
+            optimalLayoutResult = nil
+        }
+        
+        uiState.isParkingLotFitActive = (fitLayout != nil || optimalLayoutResult != nil)
     }
 
     private func recalculateFitLayout(for size: CGSize) {
         guard uiState.isParkingLotFitActive, let selectedNode = uiState.selectedNode else { return }
-        fitLayout = ParkingLotFitPlanner.computeLayout(
-            containerSize: size,
-            groups: buildActivityGroups(from: selectedNode)
-        )
+        
+        if uiState.parkingLotPackingMode == .optimal {
+            calculateOptimalLayout(containerSize: size, from: selectedNode)
+        } else {
+            fitLayout = ParkingLotFitPlanner.computeLayout(
+                containerSize: size,
+                groups: buildActivityGroups(from: selectedNode),
+                mode: uiState.parkingLotPackingMode
+            )
+        }
     }
 
     private func resetToDefault() {
         uiState.isParkingLotFitActive = false
+        fitLayout = nil
+        optimalLayoutResult = nil
+    }
+    
+    private func calculateOptimalLayout(containerSize: CGSize, from node: FDDNode) {
+        let calculator = OptimalParkingLotLayoutCalculator(
+            canvasSize: containerSize,
+            featureAspectRatio: ViewConstants.width / ViewConstants.height,
+            spacing: 12,
+            margin: 20,
+            groupPadding: 12,
+            headerHeight: 32
+        )
+        
+        let groupInputs = buildActivityGroups(from: node)
+        optimalLayoutResult = calculator.calculateOptimalLayout(for: groupInputs)
         fitLayout = nil
     }
 
@@ -213,6 +303,60 @@ private struct FitGroupView: View {
                 .stroke(Color.gray.opacity(0.3), lineWidth: 1 * layout.scale)
         )
         .frame(width: group.size.width, height: group.size.height, alignment: .topLeading)
+    }
+}
+
+private struct FitMetricsOverlay: View {
+    let layout: ParkingLotFitLayout
+    let mode: UIState.ParkingLotPackingMode
+
+    private struct RowStat: Identifiable { let id = UUID(); let index: Int; let utilization: CGFloat }
+
+    private func rowUtilization(row: ParkingLotFitLayout.Row) -> CGFloat {
+        let groupsWidth = row.groups.reduce(CGFloat(0)) { $0 == 0 ? $1.size.width : $0 + layout.groupSpacing + $1.size.width }
+        let avail = layout.availableContentWidth
+        if avail <= 0 { return 0 }
+        return min(1.0, groupsWidth / avail)
+    }
+
+    private var rowStats: [RowStat] {
+        layout.rows.enumerated().map { (idx, row) in
+            RowStat(index: idx, utilization: rowUtilization(row: row))
+        }
+    }
+
+    private var avgUtil: CGFloat {
+        let utils = layout.rows.map { rowUtilization(row: $0) }
+        if utils.isEmpty { return 0 }
+        return utils.reduce(0,+)/CGFloat(utils.count)
+    }
+
+    private var minUtil: CGFloat { layout.rows.map { rowUtilization(row: $0) }.min() ?? 0 }
+    private var maxUtil: CGFloat { layout.rows.map { rowUtilization(row: $0) }.max() ?? 0 }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Fit Metrics - \(mode.label)").font(.headline)
+            Text(String(format: "Scale: %.3f", layout.scale))
+            Text(String(format: "Rows: %d", layout.rows.count))
+            Text(String(format: "Avg Row Util: %.1f%%", avgUtil*100))
+            Text(String(format: "Min Row Util: %.1f%%", minUtil*100))
+            Text(String(format: "Max Row Util: %.1f%%", maxUtil*100))
+            Divider()
+            ForEach(rowStats) { stat in
+                HStack {
+                    Text("Row \(stat.index+1)")
+                    Spacer()
+                    Text(String(format: "%.1f%%", stat.utilization*100))
+                }
+                .font(.caption)
+            }
+        }
+        .padding(10)
+        .background(.ultraThinMaterial)
+        .cornerRadius(8)
+        .shadow(radius: 4)
+        .frame(maxWidth: 200)
     }
 }
 
