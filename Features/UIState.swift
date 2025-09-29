@@ -3,27 +3,11 @@ import SwiftUI
 import Combine
 
 class UIState: ObservableObject {
-    enum ParkingLotPackingMode: String, CaseIterable, Identifiable {
-        case stableGapFill // Original gap-fill strategy preserving order mostly
-        case fullReorder   // Global reorder by size
-        case denseFill     // Aggressive gap fill + intra-shelf expansion
-        case optimal       // Advanced bin packing with optimal rectangle arrangement
-        var id: String { rawValue }
-        var label: String {
-            switch self {
-            case .stableGapFill: return "Gap Fill"
-            case .fullReorder: return "Full Reorder"
-            case .denseFill: return "Dense Fill"
-            case .optimal: return "Optimal"
-            }
-        }
-    }
     // Zoom / Pan state for the parking-lot chart
     @Published var parkingLotScale: CGFloat = 1.0
     @Published var parkingLotOffset: CGSize = .zero
     @Published var isParkingLotFitActive: Bool = false
     @Published var isParkingLotZoomEnabled: Bool = false
-    @Published var parkingLotPackingMode: ParkingLotPackingMode = .stableGapFill
 
 
     @Published var selectedNode: FDDNode?

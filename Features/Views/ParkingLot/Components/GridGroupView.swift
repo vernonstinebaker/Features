@@ -14,6 +14,7 @@ struct GridGroupView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.headline)
+                .foregroundColor(.primary)
                 .frame(maxWidth: .infinity, alignment: .center)
 
             let intrinsicWidth = calculateIntrinsicWidth(for: items)

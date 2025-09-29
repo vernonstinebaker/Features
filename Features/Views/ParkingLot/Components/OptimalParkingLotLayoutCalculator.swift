@@ -417,7 +417,7 @@ struct OptimalParkingLotCanvas: View {
                     Rectangle()
                         .stroke(Color.primary.opacity(0.3), lineWidth: 1)
                 )
-                .frame(width: canvasWidth + 40, height: canvasHeight + 40)
+                .frame(minWidth: canvasWidth + 40, minHeight: canvasHeight + 40)
             
             // Groups container
             ZStack(alignment: .topLeading) {
@@ -436,7 +436,7 @@ struct OptimalParkingLotCanvas: View {
                     }
                 }
             }
-            .frame(width: canvasWidth + 40, height: canvasHeight + 40, alignment: .topLeading)
+            .frame(minWidth: canvasWidth + 40, minHeight: canvasHeight + 40, alignment: .topLeading)
         }
     }
 }
@@ -466,19 +466,14 @@ struct OptimalGroupView: View {
                 // Group header - ensure it fits exactly within calculated headerHeight
                 Text(group.title)
                     .font(.system(size: max(14, 18 * scale), weight: .bold))
-                    .foregroundColor(.black)
+                    .foregroundColor(.primary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .frame(height: headerHeight)
                     .padding(.horizontal, groupPadding)
                     .background(
                         RoundedRectangle(cornerRadius: 6)
-                            .fill(Color.yellow.opacity(0.7))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6)
-                            .stroke(color, lineWidth: 2),
-                        alignment: .center
+                            .fill(.regularMaterial)
                     )
                 
                 // Features grid - use exact content area dimensions
