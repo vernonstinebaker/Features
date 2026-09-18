@@ -8,6 +8,10 @@ class UIState: ObservableObject {
     @Published var parkingLotOffset: CGSize = .zero
     @Published var isParkingLotFitActive: Bool = false
     @Published var isParkingLotZoomEnabled: Bool = false
+    
+    // Zoom / Pan state specifically for the fit-to-canvas view
+    @Published var fitCanvasScale: CGFloat = 1.0
+    @Published var fitCanvasOffset: CGSize = .zero
 
 
     @Published var selectedNode: FDDNode?

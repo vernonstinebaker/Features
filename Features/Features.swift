@@ -106,6 +106,51 @@ struct Features: App { // Assuming FeaturesApp.swift per your path
                 }
                 .keyboardShortcut("q", modifiers: .command)
             }
+            CommandGroup(after: .windowArrangement) {
+                Button("Zoom In") {
+                    NotificationCenter.default.post(name: .zoomIn, object: nil)
+                }
+                .keyboardShortcut("=", modifiers: .command)
+                .help("Zoom in to parking lot")
+                
+                Button("Zoom Out") {
+                    NotificationCenter.default.post(name: .zoomOut, object: nil)
+                }
+                .keyboardShortcut("-", modifiers: .command)
+                .help("Zoom out of parking lot")
+                
+                Button("Reset Zoom") {
+                    NotificationCenter.default.post(name: .resetZoom, object: nil)
+                }
+                .keyboardShortcut("0", modifiers: .command)
+                .help("Reset zoom and pan to default")
+                
+                Divider()
+                
+                Button("Pan Up") {
+                    NotificationCenter.default.post(name: .panUp, object: nil)
+                }
+                .keyboardShortcut(.upArrow, modifiers: [.command, .shift])
+                .help("Pan parking lot up")
+                
+                Button("Pan Down") {
+                    NotificationCenter.default.post(name: .panDown, object: nil)
+                }
+                .keyboardShortcut(.downArrow, modifiers: [.command, .shift])
+                .help("Pan parking lot down")
+                
+                Button("Pan Left") {
+                    NotificationCenter.default.post(name: .panLeft, object: nil)
+                }
+                .keyboardShortcut(.leftArrow, modifiers: [.command, .shift])
+                .help("Pan parking lot left")
+                
+                Button("Pan Right") {
+                    NotificationCenter.default.post(name: .panRight, object: nil)
+                }
+                .keyboardShortcut(.rightArrow, modifiers: [.command, .shift])
+                .help("Pan parking lot right")
+            }
         }
 #endif
     }
@@ -120,4 +165,14 @@ extension EnvironmentValues {
         get { self[InitialErrorKey.self] }
         set { self[InitialErrorKey.self] = newValue }
     }
+}
+
+extension Notification.Name {
+    static let zoomIn = Notification.Name("zoomIn")
+    static let zoomOut = Notification.Name("zoomOut") 
+    static let resetZoom = Notification.Name("resetZoom")
+    static let panUp = Notification.Name("panUp")
+    static let panDown = Notification.Name("panDown")
+    static let panLeft = Notification.Name("panLeft")
+    static let panRight = Notification.Name("panRight")
 }

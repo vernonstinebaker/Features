@@ -21,7 +21,7 @@ struct FeatureGridView: View {
             ZStack(alignment: .topTrailing) {
                 if uiState.isParkingLotFitActive {
                     if let optimalResult = optimalLayoutResult {
-                        ScrollView([.horizontal, .vertical]) {
+                        ParkingLotZoomPanContainer(contentBounds: calculateContentBounds(from: optimalResult)) {
                             OptimalParkingLotCanvas(
                                 layoutResult: optimalResult,
                                 spacing: 12,
@@ -29,6 +29,9 @@ struct FeatureGridView: View {
                                 headerHeight: 32
                             )
                         }
+                        .background(Color.clear)
+                        .contentShape(Rectangle())
+                        .focusable()
                     } else {
                         Text("Calculating optimal layout...")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -101,6 +104,26 @@ struct FeatureGridView: View {
             }
             .disabled(!uiState.isParkingLotFitActive)
             .help("Return to default layout")
+            
+            if uiState.isParkingLotFitActive {
+                Divider()
+                    .frame(height: 20)
+                
+                Button(action: zoomIn) {
+                    Image(systemName: "plus.magnifyingglass")
+                }
+                .help("Zoom in (Cmd+=)")
+                
+                Button(action: zoomOut) {
+                    Image(systemName: "minus.magnifyingglass")
+                }
+                .help("Zoom out (Cmd+-)")
+                
+                Button(action: resetZoomAndPan) {
+                    Image(systemName: "1.magnifyingglass")
+                }
+                .help("Reset zoom and pan (Cmd+0)")
+            }
         }
         .padding(8)
         .background(.ultraThinMaterial)
@@ -124,7 +147,25 @@ struct FeatureGridView: View {
     private func resetToDefault() {
         uiState.isParkingLotFitActive = false
         optimalLayoutResult = nil
+        resetZoomAndPan()
     }
+    
+    private func zoomIn() {
+        let newScale = uiState.fitCanvasScale * 1.2
+        uiState.fitCanvasScale = min(newScale, 5.0)
+    }
+    
+    private func zoomOut() {
+        let newScale = uiState.fitCanvasScale / 1.2
+        uiState.fitCanvasScale = max(newScale, 0.3)
+    }
+    
+    private func resetZoomAndPan() {
+        uiState.fitCanvasScale = 1.0
+        uiState.fitCanvasOffset = .zero
+    }
+    
+
     
     private func calculateOptimalLayout(containerSize: CGSize, from node: FDDNode) {
         let calculator = OptimalParkingLotLayoutCalculator(
@@ -188,5 +229,15 @@ struct FeatureGridView: View {
             traverse(node)
         }
         return activities
+    }
+    
+    private func calculateContentBounds(from layoutResult: OptimalLayoutResult) -> CGRect {
+        // Calculate the total content bounds based on group positions
+        let maxX = layoutResult.groups.compactMap { $0.position?.maxX }.max() ?? 400
+        let maxY = layoutResult.groups.compactMap { $0.position?.maxY }.max() ?? 300
+        
+        // Add some padding to the content bounds for better UX
+        let padding: CGFloat = 40
+        return CGRect(x: 0, y: 0, width: maxX + padding, height: maxY + padding)
     }
 }

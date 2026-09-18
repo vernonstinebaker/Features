@@ -486,7 +486,8 @@ struct OptimalGroupView: View {
                                     FeatureBoxView(
                                         featureName: .constant(group.features[index].name),
                                         feature: group.features[index],
-                                        scale: scale
+                                        scale: scale,
+                                        isReadOnly: true
                                     )
                                 } else {
                                     // Empty placeholder to maintain grid structure
