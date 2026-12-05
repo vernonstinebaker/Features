@@ -41,3 +41,9 @@ Package.resolved
 *.log
 *.orig
 *.out
+
+# Local signing overrides (do not commit a team ID)
+Local.xcconfig
+**/Local.xcconfig
+!Config/Signing.xcconfig
+!Config/Local.xcconfig.example

@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    "Debug",
-    "Release",
+    { "name": "Debug", "file": { "anchor": "Config", "relative-path": "Signing.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "Config", "relative-path": "Signing.xcconfig" } },
   ],
   "localizations": {
     "development": "en",
@@ -20,6 +20,8 @@
     },
   ],
   "files": [
+    { "kind": "folder", "path": "Config" },
+
     { "kind": "folder", "path": "Features", "target-membership": [ "Features" ] },
     { "kind": "folder", "path": "FeaturesTests", "target-membership": [ "FeaturesTests" ] },
     { "kind": "folder", "path": "FeaturesUITests", "target-membership": [ "FeaturesUITests" ] },
@@ -193,7 +195,6 @@
     "DEAD_CODE_STRIPPING": "YES",
     "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
     "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
-    "DEVELOPMENT_TEAM": "KM3W5N4WXF",
     "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
     "ENABLE_STRICT_OBJC_MSGSEND": "YES",
     "ENABLE_TESTABILITY[config=Debug]": "YES",
